@@ -1,6 +1,32 @@
 import { SlideLayout } from "../Slider/SlideLayout";
 import { motion } from "framer-motion";
 import { DollarSign, TrendingUp, Clock } from "lucide-react";
+import { useState, useEffect } from "react";
+
+const AnimatedNumber = ({ target, prefix = "", suffix = "", duration = 2000 }: { target: number; prefix?: string; suffix?: string; duration?: number }) => {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    let startTime: number;
+    let animationFrame: number;
+
+    const animate = (timestamp: number) => {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      
+      setCount(Math.floor(progress * target));
+
+      if (progress < 1) {
+        animationFrame = requestAnimationFrame(animate);
+      }
+    };
+
+    animationFrame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(animationFrame);
+  }, [target, duration]);
+
+  return <span>{prefix}{count.toLocaleString()}{suffix}</span>;
+};
 
 export const FinancialAnalysisSlide = () => {
   return (
@@ -23,7 +49,9 @@ export const FinancialAnalysisSlide = () => {
             transition={{ delay: 0.2, duration: 0.6 }}
           >
             <DollarSign className="w-12 h-12 mb-4 mx-auto" />
-            <h3 className="text-3xl font-bold text-center mb-2">AED 1,038,045</h3>
+            <h3 className="text-3xl font-bold text-center mb-2">
+              <AnimatedNumber target={1038045} prefix="AED " />
+            </h3>
             <p className="text-center text-blue-100">Total Investment (3 Years)</p>
           </motion.div>
 
@@ -34,7 +62,9 @@ export const FinancialAnalysisSlide = () => {
             transition={{ delay: 0.4, duration: 0.6 }}
           >
             <TrendingUp className="w-12 h-12 mb-4 mx-auto" />
-            <h3 className="text-3xl font-bold text-center mb-2">71%</h3>
+            <h3 className="text-3xl font-bold text-center mb-2">
+              <AnimatedNumber target={71} suffix="%" />
+            </h3>
             <p className="text-center text-emerald-100">ROI Over 3 Years</p>
           </motion.div>
 
@@ -45,7 +75,9 @@ export const FinancialAnalysisSlide = () => {
             transition={{ delay: 0.6, duration: 0.6 }}
           >
             <Clock className="w-12 h-12 mb-4 mx-auto" />
-            <h3 className="text-3xl font-bold text-center mb-2">21 Months</h3>
+            <h3 className="text-3xl font-bold text-center mb-2">
+              <AnimatedNumber target={21} suffix=" Months" />
+            </h3>
             <p className="text-center text-purple-100">Break-even / Payback Period</p>
           </motion.div>
         </div>

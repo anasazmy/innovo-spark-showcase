@@ -1,0 +1,52 @@
+import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
+
+export const TechDeploymentSlide = () => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.play().catch(() => {
+        // Autoplay prevented
+      });
+    }
+  }, []);
+
+  return (
+    <div className="relative w-full h-full overflow-hidden">
+      <video
+        ref={videoRef}
+        src="https://res.cloudinary.com/debbvreyw/video/upload/v1762080806/da106483-9f5b-4f82-8ac9-499808343d26_rablcg.mp4"
+        loop
+        muted
+        playsInline
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+      
+      <div className="relative z-10 w-full h-full flex flex-col items-center justify-center px-8">
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-5xl md:text-6xl lg:text-7xl font-bold text-white text-center mb-4"
+          style={{
+            textShadow: "0 4px 20px rgba(0,0,0,0.7), 0 0 40px rgba(0,240,255,0.3)",
+          }}
+        >
+          Technology Deployment
+        </motion.h2>
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="text-2xl md:text-3xl text-white text-center"
+          style={{
+            textShadow: "0 2px 10px rgba(0,0,0,0.7)",
+          }}
+        >
+          Robotics at Scale
+        </motion.p>
+      </div>
+    </div>
+  );
+};
