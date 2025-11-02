@@ -27,7 +27,7 @@ export const GuangzhouSlide = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-2xl text-primary text-center mb-12"
         >
-          Expansion Site Deployment
+          Exploring Trip to China - Technology Assessment
         </motion.p>
 
         <div className="grid md:grid-cols-3 gap-6">

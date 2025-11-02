@@ -35,7 +35,7 @@ export const RobotsOverviewSlide = () => {
           Selected Construction Robotics
         </motion.h1>
 
-        <div className="grid grid-cols-3 gap-8">
+        <div className="grid grid-cols-3 gap-6 max-h-[600px] overflow-y-auto pr-4">
           {robots.map((robot, index) => (
             <motion.div
               key={index}
@@ -44,15 +44,15 @@ export const RobotsOverviewSlide = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1, duration: 0.5 }}
             >
-              <div className="aspect-square bg-gradient-to-br from-muted to-background p-4 flex items-center justify-center">
+              <div className="aspect-square bg-gradient-to-br from-muted to-background p-3 flex items-center justify-center">
                 <img
                   src={robot.image}
                   alt={robot.name}
-                  className="w-full h-full object-contain"
+                  className="w-full h-full object-contain max-h-[180px]"
                 />
               </div>
-              <div className="p-4 text-center bg-primary/5">
-                <h3 className="font-semibold text-foreground text-lg">{robot.name}</h3>
+              <div className="p-3 text-center bg-primary/5">
+                <h3 className="font-semibold text-foreground text-base">{robot.name}</h3>
                 {robot.model && (
                   <p className="text-primary text-sm mt-1">{robot.model}</p>
                 )}
