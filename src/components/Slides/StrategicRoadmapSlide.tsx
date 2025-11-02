@@ -67,9 +67,20 @@ export const StrategicRoadmapSlide = () => {
           Strategic Roadmap for Robotics Adoption
         </motion.h2>
 
-        <div className="relative">
-          {/* Timeline Container */}
-          <div className="flex items-center justify-between gap-4 overflow-x-auto pb-8">
+        <div className="relative overflow-hidden">
+          {/* Animated Timeline Container */}
+          <motion.div 
+            className="flex items-center gap-4 pb-8"
+            animate={{ 
+              x: [0, -100, 0],
+            }}
+            transition={{
+              duration: 20,
+              repeat: Infinity,
+              ease: "linear"
+            }}
+            style={{ width: 'max-content' }}
+          >
             {phases.map((phase, index) => (
               <motion.div
                 key={index}
@@ -117,6 +128,22 @@ export const StrategicRoadmapSlide = () => {
                 )}
               </motion.div>
             ))}
+          </motion.div>
+          
+          {/* Scrollbar for manual control */}
+          <div className="mt-4 w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+            <motion.div 
+              className="h-full bg-cyan-400 rounded-full"
+              animate={{ 
+                x: ['0%', '50%', '0%'],
+              }}
+              transition={{
+                duration: 20,
+                repeat: Infinity,
+                ease: "linear"
+              }}
+              style={{ width: '30%' }}
+            />
           </div>
         </div>
       </div>

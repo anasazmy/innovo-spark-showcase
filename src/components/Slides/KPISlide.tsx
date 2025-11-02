@@ -4,7 +4,7 @@ import { Gauge, Clock, Target, TrendingUp } from "lucide-react";
 import { SlideLayout } from "../Slider/SlideLayout";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import floorTilingImg from "@/assets/floor-tiling-robot-new.png";
+import floorTilingImg from "@/assets/floor-tiling-robot-updated.png";
 
 interface KPI {
   icon: any;

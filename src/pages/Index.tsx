@@ -153,7 +153,7 @@ const Index = () => {
       {/* Slide 26: Innovo II Product */}
       <InnovoIISlide />
       
-      {/* Slide 27: Financial Analysis */}
+      {/* Slide 27: Financial Analysis (with See Details button) */}
       <FinancialAnalysisSlide />
       
       {/* Slide 28: Financial Chart */}
@@ -165,26 +165,26 @@ const Index = () => {
       {/* Slide 30: Area Covered & Productivity (Saadiyat Lagoons) */}
       <AreaCoveredSlide />
       
-      {/* Slide 31: St. Regis Residences Case Study */}
+      {/* Slide 31: Major Project Video — Technology Deployment */}
+      <TechDeploymentSlide />
+      
+      {/* Slide 32: St. Regis Residences Case Study */}
       <BackgroundVideoSlide 
         videoUrl="https://res.cloudinary.com/debbvreyw/video/upload/v1762089648/d2ed31cb-80fd-4486-9950-4da70a319be5_o7glyb.mp4"
         title="St. Regis Residences"
         subtitle="Case Study"
       />
       
-      {/* Slide 32: Area Covered & Productivity (St. Regis) */}
+      {/* Slide 33: Area Covered & Productivity (St. Regis) */}
       <AreaCoveredSlide />
       
-      {/* Slide 33: Major Project Video — Technology Deployment */}
-      <TechDeploymentSlide />
-      
-      {/* Slide 34: Strategic Roadmap (NEW) */}
+      {/* Slide 34: Strategic Roadmap (Auto-scrolling) */}
       <StrategicRoadmapSlide />
       
-      {/* Slide 35: Conclusion (NEW) */}
+      {/* Slide 35: Conclusion (Redesigned to fit) */}
       <ConclusionSlide />
       
-      {/* Slide 36: Q&A and Thanks (NEW) */}
+      {/* Slide 36: Q&A and Thanks (PDF Download enabled) */}
       <QASlide />
     </SliderContainer>
   );
