@@ -42,6 +42,7 @@ export const QASlide = () => {
         >
           <Button
             size="lg"
+            onClick={() => window.print()}
             className="group relative overflow-hidden bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg rounded-xl shadow-lg hover:shadow-xl transition-all"
           >
             <FileText className="w-6 h-6 mr-3" />

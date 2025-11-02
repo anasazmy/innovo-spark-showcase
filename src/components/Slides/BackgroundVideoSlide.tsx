@@ -30,7 +30,7 @@ const BackgroundVideoSlide = ({ videoUrl, title, subtitle }: BackgroundVideoSlid
       />
       
       {(title || subtitle) && (
-        <div className="absolute inset-0 bg-black/30 backdrop-blur-[2px] flex items-center justify-center">
+        <div className="absolute inset-0 flex items-center justify-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -38,12 +38,16 @@ const BackgroundVideoSlide = ({ videoUrl, title, subtitle }: BackgroundVideoSlid
             className="text-center px-8"
           >
             {subtitle && (
-              <p className="text-xl md:text-2xl text-cyan-400 mb-4 font-semibold">
+              <p className="text-xl md:text-2xl text-cyan-400 mb-4 font-semibold"
+                style={{ textShadow: "0 2px 10px rgba(0,0,0,0.7)" }}
+              >
                 {subtitle}
               </p>
             )}
             {title && (
-              <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white drop-shadow-2xl">
+              <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white"
+                style={{ textShadow: "0 4px 20px rgba(0,0,0,0.7), 0 0 40px rgba(0,240,255,0.3)" }}
+              >
                 {title}
               </h2>
             )}

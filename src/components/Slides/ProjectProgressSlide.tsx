@@ -33,18 +33,18 @@ export const ProjectProgressSlide = () => {
             textShadow: "0 4px 20px rgba(0,0,0,0.7), 0 0 40px rgba(0,240,255,0.3)",
           }}
         >
-          Major Project Progress
+          Saadiyat Lagoons Case Study
         </motion.h2>
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-2xl md:text-3xl text-white text-center"
+          className="text-xl md:text-2xl text-white text-center"
           style={{
             textShadow: "0 2px 10px rgba(0,0,0,0.7)",
           }}
         >
-          Technology in Action
+          Major Project Progress
         </motion.p>
       </div>
     </div>
