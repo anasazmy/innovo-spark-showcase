@@ -26,12 +26,12 @@ export const SlideLayout = ({
       {/* Logo with backdrop for dark slides */}
       <div className="absolute top-8 left-8 z-10">
         {isDark && (
-          <div className="absolute inset-0 -m-2 bg-white/20 backdrop-blur-sm rounded-lg" />
+          <div className="absolute inset-0 -m-1 bg-white/15 backdrop-blur-sm rounded-md" />
         )}
         <img
           src={isDark ? innovoLogoDark : innovoLogo}
           alt="Innovo"
-          className="h-12 w-auto opacity-90 relative z-10"
+          className="h-10 w-auto opacity-90 relative z-10"
         />
       </div>
 

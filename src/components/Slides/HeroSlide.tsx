@@ -19,17 +19,29 @@ export const HeroSlide = () => {
     if (mv) {
       let angle = 0;
       let direction = 1;
+      let verticalOffset = 0;
+      let verticalDirection = 1;
       const minYaw = -45;
       const maxYaw = 45;
-      const speed = 0.25;
+      const speed = 0.15; // Slower rotation
+      const verticalSpeed = 0.05; // Slow vertical movement
       const distance = 2.8;
       const elevation = 70;
+      const minElevation = 65;
+      const maxElevation = 75;
       
       const handleLoad = () => {
         const animate = () => {
+          // Horizontal rotation
           angle += direction * speed;
           if (angle >= maxYaw || angle <= minYaw) direction *= -1;
-          mv.cameraOrbit = `${angle}deg ${elevation}deg ${distance}m`;
+          
+          // Vertical floating movement
+          verticalOffset += verticalDirection * verticalSpeed;
+          if (verticalOffset >= 5 || verticalOffset <= -5) verticalDirection *= -1;
+          
+          const currentElevation = elevation + verticalOffset;
+          mv.cameraOrbit = `${angle}deg ${currentElevation}deg ${distance}m`;
           requestAnimationFrame(animate);
         };
         animate();

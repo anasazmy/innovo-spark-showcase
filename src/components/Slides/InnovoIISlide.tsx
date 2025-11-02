@@ -22,7 +22,7 @@ export const InnovoIISlide = () => {
           transition={{ duration: 0.6 }}
           className="text-4xl md:text-5xl lg:text-6xl font-bold text-white text-center mb-4"
         >
-          Innovo II Product Overview
+          Tile Paving Robot – Case Study Video
         </motion.h2>
         <motion.p
           initial={{ opacity: 0 }}

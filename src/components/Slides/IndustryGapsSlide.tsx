@@ -22,8 +22,20 @@ const challenges = [
 
 export const IndustryGapsSlide = () => {
   return (
-    <SlideLayout background="dark">
-      <div className="max-w-6xl w-full">
+    <div className="relative w-full h-full overflow-hidden">
+      {/* Background Video with Overlay */}
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="absolute inset-0 w-full h-full object-cover"
+        src="https://res.cloudinary.com/debbvreyw/video/upload/v1761822676/Innovo_II_banb13.mp4"
+      />
+      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
+      
+      <SlideLayout background="dark">
+        <div className="max-w-6xl w-full relative z-10">
         <motion.h2
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -78,5 +90,6 @@ export const IndustryGapsSlide = () => {
         </div>
       </div>
     </SlideLayout>
+    </div>
   );
 };
