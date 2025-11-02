@@ -2,8 +2,43 @@ import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { SlideLayout } from "../Slider/SlideLayout";
 import floorRobot from "@/assets/floor-tiling-robot.png";
+import { useEffect } from "react";
+
+// Type declaration for model-viewer custom element
+declare global {
+  namespace JSX {
+    interface IntrinsicElements {
+      'model-viewer': any;
+    }
+  }
+}
 
 export const HeroSlide = () => {
+  useEffect(() => {
+    const mv = document.getElementById('robotMV-hero') as any;
+    if (mv) {
+      let angle = 0;
+      let direction = 1;
+      const minYaw = -45;
+      const maxYaw = 45;
+      const speed = 0.25;
+      const distance = 2.8;
+      const elevation = 70;
+      
+      const handleLoad = () => {
+        const animate = () => {
+          angle += direction * speed;
+          if (angle >= maxYaw || angle <= minYaw) direction *= -1;
+          mv.cameraOrbit = `${angle}deg ${elevation}deg ${distance}m`;
+          requestAnimationFrame(animate);
+        };
+        animate();
+      };
+      
+      mv.addEventListener('load', handleLoad);
+      return () => mv.removeEventListener('load', handleLoad);
+    }
+  }, []);
   return (
     <SlideLayout background="gradient">
       <div className="max-w-7xl w-full mx-auto flex flex-col lg:flex-row items-center justify-between gap-12">
@@ -53,19 +88,16 @@ export const HeroSlide = () => {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="flex-1 flex items-center justify-center"
         >
-          <motion.img
-            src={floorRobot}
-            alt="Floor Tiling Robot"
-            className="w-full max-w-2xl h-auto drop-shadow-2xl"
-            animate={{
-              y: [0, -10, 0],
-            }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
+          <div className="w-full max-w-2xl h-auto drop-shadow-2xl" style={{ minHeight: '500px' }}>
+            <model-viewer
+              id="robotMV-hero"
+              src="/models/industrial-robot-arm-3d-model-v1.glb"
+              poster={floorRobot}
+              disable-zoom="true"
+              shadow-intensity="1"
+              style={{ width: '100%', height: '500px', background: 'transparent' }}
+            />
+          </div>
         </motion.div>
       </div>
     </SlideLayout>
