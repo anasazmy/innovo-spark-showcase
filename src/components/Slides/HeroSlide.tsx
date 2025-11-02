@@ -91,7 +91,7 @@ export const HeroSlide = () => {
           <div className="w-full max-w-2xl h-auto drop-shadow-2xl" style={{ minHeight: '500px' }}>
             <model-viewer
               id="robotMV-hero"
-              src="/models/industrial-robot-arm-3d-model-v1.glb"
+              src="https://res.cloudinary.com/debbvreyw/raw/upload/v1762122627/industrial-robot-arm-3d-model-v1_ieczbw.glb"
               poster={floorRobot}
               disable-zoom="true"
               shadow-intensity="1"
