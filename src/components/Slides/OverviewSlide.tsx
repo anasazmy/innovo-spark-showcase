@@ -22,25 +22,42 @@ export const OverviewSlide = () => {
           Overview
         </motion.h1>
 
-        <div className="grid grid-cols-2 gap-12">
+        <motion.div 
+          className="grid grid-cols-2 gap-12"
+          initial="hidden"
+          animate="visible"
+          variants={{
+            visible: { transition: { staggerChildren: 0.1 } }
+          }}
+        >
           {sections.map((section, index) => (
             <motion.div
               key={index}
-              className="relative bg-card p-8 rounded-2xl shadow-lg border border-border hover:shadow-xl transition-all duration-300 group"
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: index * 0.15, duration: 0.5 }}
+              className="relative bg-card p-8 rounded-2xl shadow-lg border border-border hover:shadow-2xl transition-all duration-300 group"
+              variants={{
+                hidden: { opacity: 0, y: 30 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
+              }}
+              whileHover={{ y: -5, scale: 1.02 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              style={{ willChange: "transform, opacity" }}
             >
               <div className="absolute -top-6 -left-6 w-16 h-16 bg-primary rounded-full flex items-center justify-center text-primary-foreground text-2xl font-bold shadow-lg group-hover:scale-110 transition-transform">
                 {section.number}
               </div>
-              <section.icon className="w-12 h-12 text-primary mb-6 mx-auto" />
+              <motion.div
+                whileInView={{ scale: [0.8, 1.05, 1], rotate: [0, 5, 0] }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+              >
+                <section.icon className="w-12 h-12 text-primary mb-6 mx-auto" />
+              </motion.div>
               <h3 className="text-2xl font-semibold text-center text-foreground">
                 {section.title}
               </h3>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </SlideLayout>
   );

@@ -47,7 +47,7 @@ export const FinancialChartSlide = () => {
           className="bg-card/50 backdrop-blur-sm p-8 rounded-xl border border-primary/20"
         >
           <ResponsiveContainer width="100%" height={500}>
-            <LineChart data={data}>
+            <LineChart data={data} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
               <XAxis 
                 dataKey="month" 
@@ -81,6 +81,8 @@ export const FinancialChartSlide = () => {
                 strokeWidth={3}
                 name="Cumulative Revenue"
                 dot={{ fill: '#00f0ff', r: 4 }}
+                animationDuration={1500}
+                animationEasing="ease-out"
               />
               <Line 
                 type="monotone" 
@@ -89,6 +91,8 @@ export const FinancialChartSlide = () => {
                 strokeWidth={3}
                 name="Cumulative Investment"
                 dot={{ fill: '#ff6b6b', r: 4 }}
+                animationDuration={1500}
+                animationEasing="ease-out"
               />
               <Line 
                 type="monotone" 
@@ -97,6 +101,8 @@ export const FinancialChartSlide = () => {
                 strokeWidth={3}
                 name="Net Profit"
                 dot={{ fill: '#51cf66', r: 4 }}
+                animationDuration={1500}
+                animationEasing="ease-out"
               />
             </LineChart>
           </ResponsiveContainer>

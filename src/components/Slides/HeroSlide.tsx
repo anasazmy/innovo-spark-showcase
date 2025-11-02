@@ -46,7 +46,7 @@ export const HeroSlide = () => {
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
           className="flex-1 text-center lg:text-left"
         >
           <motion.h1
@@ -83,10 +83,11 @@ export const HeroSlide = () => {
 
         {/* Robot Image */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
+          transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
           className="flex-1 flex items-center justify-center"
+          style={{ willChange: "transform, opacity" }}
         >
           <div className="w-full max-w-2xl h-auto drop-shadow-2xl" style={{ minHeight: '500px' }}>
             <model-viewer

@@ -35,14 +35,26 @@ export const RobotsOverviewSlide = () => {
           Selected Construction Robotics
         </motion.h1>
 
-        <div className="grid grid-cols-3 gap-6 max-h-[600px] overflow-y-auto pr-4">
+        <motion.div 
+          className="grid grid-cols-3 gap-6 max-h-[600px] overflow-y-auto pr-4"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={{
+            visible: { transition: { staggerChildren: 0.08 } }
+          }}
+        >
           {robots.map((robot, index) => (
             <motion.div
               key={index}
-              className="bg-card rounded-xl shadow-lg overflow-hidden border border-border hover:shadow-2xl transition-all duration-300 hover:scale-105"
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1, duration: 0.5 }}
+              className="bg-card rounded-xl shadow-lg overflow-hidden border border-border hover:shadow-2xl transition-all duration-300"
+              variants={{
+                hidden: { opacity: 0, y: 30 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
+              }}
+              whileHover={{ y: -5, scale: 1.05 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              style={{ willChange: "transform, opacity" }}
             >
               <div className="aspect-square bg-gradient-to-br from-muted to-background p-3 flex items-center justify-center">
                 <img
@@ -59,7 +71,7 @@ export const RobotsOverviewSlide = () => {
               </div>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </SlideLayout>
   );

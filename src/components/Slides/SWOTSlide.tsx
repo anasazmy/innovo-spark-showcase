@@ -15,16 +15,33 @@ export const SWOTSlide = () => {
           SWOT Analysis
         </motion.h1>
 
-        <div className="grid grid-cols-2 gap-8">
+        <motion.div 
+          className="grid grid-cols-2 gap-8"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={{
+            visible: { transition: { staggerChildren: 0.1 } }
+          }}
+        >
           {/* Strengths */}
           <motion.div
-            className="bg-gradient-to-br from-emerald-50 to-emerald-100 dark:from-emerald-950 dark:to-emerald-900 p-6 rounded-xl border-2 border-emerald-500"
-            initial={{ opacity: 0, x: -100 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.1, duration: 0.6 }}
+            className="bg-gradient-to-br from-emerald-50 to-emerald-100 dark:from-emerald-950 dark:to-emerald-900 p-6 rounded-xl border-2 border-emerald-500 hover:shadow-2xl transition-shadow duration-300"
+            variants={{
+              hidden: { opacity: 0, y: 30 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
+            }}
+            whileHover={{ y: -5, scale: 1.02 }}
+            style={{ willChange: "transform, opacity" }}
           >
             <div className="flex items-center gap-3 mb-4">
-              <TrendingUp className="w-8 h-8 text-emerald-600" />
+              <motion.div
+                whileInView={{ scale: [0.8, 1.05, 1], rotate: [0, 5, 0] }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+              >
+                <TrendingUp className="w-8 h-8 text-emerald-600" />
+              </motion.div>
               <h3 className="text-2xl font-bold text-emerald-700 dark:text-emerald-400">Strengths</h3>
             </div>
             <ul className="space-y-2 text-sm text-foreground">
@@ -38,13 +55,22 @@ export const SWOTSlide = () => {
 
           {/* Weaknesses */}
           <motion.div
-            className="bg-gradient-to-br from-amber-50 to-amber-100 dark:from-amber-950 dark:to-amber-900 p-6 rounded-xl border-2 border-amber-500"
-            initial={{ opacity: 0, x: 100 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
+            className="bg-gradient-to-br from-amber-50 to-amber-100 dark:from-amber-950 dark:to-amber-900 p-6 rounded-xl border-2 border-amber-500 hover:shadow-2xl transition-shadow duration-300"
+            variants={{
+              hidden: { opacity: 0, y: 30 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
+            }}
+            whileHover={{ y: -5, scale: 1.02 }}
+            style={{ willChange: "transform, opacity" }}
           >
             <div className="flex items-center gap-3 mb-4">
-              <AlertTriangle className="w-8 h-8 text-amber-600" />
+              <motion.div
+                whileInView={{ scale: [0.8, 1.05, 1], rotate: [0, 5, 0] }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+              >
+                <AlertTriangle className="w-8 h-8 text-amber-600" />
+              </motion.div>
               <h3 className="text-2xl font-bold text-amber-700 dark:text-amber-400">Weaknesses</h3>
             </div>
             <ul className="space-y-2 text-sm text-foreground">
@@ -57,13 +83,22 @@ export const SWOTSlide = () => {
 
           {/* Opportunities */}
           <motion.div
-            className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-950 dark:to-blue-900 p-6 rounded-xl border-2 border-blue-500"
-            initial={{ opacity: 0, x: -100 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.3, duration: 0.6 }}
+            className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-950 dark:to-blue-900 p-6 rounded-xl border-2 border-blue-500 hover:shadow-2xl transition-shadow duration-300"
+            variants={{
+              hidden: { opacity: 0, y: 30 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
+            }}
+            whileHover={{ y: -5, scale: 1.02 }}
+            style={{ willChange: "transform, opacity" }}
           >
             <div className="flex items-center gap-3 mb-4">
-              <Target className="w-8 h-8 text-blue-600" />
+              <motion.div
+                whileInView={{ scale: [0.8, 1.05, 1], rotate: [0, 5, 0] }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+              >
+                <Target className="w-8 h-8 text-blue-600" />
+              </motion.div>
               <h3 className="text-2xl font-bold text-blue-700 dark:text-blue-400">Opportunities</h3>
             </div>
             <ul className="space-y-2 text-sm text-foreground">
@@ -78,13 +113,22 @@ export const SWOTSlide = () => {
 
           {/* Threats */}
           <motion.div
-            className="bg-gradient-to-br from-red-50 to-red-100 dark:from-red-950 dark:to-red-900 p-6 rounded-xl border-2 border-red-500"
-            initial={{ opacity: 0, x: 100 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.4, duration: 0.6 }}
+            className="bg-gradient-to-br from-red-50 to-red-100 dark:from-red-950 dark:to-red-900 p-6 rounded-xl border-2 border-red-500 hover:shadow-2xl transition-shadow duration-300"
+            variants={{
+              hidden: { opacity: 0, y: 30 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
+            }}
+            whileHover={{ y: -5, scale: 1.02 }}
+            style={{ willChange: "transform, opacity" }}
           >
             <div className="flex items-center gap-3 mb-4">
-              <Shield className="w-8 h-8 text-red-600" />
+              <motion.div
+                whileInView={{ scale: [0.8, 1.05, 1], rotate: [0, 5, 0] }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+              >
+                <Shield className="w-8 h-8 text-red-600" />
+              </motion.div>
               <h3 className="text-2xl font-bold text-red-700 dark:text-red-400">Threats</h3>
             </div>
             <ul className="space-y-2 text-sm text-foreground">
@@ -96,7 +140,7 @@ export const SWOTSlide = () => {
               <li>• Spare parts delay</li>
             </ul>
           </motion.div>
-        </div>
+        </motion.div>
       </div>
     </SlideLayout>
   );

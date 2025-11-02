@@ -15,10 +15,13 @@ export const StrategySlide = () => {
         </motion.h1>
 
         <motion.div
-          className="bg-card p-8 rounded-lg shadow-lg border border-primary"
-          initial={{ opacity: 0, x: -100 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.2, duration: 0.6 }}
+          className="bg-card p-8 rounded-lg shadow-lg border border-primary hover:shadow-2xl transition-all duration-300"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          whileHover={{ y: -5, scale: 1.01 }}
+          style={{ willChange: "transform, opacity" }}
         >
           <h2 className="text-3xl font-semibold text-primary mb-6">Short-Term (Now–June 2026)</h2>
           <div className="grid grid-cols-2 gap-6">
@@ -58,10 +61,13 @@ export const StrategySlide = () => {
         </motion.div>
 
         <motion.div
-          className="bg-card p-8 rounded-lg shadow-lg border border-accent"
-          initial={{ opacity: 0, x: 100 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.4, duration: 0.6 }}
+          className="bg-card p-8 rounded-lg shadow-lg border border-accent hover:shadow-2xl transition-all duration-300"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
+          whileHover={{ y: -5, scale: 1.01 }}
+          style={{ willChange: "transform, opacity" }}
         >
           <h2 className="text-3xl font-semibold text-accent mb-6">Long-Term</h2>
           <div className="grid grid-cols-2 gap-6">

@@ -33,20 +33,39 @@ export const WhyRoboticsSlide = () => {
           Why Robotics?
         </motion.h2>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <motion.div 
+          className="grid md:grid-cols-3 gap-8"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={{
+            visible: { transition: { staggerChildren: 0.15 } }
+          }}
+        >
           {benefits.map((benefit, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.2 }}
+              variants={{
+                hidden: { opacity: 0, y: 30 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
+              }}
               className="relative group"
             >
-              <div className="bg-card/50 backdrop-blur-sm border border-primary/20 rounded-2xl p-8 h-full hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/20">
+              <motion.div 
+                className="bg-card/50 backdrop-blur-sm border border-primary/20 rounded-2xl p-8 h-full hover:border-primary/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/20"
+                whileHover={{ y: -5, scale: 1.02 }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
+                style={{ willChange: "transform, opacity" }}
+              >
                 <div className="flex flex-col items-center text-center gap-6">
-                  <div className="p-4 rounded-full bg-primary/10 group-hover:bg-primary/20 transition-colors">
+                  <motion.div 
+                    className="p-4 rounded-full bg-primary/10 group-hover:bg-primary/20 transition-colors"
+                    whileInView={{ scale: [0.8, 1.05, 1], rotate: [0, 5, 0] }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5 }}
+                  >
                     <benefit.icon className="w-12 h-12 text-primary" />
-                  </div>
+                  </motion.div>
                   <h3 className="text-xl font-bold text-foreground">
                     {benefit.title}
                   </h3>
@@ -54,10 +73,10 @@ export const WhyRoboticsSlide = () => {
                     {benefit.description}
                   </p>
                 </div>
-              </div>
+              </motion.div>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </SlideLayout>
   );
