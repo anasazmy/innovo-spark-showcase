@@ -1,13 +1,37 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { SliderContainer } from "@/components/Slider/SliderContainer";
+import { HeroSlide } from "@/components/Slides/HeroSlide";
+import { IndustryGapsSlide } from "@/components/Slides/IndustryGapsSlide";
+import { KPISlide } from "@/components/Slides/KPISlide";
+import { GuangzhouSlide } from "@/components/Slides/GuangzhouSlide";
+import { VideoSlide } from "@/components/Slides/VideoSlide";
+import { ClosingSlide } from "@/components/Slides/ClosingSlide";
 
 const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
-    </div>
+    <SliderContainer>
+      <HeroSlide />
+      <IndustryGapsSlide />
+      <KPISlide />
+      <VideoSlide
+        title="Floor Tiling Robotics"
+        subtitle="Precision Automation for Perfect Results"
+        videoUrl="https://res.cloudinary.com/debbvreyw/video/upload/v1762073714/1-Tile_Paving_Robot_slhk4n.mp4"
+      />
+      <GuangzhouSlide />
+      <VideoSlide
+        title="Saadiyat Lagoons Project"
+        subtitle="Delivering Excellence in Abu Dhabi"
+        videoUrl="https://res.cloudinary.com/debbvreyw/video/upload/v1762077942/Saadiyat_Lagoons_Project_ilmj4d.mp4"
+        isBackground={true}
+      />
+      <VideoSlide
+        title="St. Regis Residences"
+        subtitle="Luxury Redefined Through Innovation"
+        videoUrl="https://res.cloudinary.com/debbvreyw/video/upload/v1762077942/St._regis_Resedince_Project_pcnckr.mp4"
+        isBackground={true}
+      />
+      <ClosingSlide />
+    </SliderContainer>
   );
 };
 
