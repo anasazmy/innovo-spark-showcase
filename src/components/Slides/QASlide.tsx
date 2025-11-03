@@ -43,7 +43,14 @@ export const QASlide = () => {
         >
           <Button
             size="lg"
-            onClick={generatePresentationPDF}
+            onClick={() => {
+              const link = document.createElement('a');
+              link.href = '/Innovo_Robot_Presentation.pdf';
+              link.download = 'Innovo_Robot_Presentation.pdf';
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+            }}
             className="group relative overflow-hidden bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg rounded-xl shadow-lg hover:shadow-xl transition-all"
           >
             <FileText className="w-6 h-6 mr-3" />

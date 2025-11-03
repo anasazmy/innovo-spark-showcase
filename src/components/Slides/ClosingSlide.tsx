@@ -39,7 +39,19 @@ export const ClosingSlide = () => {
             Contact Us
           </Button>
           
-          <Button size="lg" variant="outline" className="gap-2 text-lg px-8 py-6">
+          <Button 
+            size="lg" 
+            variant="outline" 
+            className="gap-2 text-lg px-8 py-6"
+            onClick={() => {
+              const link = document.createElement('a');
+              link.href = '/Innovo_Robot_Presentation.pdf';
+              link.download = 'Innovo_Robot_Presentation.pdf';
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+            }}
+          >
             <Download className="h-5 w-5" />
             Download PDF
           </Button>

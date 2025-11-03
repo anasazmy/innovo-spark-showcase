@@ -44,7 +44,7 @@ export const IndustryGapsSlide = () => {
         className="absolute inset-0 w-full h-full object-cover opacity-30"
         src="https://res.cloudinary.com/debbvreyw/video/upload/v1761822676/Innovo_II_banb13.mp4"
       />
-      <div className="absolute inset-0 bg-black/75 backdrop-blur-md" />
+      <div className="absolute inset-0 bg-black/70" />
       
       <SlideLayout background="dark">
         <div className="max-w-6xl w-full relative z-10">
