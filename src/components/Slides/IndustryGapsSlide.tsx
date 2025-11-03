@@ -81,7 +81,7 @@ export const IndustryGapsSlide = () => {
                 <h3 className="text-2xl font-bold text-white mb-4">
                   {challenge.title}
                 </h3>
-                <p className="text-muted-foreground text-lg">
+                <p className="text-gray-300 text-lg">
                   {challenge.description}
                 </p>
               </motion.div>
