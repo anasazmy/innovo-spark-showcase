@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Users, TrendingUp, AlertTriangle } from "lucide-react";
 import { SlideLayout } from "../Slider/SlideLayout";
+import { useEffect, useRef } from "react";
 
 const challenges = [
   {
@@ -21,10 +22,21 @@ const challenges = [
 ];
 
 export const IndustryGapsSlide = () => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.play().catch(() => {
+        // Autoplay prevented
+      });
+    }
+  }, []);
+
   return (
     <div className="relative w-full h-full overflow-hidden">
       {/* Background Video with Overlay */}
       <video
+        ref={videoRef}
         autoPlay
         loop
         muted

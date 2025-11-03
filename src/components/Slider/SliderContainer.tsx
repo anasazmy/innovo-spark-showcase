@@ -55,7 +55,7 @@ export const SliderContainer = ({ children }: SliderContainerProps) => {
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: direction > 0 ? -50 : 50 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="absolute inset-0"
+          className="absolute inset-0 overflow-y-auto"
           style={{ willChange: "transform, opacity" }}
         >
           {children[currentSlide]}
@@ -73,7 +73,7 @@ export const SliderContainer = ({ children }: SliderContainerProps) => {
             variant="ghost"
             size="icon"
             onClick={prevSlide}
-            className="absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-background/80 backdrop-blur-sm hover:bg-background transition-all duration-300"
+            className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-50 bg-background/80 backdrop-blur-sm hover:bg-background transition-all duration-300"
           >
             <ChevronLeft className="h-6 w-6" />
           </Button>
@@ -90,7 +90,7 @@ export const SliderContainer = ({ children }: SliderContainerProps) => {
             variant="ghost"
             size="icon"
             onClick={nextSlide}
-            className="absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-background/80 backdrop-blur-sm hover:bg-background transition-all duration-300"
+            className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-50 bg-background/80 backdrop-blur-sm hover:bg-background transition-all duration-300"
           >
             <ChevronRight className="h-6 w-6" />
           </Button>
@@ -98,19 +98,19 @@ export const SliderContainer = ({ children }: SliderContainerProps) => {
       )}
 
       {/* Slide Indicators with Numbers */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex items-center gap-3">
-        <span className="text-sm font-semibold text-muted-foreground mr-2">
+      <div className="absolute bottom-4 md:bottom-8 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 md:gap-3 bg-background/50 backdrop-blur-sm rounded-full px-3 py-2 md:px-4 md:py-2">
+        <span className="text-xs md:text-sm font-semibold text-muted-foreground">
           {currentSlide + 1} / {totalSlides}
         </span>
-        <div className="flex gap-2">
+        <div className="flex gap-1 md:gap-2">
           {Array.from({ length: totalSlides }).map((_, index) => (
             <motion.button
               key={index}
               onClick={() => goToSlide(index)}
-              className={`h-2 rounded-full transition-all duration-300 ${
+              className={`h-1.5 md:h-2 rounded-full transition-all duration-300 ${
                 index === currentSlide
-                  ? "w-8 bg-primary"
-                  : "w-2 bg-muted hover:bg-muted-foreground/50"
+                  ? "w-6 md:w-8 bg-primary"
+                  : "w-1.5 md:w-2 bg-muted hover:bg-muted-foreground/50"
               }`}
               aria-label={`Go to slide ${index + 1}`}
               whileHover={{ scale: 1.3 }}
