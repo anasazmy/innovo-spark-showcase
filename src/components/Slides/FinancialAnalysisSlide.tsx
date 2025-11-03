@@ -35,9 +35,9 @@ export const FinancialAnalysisSlide = () => {
 
   return (
     <SlideLayout background="light">
-      <div className="max-w-7xl">
+      <div className="max-w-7xl h-full flex flex-col">
         <motion.h1
-          className="text-6xl font-bold text-foreground text-center mb-8"
+          className="text-4xl md:text-5xl font-bold text-foreground text-center mb-4"
           initial={{ opacity: 0, y: -50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
@@ -45,7 +45,8 @@ export const FinancialAnalysisSlide = () => {
           Tile Paver Robot: Cost-Benefit Analysis
         </motion.h1>
 
-        <div className="grid grid-cols-3 gap-8 mb-12">
+        <div className="flex-1 overflow-y-auto pr-1">
+          <div className="grid grid-cols-3 gap-6 mb-8">
           <motion.div
             className="bg-gradient-to-br from-blue-500 to-blue-600 p-6 rounded-xl shadow-lg text-white"
             initial={{ opacity: 0, scale: 0.8 }}
@@ -148,6 +149,8 @@ export const FinancialAnalysisSlide = () => {
               <p className="text-3xl font-bold">18–24 Months</p>
             </div>
           </motion.div>
+        </div>
+
         </div>
 
         <motion.div
