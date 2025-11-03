@@ -6,8 +6,11 @@ import { useState, useRef, useEffect } from "react";
 export const StrategicRoadmapSlide = () => {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const scrollbarRef = useRef<HTMLDivElement>(null);
+  const autoScrollRef = useRef<number | null>(null);
+  const pauseTimeoutRef = useRef<number | null>(null);
 
   const phases = [
     {
@@ -68,6 +71,38 @@ export const StrategicRoadmapSlide = () => {
     }
   ];
 
+  // Auto-scroll functionality
+  useEffect(() => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+
+    const startAutoScroll = () => {
+      if (isPaused) return;
+      
+      autoScrollRef.current = window.setInterval(() => {
+        if (!container || isPaused) return;
+        
+        const maxScroll = container.scrollWidth - container.clientWidth;
+        const currentScroll = container.scrollLeft;
+        
+        if (currentScroll >= maxScroll) {
+          container.scrollLeft = 0;
+        } else {
+          container.scrollLeft += 1;
+        }
+      }, 30);
+    };
+
+    startAutoScroll();
+
+    return () => {
+      if (autoScrollRef.current) {
+        clearInterval(autoScrollRef.current);
+      }
+    };
+  }, [isPaused]);
+
+  // Track scroll progress
   useEffect(() => {
     const container = scrollContainerRef.current;
     if (!container) return;
@@ -82,6 +117,19 @@ export const StrategicRoadmapSlide = () => {
     container.addEventListener('scroll', handleScroll);
     return () => container.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Pause auto-scroll on user interaction
+  const handleUserInteraction = () => {
+    setIsPaused(true);
+    
+    if (pauseTimeoutRef.current) {
+      clearTimeout(pauseTimeoutRef.current);
+    }
+    
+    pauseTimeoutRef.current = window.setTimeout(() => {
+      setIsPaused(false);
+    }, 5000);
+  };
 
   const handleScrollbarClick = (e: React.MouseEvent<HTMLDivElement>) => {
     const scrollbar = scrollbarRef.current;
@@ -134,6 +182,9 @@ export const StrategicRoadmapSlide = () => {
             ref={scrollContainerRef}
             className="overflow-x-auto pb-8 scroll-smooth"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+            onClick={handleUserInteraction}
+            onMouseDown={handleUserInteraction}
+            onTouchStart={handleUserInteraction}
           >
             <style>{`
               .overflow-x-auto::-webkit-scrollbar {

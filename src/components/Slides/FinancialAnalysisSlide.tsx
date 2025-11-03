@@ -154,12 +154,12 @@ export const FinancialAnalysisSlide = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 1.2 }}
-          className="mt-8 text-center"
+          className="mt-4 text-center"
         >
           <Button
             size="lg"
             onClick={() => setShowDetails(true)}
-            className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg rounded-xl shadow-lg"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-4 text-base rounded-xl shadow-lg"
           >
             See Details
           </Button>
