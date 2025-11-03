@@ -6,10 +6,8 @@ import { useState, useRef, useEffect } from "react";
 export const StrategicRoadmapSlide = () => {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const scrollbarRef = useRef<HTMLDivElement>(null);
-  const autoScrollRef = useRef<number | null>(null);
 
   const phases = [
     {
@@ -85,49 +83,16 @@ export const StrategicRoadmapSlide = () => {
     return () => container.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Auto-scroll functionality
-  useEffect(() => {
-    const container = scrollContainerRef.current;
-    if (!container || isPaused) return;
-
-    const autoScroll = () => {
-      const maxScroll = container.scrollWidth - container.clientWidth;
-      const currentScroll = container.scrollLeft;
-      
-      if (currentScroll >= maxScroll) {
-        // Reset to start when reaching the end
-        container.scrollLeft = 0;
-      } else {
-        // Scroll smoothly to the right
-        container.scrollLeft += 1;
-      }
-      
-      autoScrollRef.current = requestAnimationFrame(autoScroll);
-    };
-
-    autoScrollRef.current = requestAnimationFrame(autoScroll);
-
-    return () => {
-      if (autoScrollRef.current) {
-        cancelAnimationFrame(autoScrollRef.current);
-      }
-    };
-  }, [isPaused]);
-
   const handleScrollbarClick = (e: React.MouseEvent<HTMLDivElement>) => {
     const scrollbar = scrollbarRef.current;
     const container = scrollContainerRef.current;
     if (!scrollbar || !container) return;
 
-    setIsPaused(true);
     const rect = scrollbar.getBoundingClientRect();
     const clickX = e.clientX - rect.left;
     const percentage = clickX / rect.width;
     const maxScroll = container.scrollWidth - container.clientWidth;
     container.scrollLeft = percentage * maxScroll;
-    
-    // Resume auto-scroll after 5 seconds
-    setTimeout(() => setIsPaused(false), 5000);
   };
 
   const handleScrollbarDrag = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -136,23 +101,11 @@ export const StrategicRoadmapSlide = () => {
     const container = scrollContainerRef.current;
     if (!scrollbar || !container) return;
 
-    setIsPaused(true);
     const rect = scrollbar.getBoundingClientRect();
     const dragX = e.clientX - rect.left;
     const percentage = Math.max(0, Math.min(1, dragX / rect.width));
     const maxScroll = container.scrollWidth - container.clientWidth;
     container.scrollLeft = percentage * maxScroll;
-  };
-
-  const handleMouseDown = () => {
-    setIsDragging(true);
-    setIsPaused(true);
-  };
-
-  const handleMouseUp = () => {
-    setIsDragging(false);
-    // Resume auto-scroll after 5 seconds
-    setTimeout(() => setIsPaused(false), 5000);
   };
 
   // Get indicator color based on phase status
@@ -177,13 +130,11 @@ export const StrategicRoadmapSlide = () => {
 
         <div className="relative">
           {/* Scrollable Timeline Container */}
-            <div 
-              ref={scrollContainerRef}
-              className="overflow-x-auto pb-8 scroll-smooth"
-              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-              onMouseEnter={() => setIsPaused(true)}
-              onMouseLeave={() => setIsPaused(false)}
-            >
+          <div 
+            ref={scrollContainerRef}
+            className="overflow-x-auto pb-8 scroll-smooth"
+            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+          >
             <style>{`
               .overflow-x-auto::-webkit-scrollbar {
                 display: none;
@@ -249,9 +200,9 @@ export const StrategicRoadmapSlide = () => {
               className="relative w-full h-3 bg-slate-700 rounded-full overflow-hidden cursor-pointer"
               onClick={handleScrollbarClick}
               onMouseMove={handleScrollbarDrag}
-              onMouseDown={handleMouseDown}
-              onMouseUp={handleMouseUp}
-              onMouseLeave={handleMouseUp}
+              onMouseDown={() => setIsDragging(true)}
+              onMouseUp={() => setIsDragging(false)}
+              onMouseLeave={() => setIsDragging(false)}
             >
               {/* Phase indicators on scrollbar */}
               <div className="absolute inset-0 flex items-center">
