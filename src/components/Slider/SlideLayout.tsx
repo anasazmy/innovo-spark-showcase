@@ -32,8 +32,7 @@ export const SlideLayout = ({
           <img
             src={circleImage}
             alt=""
-            className="absolute -right-[20%] top-1/2 -translate-y-1/2 w-[140%] h-auto opacity-[0.12]"
-            style={{ maxWidth: 'none' }}
+            className="absolute right-0 top-1/2 -translate-y-1/2 w-[35%] h-auto opacity-[0.15]"
           />
         </div>
       )}
