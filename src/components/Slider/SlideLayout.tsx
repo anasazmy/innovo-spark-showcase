@@ -38,16 +38,16 @@ export const SlideLayout = ({
       )}
 
       {/* Logo */}
-      <div className="absolute top-4 left-4 md:top-8 md:left-8 z-10">
+      <div className="absolute top-4 left-4 md:top-6 md:left-6 z-10">
         <img
           src={innovoBrandLogo}
           alt="Innovo"
-          className="h-8 md:h-10 w-auto"
+          className="h-10 md:h-14 w-auto"
         />
       </div>
 
-      {/* Content - Scrollable on mobile */}
-      <div className="w-full h-full flex flex-col items-center justify-center px-4 py-20 md:px-8 md:py-24 lg:px-16 overflow-y-auto relative z-10">
+      {/* Content - No scrolling, fit to viewport */}
+      <div className="w-full h-full flex flex-col items-center justify-center px-4 py-16 md:px-8 md:py-20 lg:px-12 overflow-hidden relative z-10">
         {children}
       </div>
     </div>
