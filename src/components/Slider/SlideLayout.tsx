@@ -27,11 +27,12 @@ export const SlideLayout = ({
     <div className={`relative w-full h-full ${bgClass} ${className}`}>
       {/* Brand Circles Background */}
       {showCircles && (
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
           <img
             src={circleImage}
             alt=""
-            className="w-full h-full object-contain opacity-10"
+            className="absolute -right-[20%] top-1/2 -translate-y-1/2 w-[140%] h-auto opacity-[0.12]"
+            style={{ maxWidth: 'none' }}
           />
         </div>
       )}
