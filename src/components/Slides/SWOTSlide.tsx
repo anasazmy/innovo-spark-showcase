@@ -4,7 +4,7 @@ import { TrendingUp, AlertTriangle, Target, Shield } from "lucide-react";
 
 export const SWOTSlide = () => {
   return (
-    <SlideLayout background="light">
+    <SlideLayout background="white">
       <div className="max-w-7xl">
         <motion.h1
           className="text-6xl font-bold text-foreground text-center mb-12"

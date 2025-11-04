@@ -13,7 +13,7 @@ export const ImplementationRoadmapSlide = () => {
   ];
 
   return (
-    <SlideLayout background="dark">
+    <SlideLayout background="white">
       <div className="max-w-7xl w-full">
         <motion.h1
           className="text-5xl md:text-6xl font-bold text-center mb-16"

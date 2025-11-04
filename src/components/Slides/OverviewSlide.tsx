@@ -11,7 +11,7 @@ export const OverviewSlide = () => {
   ];
 
   return (
-    <SlideLayout background="light">
+    <SlideLayout background="white">
       <div className="max-w-6xl">
         <motion.h1
           className="text-6xl font-bold text-foreground text-center mb-20"

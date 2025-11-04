@@ -63,7 +63,7 @@ export const VideoSlide = ({ title, subtitle, videoUrl, isBackground = false }: 
   }
 
   return (
-    <SlideLayout background="dark">
+    <SlideLayout background="white">
       <div className="max-w-6xl w-full">
         <motion.h2
           initial={{ opacity: 0, y: -20 }}

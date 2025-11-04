@@ -8,41 +8,52 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 210 20% 98%;
-    --foreground: 210 10% 15%;
+    /* Innovo Brand Colors */
+    --innovo-slate: 184 78% 7%;        /* #122023 */
+    --innovo-aqua: 178 81% 76%;        /* #9EF3EE */
+    --innovo-white: 0 0% 100%;         /* #FFFFFF */
+    --innovo-grey-mid: 197 15% 52%;    /* #6F8695 */
+    --innovo-grey-light: 168 5% 66%;   /* #A2ACAB */
+    
+    /* Semantic tokens mapped to brand colors */
+    --background: 0 0% 100%;           /* White */
+    --foreground: 184 78% 7%;          /* Slate */
 
     --card: 0 0% 100%;
-    --card-foreground: 210 10% 15%;
+    --card-foreground: 184 78% 7%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 210 10% 15%;
+    --popover-foreground: 184 78% 7%;
 
-    --primary: 187 100% 42%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 178 81% 76%;            /* Aqua */
+    --primary-foreground: 184 78% 7%;  /* Slate */
 
-    --secondary: 210 8% 25%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 178 81% 76%;          /* Aqua background */
+    --secondary-foreground: 184 78% 7%; /* Slate text */
 
-    --muted: 210 15% 90%;
-    --muted-foreground: 210 10% 45%;
+    --muted: 178 81% 96%;              /* Very light aqua */
+    --muted-foreground: 197 15% 52%;   /* Grey Mid */
 
-    --accent: 187 100% 50%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 178 81% 76%;             /* Aqua */
+    --accent-foreground: 184 78% 7%;   /* Slate */
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 210 15% 85%;
-    --input: 210 15% 90%;
-    --ring: 187 100% 42%;
+    --border: 178 81% 88%;
+    --input: 178 81% 96%;
+    --ring: 178 81% 76%;
 
     --radius: 0.5rem;
     
-    /* Innovo Custom Tokens */
-    --neon-cyan: 187 100% 50%;
-    --dark-charcoal: 210 10% 15%;
-    --industrial-gray: 210 8% 25%;
-    --light-surface: 210 20% 98%;
+    /* Text color tokens for consistency */
+    --text-headline-white: 184 78% 7%;      /* Slate on white */
+    --text-subhead-white: 197 15% 52%;      /* Grey Mid on white */
+    --text-body-white: 168 5% 66%;          /* Grey Light on white */
+    
+    --text-headline-aqua: 184 78% 7%;       /* Slate on aqua */
+    --text-subhead-aqua: 184 78% 7%;        /* Slate on aqua */
+    --text-body-aqua: 197 15% 52%;          /* Grey Mid on aqua */
     
     /* Animations */
     --transition-mechanical: cubic-bezier(0.4, 0.0, 0.2, 1);
@@ -111,10 +122,15 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    font-family: 'Poppins', sans-serif;
     font-feature-settings: "kern" 1, "liga" 1;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
   }
 
   /* Mechanical Animations */

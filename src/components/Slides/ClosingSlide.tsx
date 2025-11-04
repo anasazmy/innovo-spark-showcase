@@ -5,7 +5,7 @@ import { Mail, Download, RotateCcw } from "lucide-react";
 
 export const ClosingSlide = () => {
   return (
-    <SlideLayout background="gradient">
+    <SlideLayout background="aqua">
       <div className="max-w-4xl w-full text-center">
         <motion.h2
           initial={{ opacity: 0, y: -20 }}

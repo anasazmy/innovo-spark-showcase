@@ -1,42 +1,52 @@
 import { ReactNode } from "react";
-import innovoLogo from "@/assets/innovo-logo.png";
-import innovoLogoDark from "@/assets/innovo-logo-dark.png";
+import innovoBrandLogo from "@/assets/innovo-brand-logo.png";
+import aquaCircles from "@/assets/aqua-circles.png";
+import whiteCircles from "@/assets/white-circles.png";
 
 interface SlideLayoutProps {
   children: ReactNode;
   className?: string;
-  background?: "light" | "dark" | "gradient";
+  background?: "white" | "aqua";
+  showCircles?: boolean;
 }
 
 export const SlideLayout = ({
   children,
   className = "",
-  background = "light",
+  background = "white",
+  showCircles = true,
 }: SlideLayoutProps) => {
   const bgClass = {
-    light: "bg-background",
-    dark: "bg-secondary",
-    gradient: "bg-gradient-to-br from-background via-muted to-background",
+    white: "bg-white",
+    aqua: "bg-[#9EF3EE]",
   }[background];
 
-  const isDark = background === "dark";
+  const circleImage = background === "aqua" ? whiteCircles : aquaCircles;
 
   return (
     <div className={`relative w-full h-full ${bgClass} ${className}`}>
-      {/* Logo with backdrop for dark slides */}
+      {/* Brand Circles Background */}
+      {showCircles && (
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
+          <img
+            src={circleImage}
+            alt=""
+            className="w-full h-full object-contain opacity-10"
+          />
+        </div>
+      )}
+
+      {/* Logo */}
       <div className="absolute top-4 left-4 md:top-8 md:left-8 z-10">
-        {isDark && (
-          <div className="absolute inset-0 -m-0.5 bg-white/5 backdrop-blur-sm rounded-md" />
-        )}
         <img
-          src={isDark ? innovoLogoDark : innovoLogo}
+          src={innovoBrandLogo}
           alt="Innovo"
-          className={`${isDark ? 'h-6' : 'h-16'} w-auto opacity-90 relative z-10`}
+          className="h-8 md:h-10 w-auto"
         />
       </div>
 
       {/* Content - Scrollable on mobile */}
-      <div className="w-full h-full flex flex-col items-center justify-center px-4 py-20 md:px-8 md:py-24 lg:px-16 overflow-y-auto">
+      <div className="w-full h-full flex flex-col items-center justify-center px-4 py-20 md:px-8 md:py-24 lg:px-16 overflow-y-auto relative z-10">
         {children}
       </div>
     </div>

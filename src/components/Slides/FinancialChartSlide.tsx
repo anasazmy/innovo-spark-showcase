@@ -21,13 +21,13 @@ export const FinancialChartSlide = () => {
   ];
 
   return (
-    <SlideLayout background="dark">
+    <SlideLayout background="aqua">
       <div className="max-w-7xl w-full">
         <motion.h2
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="text-5xl md:text-6xl font-bold text-white text-center mb-4"
+          className="text-5xl md:text-6xl font-semibold text-[#122023] text-center mb-4"
         >
           Financial Outlook & Growth Projections
         </motion.h2>
@@ -35,7 +35,7 @@ export const FinancialChartSlide = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-xl text-primary text-center mb-12"
+          className="text-xl text-[#122023] text-center mb-12 font-medium"
         >
           36-Month Revenue, Investment & Net Profit Trajectory
         </motion.p>

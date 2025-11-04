@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 export const StrategySlide = () => {
   return (
-    <SlideLayout background="gradient">
+    <SlideLayout background="white">
       <div className="max-w-6xl space-y-12">
         <motion.h1
           className="text-6xl font-bold text-foreground text-center mb-12"

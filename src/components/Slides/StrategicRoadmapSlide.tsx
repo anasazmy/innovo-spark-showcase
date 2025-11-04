@@ -165,7 +165,7 @@ export const StrategicRoadmapSlide = () => {
   };
 
   return (
-    <SlideLayout background="dark">
+    <SlideLayout background="aqua">
       <div className="max-w-7xl w-full">
         <motion.h2
           initial={{ opacity: 0, y: -20 }}

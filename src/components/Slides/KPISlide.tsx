@@ -80,7 +80,7 @@ export const KPISlide = () => {
   const [showDetails, setShowDetails] = useState(false);
 
   return (
-    <SlideLayout background="gradient">
+    <SlideLayout background="aqua">
       <div className="max-w-6xl w-full">
         <motion.div
           initial={{ opacity: 0, y: -20 }}

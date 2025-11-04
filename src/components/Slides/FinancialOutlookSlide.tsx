@@ -25,7 +25,7 @@ export const FinancialOutlookSlide = () => {
   const currentIdx = data.length ? data.length - 1 : 0;
 
   return (
-    <SlideLayout background="light">
+    <SlideLayout background="white">
       <div className="max-w-5xl w-full">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}

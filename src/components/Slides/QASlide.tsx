@@ -19,7 +19,7 @@ export const QASlide = () => {
   ];
 
   return (
-    <SlideLayout background="gradient">
+    <SlideLayout background="aqua">
       <div className="max-w-5xl w-full text-center">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}

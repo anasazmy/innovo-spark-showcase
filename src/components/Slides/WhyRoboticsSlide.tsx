@@ -22,7 +22,7 @@ export const WhyRoboticsSlide = () => {
   ];
 
   return (
-    <SlideLayout background="gradient">
+    <SlideLayout background="white">
       <div className="max-w-6xl w-full">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}

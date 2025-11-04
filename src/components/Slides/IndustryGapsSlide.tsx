@@ -46,7 +46,7 @@ export const IndustryGapsSlide = () => {
       />
       <div className="absolute inset-0 bg-black/70" />
       
-      <SlideLayout background="dark">
+      <SlideLayout background="white">
         <div className="max-w-6xl w-full relative z-10">
         <motion.h2
           initial={{ opacity: 0, y: -20 }}

@@ -4,13 +4,13 @@ import { Bot, User, Grid3x3, Clock, Users } from "lucide-react";
 
 export const AreaCoveredSlide = () => {
   return (
-    <SlideLayout background="dark">
+    <SlideLayout background="white">
       <div className="max-w-6xl w-full">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="text-4xl md:text-5xl font-bold text-center mb-12 text-cyan-400"
+          className="text-4xl md:text-5xl font-semibold text-center mb-12 text-[#122023]"
         >
           Area Covered & Productivity
         </motion.h2>
