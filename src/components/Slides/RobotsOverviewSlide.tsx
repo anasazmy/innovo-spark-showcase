@@ -27,7 +27,7 @@ export const RobotsOverviewSlide = () => {
     <SlideLayout background="white">
       <div className="max-w-7xl">
         <motion.h1
-          className="text-6xl font-bold text-foreground text-center mb-16"
+          className="text-4xl font-bold text-foreground text-center mb-6"
           initial={{ opacity: 0, y: -50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
@@ -36,7 +36,7 @@ export const RobotsOverviewSlide = () => {
         </motion.h1>
 
         <motion.div 
-          className="grid grid-cols-3 gap-6 max-h-[600px] overflow-y-auto pr-4"
+          className="grid grid-cols-3 gap-4"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
@@ -56,17 +56,17 @@ export const RobotsOverviewSlide = () => {
               transition={{ duration: 0.2, ease: "easeOut" }}
               style={{ willChange: "transform, opacity" }}
             >
-              <div className="aspect-square bg-gradient-to-br from-muted to-background p-3 flex items-center justify-center">
+              <div className="aspect-square bg-gradient-to-br from-muted to-background p-2 flex items-center justify-center">
                 <img
                   src={robot.image}
                   alt={robot.name}
-                  className="w-full h-full object-contain max-h-[180px]"
+                  className="w-full h-full object-contain max-h-[120px]"
                 />
               </div>
-              <div className="p-3 text-center bg-primary/5">
-                <h3 className="font-semibold text-foreground text-base">{robot.name}</h3>
+              <div className="p-2 text-center bg-primary/5">
+                <h3 className="font-semibold text-foreground text-sm">{robot.name}</h3>
                 {robot.model && (
-                  <p className="text-primary text-sm mt-1">{robot.model}</p>
+                  <p className="text-primary text-xs mt-1">{robot.model}</p>
                 )}
               </div>
             </motion.div>

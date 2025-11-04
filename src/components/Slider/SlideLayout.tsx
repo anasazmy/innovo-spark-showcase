@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 import innovoBrandLogo from "@/assets/innovo-brand-logo.png";
 import aquaCircles from "@/assets/aqua-circles.png";
 import whiteCircles from "@/assets/white-circles.png";
+import slateCircles from "@/assets/circles-slate.png";
 
 interface SlideLayoutProps {
   children: ReactNode;
@@ -21,7 +22,7 @@ export const SlideLayout = ({
     aqua: "bg-[#9EF3EE]",
   }[background];
 
-  const circleImage = background === "aqua" ? whiteCircles : aquaCircles;
+  const circleImage = background === "aqua" ? whiteCircles : slateCircles;
 
   return (
     <div className={`relative w-full h-full ${bgClass} ${className}`}>
