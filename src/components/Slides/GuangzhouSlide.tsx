@@ -3,9 +3,11 @@ import { SlideLayout } from "../Slider/SlideLayout";
 import guangzhou1 from "@/assets/guangzhou-1.jpg";
 import guangzhou2 from "@/assets/guangzhou-2.jpg";
 import guangzhou3 from "@/assets/guangzhou-3.jpg";
+import guangzhouBg from "@/assets/guangzhou-bg.jpg";
+import guangzhou4 from "@/assets/guangzhou-4.jpg";
 import { useState, useEffect, useRef } from "react";
 
-const images = [guangzhou1, guangzhou2, guangzhou3];
+const images = [guangzhou1, guangzhou2, guangzhou3, guangzhou4];
 
 export const GuangzhouSlide = () => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
@@ -24,7 +26,7 @@ export const GuangzhouSlide = () => {
       {/* Background Image with Blur */}
       <div className="absolute inset-0">
         <img
-          src={guangzhou1}
+          src={guangzhouBg}
           alt="Guangzhou Airport Background"
           className="w-full h-full object-cover blur-sm"
         />
@@ -67,7 +69,7 @@ export const GuangzhouSlide = () => {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="grid grid-cols-2 gap-4"
             >
-              {images.slice(0, 2).map((img, index) => (
+              {images.slice(1, 3).map((img, index) => (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, y: 20 }}

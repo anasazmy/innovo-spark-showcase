@@ -24,7 +24,7 @@ export const WhyRoboticsSlide = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="text-4xl md:text-6xl font-bold text-center mb-16 bg-gradient-to-r from-primary via-cyan-400 to-primary bg-clip-text text-transparent"
+          className="text-3xl md:text-4xl lg:text-5xl font-bold text-center mb-8 text-foreground"
         >
           Goals
         </motion.h2>
@@ -47,24 +47,24 @@ export const WhyRoboticsSlide = () => {
             className="w-full max-w-2xl"
           >
             <motion.div 
-              className="bg-card/50 backdrop-blur-sm border-2 border-primary/30 rounded-2xl p-10 hover:border-primary/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/20"
+              className="bg-card/50 backdrop-blur-sm border-2 border-primary/30 rounded-2xl p-6 hover:border-primary/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/20"
               whileHover={{ y: -5, scale: 1.02 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
               style={{ willChange: "transform, opacity" }}
             >
-              <div className="flex flex-col items-center text-center gap-6">
+              <div className="flex flex-col items-center text-center gap-4">
                 <motion.div 
-                  className="p-6 rounded-full bg-primary/10 group-hover:bg-primary/20 transition-colors"
+                  className="p-4 rounded-full bg-primary/10 group-hover:bg-primary/20 transition-colors"
                   whileInView={{ scale: [0.8, 1.05, 1], rotate: [0, 5, 0] }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5 }}
                 >
-                  <centralBenefit.icon className="w-16 h-16 text-primary" />
+                  <centralBenefit.icon className="w-12 h-12 text-primary" />
                 </motion.div>
-                <h3 className="text-2xl font-bold text-foreground">
+                <h3 className="text-xl md:text-2xl font-bold text-foreground">
                   {centralBenefit.title}
                 </h3>
-                <p className="text-muted-foreground leading-relaxed text-lg">
+                <p className="text-muted-foreground leading-relaxed text-base">
                   {centralBenefit.description}
                 </p>
               </div>
@@ -82,24 +82,24 @@ export const WhyRoboticsSlide = () => {
               className="w-full max-w-xl"
             >
               <motion.div 
-                className="bg-card/50 backdrop-blur-sm border border-primary/20 rounded-2xl p-8 hover:border-primary/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/20"
+                className="bg-card/50 backdrop-blur-sm border border-primary/20 rounded-2xl p-5 hover:border-primary/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/20"
                 whileHover={{ y: -5, scale: 1.02 }}
                 transition={{ duration: 0.2, ease: "easeOut" }}
                 style={{ willChange: "transform, opacity" }}
               >
-                <div className="flex flex-col items-center text-center gap-6">
+                <div className="flex flex-col items-center text-center gap-4">
                   <motion.div 
-                    className="p-4 rounded-full bg-primary/10 group-hover:bg-primary/20 transition-colors"
+                    className="p-3 rounded-full bg-primary/10 group-hover:bg-primary/20 transition-colors"
                     whileInView={{ scale: [0.8, 1.05, 1], rotate: [0, 5, 0] }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5 }}
                   >
-                    <benefit.icon className="w-12 h-12 text-primary" />
+                    <benefit.icon className="w-10 h-10 text-primary" />
                   </motion.div>
-                  <h3 className="text-xl font-bold text-foreground">
+                  <h3 className="text-lg font-bold text-foreground">
                     {benefit.title}
                   </h3>
-                  <p className="text-muted-foreground leading-relaxed">
+                  <p className="text-muted-foreground leading-relaxed text-sm">
                     {benefit.description}
                   </p>
                 </div>

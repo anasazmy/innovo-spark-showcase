@@ -74,7 +74,7 @@ export const IndustryGapsSlide = () => {
                 initial={{ opacity: 0, y: 50 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.4 + index * 0.2 }}
-                className="bg-card/10 backdrop-blur-sm border border-primary/20 rounded-lg p-8 text-center hover:border-primary/50 transition-colors"
+                className="bg-white backdrop-blur-sm border border-primary/20 rounded-lg p-8 text-center hover:border-primary/50 transition-colors"
               >
                 <motion.div
                   animate={{
@@ -90,10 +90,10 @@ export const IndustryGapsSlide = () => {
                 >
                   <Icon className="w-10 h-10 text-primary" />
                 </motion.div>
-                <h3 className="text-2xl font-bold text-white mb-4">
+                <h3 className="text-2xl font-bold text-[#9EF3EE] mb-4">
                   {challenge.title}
                 </h3>
-                <p className="text-gray-300 text-lg">
+                <p className="text-[#122023] text-lg">
                   {challenge.description}
                 </p>
               </motion.div>
