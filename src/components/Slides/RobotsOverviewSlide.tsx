@@ -100,7 +100,6 @@ export const RobotsOverviewSlide = () => {
               </div>
               <div className="p-3 text-center bg-primary/5">
                 <h3 className="font-semibold text-foreground text-base">{robot.name}</h3>
-                {robot.model}
               </div>
             </motion.div>)}
         </motion.div>
