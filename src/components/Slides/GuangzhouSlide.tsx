@@ -33,14 +33,19 @@ export const GuangzhouSlide = () => {
 
       <SlideLayout background="aqua" showCircles={false} className="!bg-transparent">
         <div className="max-w-7xl w-full relative z-10">
-          <motion.h2
+          <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground text-center mb-8"
+            className="text-center mb-8"
           >
-            Guangzhou Airport
-          </motion.h2>
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-3">
+              Guangzhou Airport
+            </h2>
+            <p className="text-2xl md:text-3xl font-semibold text-primary">
+              Exploration Trip to China
+            </p>
+          </motion.div>
 
           <div className="grid md:grid-cols-2 gap-8 items-center">
             {/* Video */}
