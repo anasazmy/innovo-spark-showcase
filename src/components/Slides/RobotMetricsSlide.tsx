@@ -54,7 +54,7 @@ export const RobotMetricsSlide = ({
 
   return (
     <SlideLayout background="white">
-      <div className="max-w-6xl w-full">
+      <div className="max-w-7xl w-full">
         <motion.h2
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -64,7 +64,7 @@ export const RobotMetricsSlide = ({
           {title}
         </motion.h2>
 
-        <div className="grid md:grid-cols-2 gap-8 items-center">
+        <div className="grid md:grid-cols-[1.5fr_1fr] gap-8 items-center">
           {/* Video */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
