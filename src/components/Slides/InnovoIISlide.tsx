@@ -11,7 +11,7 @@ export const InnovoIISlide = () => {
     }
   }, []);
   return <SlideLayout background="white">
-      <div className="max-w-6xl w-full">
+      <div className="max-w-6xl w-full mt-12">
         <motion.h2 initial={{
         opacity: 0,
         y: -20
