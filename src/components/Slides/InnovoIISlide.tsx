@@ -44,7 +44,7 @@ export const InnovoIISlide = () => {
         duration: 0.6,
         delay: 0.4
       }} className="w-full aspect-video rounded-lg overflow-hidden shadow-2xl">
-              <video ref={videoRef} src="https://res.cloudinary.com/debbvreyw/video/upload/v1762322672/innovo_robot_V2_n8plpi.mp4" controls loop playsInline className="w-full h-full object-cover" />
+              <video ref={videoRef} src="https://res.cloudinary.com/debbvreyw/video/upload/v1762350913/innovo_new_1_rn7z52.mp4" controls loop playsInline className="w-full h-full object-cover" />
         </motion.div>
       </div>
     </SlideLayout>;
