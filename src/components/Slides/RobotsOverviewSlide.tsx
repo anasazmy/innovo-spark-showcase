@@ -20,7 +20,6 @@ export const RobotsOverviewSlide = () => {
     { name: "Walls Grinding", model: "", image: wallsGrinding },
     { name: "Rebar Tying", model: "HKCRC", image: rebarTying },
     { name: "Intelligent Marking", model: "", image: intelligentMarking },
-    { name: "Inspection Drone", model: "", image: inspectionDrone },
   ];
 
   return (
@@ -36,7 +35,7 @@ export const RobotsOverviewSlide = () => {
         </motion.h1>
 
         <motion.div 
-          className="grid grid-cols-3 gap-4"
+          className="grid grid-cols-4 gap-6 justify-items-center"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
@@ -47,7 +46,7 @@ export const RobotsOverviewSlide = () => {
           {robots.map((robot, index) => (
             <motion.div
               key={index}
-              className="bg-card rounded-xl shadow-lg overflow-hidden border border-border hover:shadow-2xl transition-all duration-300"
+              className="bg-card rounded-xl shadow-lg overflow-hidden border border-border hover:shadow-2xl transition-all duration-300 w-full max-w-[200px]"
               variants={{
                 hidden: { opacity: 0, y: 30 },
                 visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
@@ -56,17 +55,17 @@ export const RobotsOverviewSlide = () => {
               transition={{ duration: 0.2, ease: "easeOut" }}
               style={{ willChange: "transform, opacity" }}
             >
-              <div className="aspect-square bg-gradient-to-br from-muted to-background p-2 flex items-center justify-center">
+              <div className="aspect-square bg-gradient-to-br from-muted to-background p-3 flex items-center justify-center">
                 <img
                   src={robot.image}
                   alt={robot.name}
-                  className="w-full h-full object-contain max-h-[120px]"
+                  className="w-full h-full object-contain max-h-[140px]"
                 />
               </div>
-              <div className="p-2 text-center bg-primary/5">
-                <h3 className="font-semibold text-foreground text-sm">{robot.name}</h3>
+              <div className="p-3 text-center bg-primary/5">
+                <h3 className="font-semibold text-foreground text-base">{robot.name}</h3>
                 {robot.model && (
-                  <p className="text-primary text-xs mt-1">{robot.model}</p>
+                  <p className="text-primary text-sm mt-1">{robot.model}</p>
                 )}
               </div>
             </motion.div>

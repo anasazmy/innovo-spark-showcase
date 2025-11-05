@@ -27,7 +27,7 @@ export const QASlide = () => {
           transition={{ duration: 0.8 }}
           className="mb-12"
         >
-          <h2 className="text-6xl md:text-8xl font-bold mb-6 bg-gradient-to-r from-primary via-cyan-400 to-primary bg-clip-text text-transparent">
+          <h2 className="text-6xl md:text-8xl font-bold mb-6 text-foreground">
             Thank You
           </h2>
           <p className="text-2xl md:text-3xl text-muted-foreground mb-8">

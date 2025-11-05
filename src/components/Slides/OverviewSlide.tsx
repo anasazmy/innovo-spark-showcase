@@ -7,7 +7,7 @@ export const OverviewSlide = () => {
     { icon: Target, title: "Industry Context & Why Robots?", number: 1 },
     { icon: Layers, title: "Our Strategy", number: 2 },
     { icon: BarChart3, title: "SWOT Analysis & Process Roadmap", number: 3 },
-    { icon: Cpu, title: "Available Technology & innovo's Priorities", number: 4 },
+    { icon: Cpu, title: "Available Technology & Innovo's Priorities", number: 4 },
   ];
 
   return (

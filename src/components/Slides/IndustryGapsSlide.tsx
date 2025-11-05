@@ -46,13 +46,13 @@ export const IndustryGapsSlide = () => {
       />
       <div className="absolute inset-0 bg-black/70" />
       
-      <SlideLayout background="white">
+      <SlideLayout background="aqua" showCircles={false}>
         <div className="max-w-6xl w-full relative z-10">
         <motion.h2
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="text-4xl md:text-5xl lg:text-6xl font-bold text-white text-center mb-4"
+          className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground text-center mb-4"
         >
           Global Construction Industry
         </motion.h2>

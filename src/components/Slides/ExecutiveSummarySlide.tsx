@@ -32,9 +32,22 @@ export const ExecutiveSummarySlide = () => {
             whileHover={{ y: -5, scale: 1.02 }}
             style={{ willChange: "transform, opacity" }}
           >
-            <h3 className="text-xl font-semibold text-primary mb-4">Vision</h3>
-            <p className="text-muted-foreground leading-relaxed">
-              Transform innovo Group's construction operations through strategic adoption of robotics,
+            <motion.div
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="flex justify-center mb-4"
+            >
+              <div className="p-4 rounded-full bg-primary/10">
+                <svg className="w-8 h-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+              </div>
+            </motion.div>
+            <h3 className="text-xl font-semibold text-primary mb-4 text-center">Vision</h3>
+            <p className="text-muted-foreground leading-relaxed text-sm">
+              Transform Innovo Group's construction operations through strategic adoption of robotics,
               positioning the company as an industry leader in innovation and efficiency.
             </p>
           </motion.div>
@@ -48,8 +61,20 @@ export const ExecutiveSummarySlide = () => {
             whileHover={{ y: -5, scale: 1.02 }}
             style={{ willChange: "transform, opacity" }}
           >
-            <h3 className="text-xl font-semibold text-primary mb-4">Strategic Rationale</h3>
-            <ul className="text-muted-foreground space-y-2 text-sm">
+            <motion.div
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+              className="flex justify-center mb-4"
+            >
+              <div className="p-4 rounded-full bg-primary/10">
+                <svg className="w-8 h-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+            </motion.div>
+            <h3 className="text-xl font-semibold text-primary mb-4 text-center">Strategic Rationale</h3>
+            <ul className="text-muted-foreground space-y-2 text-xs">
               <li>• Enable significant resource utilisation reductions</li>
               <li>• Minimise dependency on subcontractors</li>
               <li>• Unlock new profit opportunities</li>
@@ -66,8 +91,20 @@ export const ExecutiveSummarySlide = () => {
             whileHover={{ y: -5, scale: 1.02 }}
             style={{ willChange: "transform, opacity" }}
           >
-            <h3 className="text-xl font-semibold text-primary mb-4">Pilot Success</h3>
-            <p className="text-muted-foreground leading-relaxed">
+            <motion.div
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.5 }}
+              className="flex justify-center mb-4"
+            >
+              <div className="p-4 rounded-full bg-primary/10">
+                <svg className="w-8 h-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                </svg>
+              </div>
+            </motion.div>
+            <h3 className="text-xl font-semibold text-primary mb-4 text-center">Pilot Success</h3>
+            <p className="text-muted-foreground leading-relaxed text-sm">
               Floor paving robot piloted at Saadiyat Lagoons and St. Regis Residence—
               demonstrated measurable gains in productivity, cost savings, and quality.
             </p>

@@ -68,7 +68,7 @@ export const HeroSlide = () => {
             className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground mb-6 leading-tight"
           >
             Robotics in{" "}
-            <span className="text-primary">Construction</span>
+            <span className="text-[#122023]">Construction</span>
           </motion.h1>
           
           <motion.p
@@ -77,9 +77,7 @@ export const HeroSlide = () => {
             transition={{ duration: 0.6, delay: 0.6 }}
             className="text-2xl md:text-3xl lg:text-4xl font-semibold mb-8"
           >
-            <span className="neon-text">Performance.</span>{" "}
-            <span className="neon-text">Precision.</span>{" "}
-            <span className="neon-text">Profitability.</span>
+            <span className="neon-text">Performance, precision, and profitability.</span>
           </motion.p>
 
           <motion.p

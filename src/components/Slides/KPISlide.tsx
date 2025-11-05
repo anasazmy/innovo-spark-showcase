@@ -30,18 +30,11 @@ const kpis: KPI[] = [
     color: "text-accent",
   },
   {
-    icon: Target,
-    value: 99,
-    suffix: "%",
-    label: "Precision Accuracy",
-    color: "text-primary",
-  },
-  {
     icon: TrendingUp,
     value: 60,
     suffix: "%",
     label: "Cost Savings",
-    color: "text-accent",
+    color: "text-primary",
   },
 ];
 
@@ -102,7 +95,7 @@ export const KPISlide = () => {
           Quantifiable Performance Gains from Robotics
         </motion.p>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid md:grid-cols-3 gap-8">
           {kpis.map((kpi, index) => {
             const Icon = kpi.icon;
             return (
@@ -136,65 +129,6 @@ export const KPISlide = () => {
           })}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 1 }}
-          className="mt-12 text-center"
-        >
-          <Button
-            size="lg"
-            onClick={() => setShowDetails(true)}
-            className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg rounded-xl"
-          >
-            See Details
-          </Button>
-        </motion.div>
-
-        {/* Details Dialog */}
-        <Dialog open={showDetails} onOpenChange={setShowDetails}>
-          <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
-            <DialogHeader>
-              <DialogTitle className="text-2xl font-bold">Tile Paver Robot - Detailed Comparison</DialogTitle>
-            </DialogHeader>
-            <div className="mt-4">
-              <div className="overflow-x-auto">
-                <table className="w-full border-collapse">
-                  <thead>
-                    <tr className="bg-muted">
-                      <th className="border border-border p-3 text-left font-semibold">Criteria</th>
-                      <th className="border border-border p-3 text-left font-semibold">Human</th>
-                      <th className="border border-border p-3 text-left font-semibold text-primary">Robot</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td className="border border-border p-3 font-medium">Productivity</td>
-                      <td className="border border-border p-3">2.5 m²/hr</td>
-                      <td className="border border-border p-3 text-primary font-semibold">13 m²/hr</td>
-                    </tr>
-                    <tr className="bg-muted/50">
-                      <td className="border border-border p-3 font-medium">Manpower</td>
-                      <td className="border border-border p-3">5 masons + 5 Helpers</td>
-                      <td className="border border-border p-3 text-primary font-semibold">1 Mason + 1 Operator + 1 Helper</td>
-                    </tr>
-                    <tr>
-                      <td className="border border-border p-3 font-medium">Cost / unit</td>
-                      <td className="border border-border p-3">AED 28</td>
-                      <td className="border border-border p-3 text-primary font-semibold">AED 11</td>
-                    </tr>
-                    <tr className="bg-green-500/10">
-                      <td className="border border-border p-3 font-bold">Profit</td>
-                      <td colSpan={2} className="border border-border p-3 text-center">
-                        <span className="text-green-500 font-bold text-xl">AED 17 / m² = 60%</span>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </DialogContent>
-        </Dialog>
       </div>
     </SlideLayout>
   );

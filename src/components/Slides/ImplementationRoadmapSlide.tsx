@@ -46,7 +46,7 @@ export const ImplementationRoadmapSlide = () => {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ delay: index * 0.15, duration: 0.6, type: "spring" }}
               >
-                {/* Phase Number Badge */}
+                {/* Arrow Badge */}
                 <motion.div 
                   className={`absolute -top-4 -right-4 w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg shadow-lg ${
                     isCurrent 
@@ -59,7 +59,7 @@ export const ImplementationRoadmapSlide = () => {
                   animate={{ rotate: 0, scale: 1 }}
                   transition={{ delay: index * 0.15 + 0.3, duration: 0.5 }}
                 >
-                  {phase.number}
+                  →
                 </motion.div>
 
                 {/* Status Icon */}
