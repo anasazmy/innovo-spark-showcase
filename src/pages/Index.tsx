@@ -1,5 +1,6 @@
 import { SliderContainer } from "@/components/Slider/SliderContainer";
 import { HeroSlide } from "@/components/Slides/HeroSlide";
+import { IndexSlide } from "@/components/Slides/IndexSlide";
 import { ExecutiveSummarySlide } from "@/components/Slides/ExecutiveSummarySlide";
 import { OverviewSlide } from "@/components/Slides/OverviewSlide";
 import { IndustryGapsSlide } from "@/components/Slides/IndustryGapsSlide";
@@ -26,7 +27,10 @@ const Index = () => {
       {/* Slide 1: Hero */}
       <HeroSlide />
       
-      {/* Slide 2: Executive Summary */}
+      {/* Slide 2: Index */}
+      <IndexSlide />
+      
+      {/* Slide 3: Executive Summary */}
       <ExecutiveSummarySlide />
       
       {/* Slide 3: Overview */}
