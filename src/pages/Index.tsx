@@ -3,8 +3,7 @@ import { HeroSlide } from "@/components/Slides/HeroSlide";
 import { IndexSlide } from "@/components/Slides/IndexSlide";
 import { ExecutiveSummarySlide } from "@/components/Slides/ExecutiveSummarySlide";
 import { OverviewSlide } from "@/components/Slides/OverviewSlide";
-import { IndustryGapsSlide } from "@/components/Slides/IndustryGapsSlide";
-import { WhyRoboticsSlide } from "@/components/Slides/WhyRoboticsSlide";
+import { GoalsAndChallengesSlide } from "@/components/Slides/GoalsAndChallengesSlide";
 import { StrategySlide } from "@/components/Slides/StrategySlide";
 import { SWOTSlide } from "@/components/Slides/SWOTSlide";
 import { ImplementationRoadmapSlide } from "@/components/Slides/ImplementationRoadmapSlide";
@@ -33,14 +32,11 @@ const Index = () => {
       {/* Slide 3: Executive Summary */}
       <ExecutiveSummarySlide />
       
-      {/* Slide 3: Overview */}
+      {/* Slide 4: Overview */}
       <OverviewSlide />
       
-      {/* Slide 4: Industry Gaps */}
-      <IndustryGapsSlide />
-      
-      {/* Slide 5: Goals (formerly Why Robotics) */}
-      <WhyRoboticsSlide />
+      {/* Slide 5: Strategic Goals & Key Challenges */}
+      <GoalsAndChallengesSlide />
       
       {/* Slide 6: Strategy */}
       <StrategySlide />
