@@ -16,12 +16,12 @@ export const ImplementationRoadmapSlide = () => {
     <SlideLayout background="white">
       <div className="max-w-7xl w-full">
         <motion.h1
-          className="text-5xl md:text-6xl font-bold text-center mb-16 text-[#122023]"
+          className="text-4xl md:text-5xl font-bold text-foreground text-left mb-12"
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          Implementation Roadmap
+          3. Implementation Process Roadmap
         </motion.h1>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -42,19 +42,22 @@ export const ImplementationRoadmapSlide = () => {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ delay: index * 0.15, duration: 0.6, type: "spring" }}
               >
-                {/* Arrow Badge */}
-                <motion.div 
-                  className="absolute -top-4 -right-4 w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl shadow-lg"
-                  style={{ 
-                    backgroundColor: phase.color,
-                    color: phase.color === '#f5f2b8' ? '#122023' : '#fff'
-                  }}
-                  initial={{ rotate: -180, scale: 0 }}
-                  animate={{ rotate: 0, scale: 1 }}
-                  transition={{ delay: index * 0.15 + 0.3, duration: 0.5 }}
-                >
-                  →
-                </motion.div>
+                {/* Arrow Badge - pointing direction based on position */}
+                {index < phases.length - 1 && (
+                  <motion.div 
+                    className="absolute -right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full flex items-center justify-center font-bold text-2xl shadow-lg"
+                    style={{ 
+                      backgroundColor: phase.color,
+                      color: phase.color === '#f5f2b8' ? '#122023' : '#fff'
+                    }}
+                    initial={{ rotate: -180, scale: 0 }}
+                    animate={{ rotate: 0, scale: 1 }}
+                    transition={{ delay: index * 0.15 + 0.3, duration: 0.5 }}
+                  >
+                    {/* Arrow points right for items 0,1,3,4 and down for items 2 */}
+                    {index === 2 ? '↓' : '→'}
+                  </motion.div>
+                )}
 
                 {/* Status Icon */}
                 <motion.div 
