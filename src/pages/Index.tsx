@@ -21,6 +21,7 @@ import { NewConclusionSlide } from "@/components/Slides/NewConclusionSlide";
 import { QASlide } from "@/components/Slides/QASlide";
 import { RobotMetricsSlide } from "@/components/Slides/RobotMetricsSlide";
 import { VideoBackgroundSlide } from "@/components/Slides/VideoBackgroundSlide";
+import { AdoptionPlanSlide } from "@/components/Slides/AdoptionPlanSlide";
 
 const Index = () => {
   return (
@@ -119,7 +120,10 @@ const Index = () => {
         costSaving="20%"
       />
       
-      {/* Slide 24: Strategic Roadmap */}
+      {/* Slide 24: Adoption Plan & Conclusion */}
+      <AdoptionPlanSlide />
+      
+      {/* Slide 25: Strategic Roadmap */}
       <NewStrategicRoadmapSlide />
       
       {/* Slide 25: Conclusion */}
