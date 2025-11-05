@@ -2,109 +2,115 @@ import { SlideLayout } from "../Slider/SlideLayout";
 import { motion } from "framer-motion";
 
 export const StrategySlide = () => {
+  const shortTermItems = [
+    {
+      title: "Budget Allocation:",
+      description: "Invest AED 15M in robotics and technology during 2026."
+    },
+    {
+      title: "Initial Deployment:",
+      description: "Introduce one robot of each type for key activities."
+    },
+    {
+      title: "Full Rollout:",
+      description: "Complete deployment across all innovo projects by December 2026."
+    },
+    {
+      title: "Partnerships:",
+      description: "Engage in collaborations with manufacturers to deliver tailored solutions."
+    },
+    {
+      title: "Continuous Monitoring:",
+      description: "Track emerging technologies and integrate updates promptly."
+    }
+  ];
+
+  const longTermItems = [
+    {
+      title: "Regional & Global Leadership:",
+      description: "Position innovo as a leader in robotics-driven construction."
+    },
+    {
+      title: "Efficiency & Profitability:",
+      description: "Reduce subcontractor dependency, minimise manpower, and maximise cost savings."
+    },
+    {
+      title: "Competitive Advantage:",
+      description: "Enhance innovo's tender competitiveness through reduced costs and improved productivity."
+    },
+    {
+      title: "Technology Integration:",
+      description: "Combine robotics with digital platforms (BIM, AI) for advanced automation."
+    },
+    {
+      title: "Innovation Pipeline:",
+      description: "Maintain partnerships and R&D for future-proof solutions."
+    }
+  ];
+
   return (
     <SlideLayout background="white">
-      <div className="max-w-6xl space-y-12">
+      <div className="max-w-7xl w-full">
         <motion.h1
-          className="text-6xl font-bold text-foreground text-center mb-12"
-          initial={{ opacity: 0, y: -50 }}
+          className="text-4xl md:text-5xl font-bold text-foreground text-left mb-12"
+          initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.6 }}
         >
-          Our Strategy
+          2.2 Our Strategy
         </motion.h1>
 
-        <motion.div
-          className="bg-card p-8 rounded-lg shadow-lg border border-primary hover:shadow-2xl transition-all duration-300"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          whileHover={{ y: -5, scale: 1.01 }}
-          style={{ willChange: "transform, opacity" }}
-        >
-          <h2 className="text-3xl font-semibold text-primary mb-6">Short-Term (Now–June 2026)</h2>
-          <div className="grid grid-cols-2 gap-6">
-            <div className="space-y-4">
-              <div className="flex gap-3">
-                <span className="text-primary font-bold">•</span>
-                <div>
-                  <strong className="text-foreground">Budget Allocation:</strong>
-                  <p className="text-muted-foreground text-sm">Invest AED 15M in robotics and technology during 2026</p>
-                </div>
-              </div>
-              <div className="flex gap-3">
-                <span className="text-primary font-bold">•</span>
-                <div>
-                  <strong className="text-foreground">Initial Deployment:</strong>
-                  <p className="text-muted-foreground text-sm">Introduce one robot of each type for key activities</p>
-                </div>
-              </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* Short-Term Column */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            <h2 className="text-2xl md:text-3xl font-bold text-primary mb-6">
+              Short-Term (Now- Until December 2026)
+            </h2>
+            <div className="space-y-5">
+              {shortTermItems.map((item, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
+                  className="space-y-1"
+                >
+                  <h3 className="text-lg font-bold text-foreground">{item.title}</h3>
+                  <p className="text-muted-foreground">{item.description}</p>
+                </motion.div>
+              ))}
             </div>
-            <div className="space-y-4">
-              <div className="flex gap-3">
-                <span className="text-primary font-bold">•</span>
-                <div>
-                  <strong className="text-foreground">Full Rollout:</strong>
-                  <p className="text-muted-foreground text-sm">Complete deployment across all innovo projects by June 2026</p>
-                </div>
-              </div>
-              <div className="flex gap-3">
-                <span className="text-primary font-bold">•</span>
-                <div>
-                  <strong className="text-foreground">Partnerships:</strong>
-                  <p className="text-muted-foreground text-sm">Engage in collaborations with manufacturers for tailored solutions</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </motion.div>
+          </motion.div>
 
-        <motion.div
-          className="bg-card p-8 rounded-lg shadow-lg border border-accent hover:shadow-2xl transition-all duration-300"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
-          whileHover={{ y: -5, scale: 1.01 }}
-          style={{ willChange: "transform, opacity" }}
-        >
-          <h2 className="text-3xl font-semibold text-accent mb-6">Long-Term</h2>
-          <div className="grid grid-cols-2 gap-6">
-            <div className="space-y-4">
-              <div className="flex gap-3">
-                <span className="text-accent font-bold">•</span>
-                <div>
-                  <strong className="text-foreground">Regional & Global Leadership:</strong>
-                  <p className="text-muted-foreground text-sm">Position innovo as a leader in robotics-driven construction</p>
-                </div>
-              </div>
-              <div className="flex gap-3">
-                <span className="text-accent font-bold">•</span>
-                <div>
-                  <strong className="text-foreground">Efficiency & Profitability:</strong>
-                  <p className="text-muted-foreground text-sm">Reduce dependency, minimise manpower, maximise cost savings</p>
-                </div>
-              </div>
+          {/* Long-Term Column */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            <h2 className="text-2xl md:text-3xl font-bold text-primary mb-6">
+              Long-Term
+            </h2>
+            <div className="space-y-5">
+              {longTermItems.map((item, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
+                  className="space-y-1"
+                >
+                  <h3 className="text-lg font-bold text-foreground">{item.title}</h3>
+                  <p className="text-muted-foreground">{item.description}</p>
+                </motion.div>
+              ))}
             </div>
-            <div className="space-y-4">
-              <div className="flex gap-3">
-                <span className="text-accent font-bold">•</span>
-                <div>
-                  <strong className="text-foreground">Technology Integration:</strong>
-                  <p className="text-muted-foreground text-sm">Combine robotics with BIM and AI for advanced automation</p>
-                </div>
-              </div>
-              <div className="flex gap-3">
-                <span className="text-accent font-bold">•</span>
-                <div>
-                  <strong className="text-foreground">Innovation Pipeline:</strong>
-                  <p className="text-muted-foreground text-sm">Maintain partnerships and R&D for future-proof solutions</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
     </SlideLayout>
   );
