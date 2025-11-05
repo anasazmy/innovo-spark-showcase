@@ -11,7 +11,7 @@ import { InitiationPilotingSlide } from "@/components/Slides/InitiationPilotingS
 import { PilotProjectsSlide } from "@/components/Slides/PilotProjectsSlide";
 import { RobotsOverviewSlide } from "@/components/Slides/RobotsOverviewSlide";
 
-import { KPISlide } from "@/components/Slides/KPISlide";
+
 import { InnovoIISlide } from "@/components/Slides/InnovoIISlide";
 import { ProjectProgressSlide } from "@/components/Slides/ProjectProgressSlide";
 import { AreaCoveredSlide } from "@/components/Slides/AreaCoveredSlide";
@@ -55,8 +55,6 @@ const Index = () => {
       {/* Slide 10: Pilot Projects */}
       <PilotProjectsSlide />
 
-      {/* Slide 11: KPI (no see details button, 3 metrics) */}
-      <KPISlide />
       
       {/* Slide 12: Tile Paving Robot Case Study */}
       <InnovoIISlide />
