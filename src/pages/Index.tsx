@@ -71,7 +71,7 @@ const Index = () => {
       
       {/* Slides 17-23: Individual Robot Metrics */}
       <RobotMetricsSlide
-        title="Internal Paint Robot"
+        title="Indoor Putty, Sanding & Paint Robot"
         videoUrl="https://res.cloudinary.com/debbvreyw/video/upload/v1762315452/Final_2-Indoor_Putty_Sanding_Paint_Robot_mvzwb8.mp4"
         productivityIncrease="3 Times"
         timeSaving="60%"
