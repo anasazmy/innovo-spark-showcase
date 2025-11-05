@@ -43,7 +43,17 @@ export const GoalsAndChallengesSlide = () => {
 
   return (
     <div className="relative w-full h-full overflow-hidden bg-[#1a2d30]">
-      <SlideLayout background="white" showCircles={false}>
+      {/* Logo */}
+      <div className="absolute top-4 left-4 md:top-6 md:left-6 z-10">
+        <img
+          src="/src/assets/innovo-brand-logo.png"
+          alt="Innovo"
+          className="h-10 md:h-14 w-auto"
+        />
+      </div>
+
+      {/* Content */}
+      <div className="w-full h-full flex flex-col items-center justify-center px-4 py-16 md:px-8 md:py-20 lg:px-12 relative z-10">
         <div className="max-w-7xl w-full">
           <motion.h2
             initial={{ opacity: 0, y: -20 }}
@@ -112,7 +122,7 @@ export const GoalsAndChallengesSlide = () => {
             </motion.div>
           </div>
         </div>
-      </SlideLayout>
+      </div>
     </div>
   );
 };
