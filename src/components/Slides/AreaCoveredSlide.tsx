@@ -1,114 +1,131 @@
 import { SlideLayout } from "../Slider/SlideLayout";
 import { motion } from "framer-motion";
-import { Bot, User, Grid3x3, Clock, Users } from "lucide-react";
+import { TrendingUp, Clock, DollarSign, Users } from "lucide-react";
 
 export const AreaCoveredSlide = () => {
+  const tableData = [
+    { metric: "Headcount", robot: "1 operator + 1 Masons + 1 helper", human: "1 Masons + 1 helper" },
+    { metric: "Productivity", robot: "13 m²/hr = 104 m²/day", human: "2.5 m²/hr = 20 m²/day" },
+    { metric: "Cost", robot: "11 AED/m²", human: "30 AED/m²" }
+  ];
+
+  const kpis = [
+    {
+      icon: TrendingUp,
+      title: "Productivity Increased",
+      value: "5.2 Times",
+      color: "#157a6e"
+    },
+    {
+      icon: Clock,
+      title: "Time Saving",
+      value: "81%",
+      color: "#208aae"
+    },
+    {
+      icon: DollarSign,
+      title: "Cost Saving",
+      value: "63%",
+      color: "#f5f2b8"
+    }
+  ];
+
   return (
     <SlideLayout background="white">
       <div className="max-w-6xl w-full">
         <motion.h2
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="text-4xl md:text-5xl font-semibold text-center mb-12 text-[#122023]"
+          className="text-4xl md:text-5xl font-bold text-center mb-12 bg-gradient-to-r from-primary via-cyan-400 to-primary bg-clip-text text-transparent"
         >
-          Area Covered & Productivity
+          Floor Tiling Robot Performance
         </motion.h2>
 
-        <div className="grid md:grid-cols-2 gap-12 mt-12">
-          {/* Robot Column */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="space-y-8"
-          >
-            <div className="flex items-center gap-4 mb-8">
-              <Bot className="w-16 h-16 text-cyan-400" />
-              <h3 className="text-3xl font-bold text-cyan-400">Robot</h3>
-            </div>
+        {/* Comparison Table */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="mb-12"
+        >
+          <div className="bg-white rounded-xl shadow-lg border border-border overflow-hidden">
+            <table className="w-full">
+              <thead>
+                <tr className="bg-primary/10">
+                  <th className="p-4 text-left text-foreground font-bold text-lg border-r border-border">#</th>
+                  <th className="p-4 text-left text-foreground font-bold text-lg border-r border-border">Robot</th>
+                  <th className="p-4 text-left text-foreground font-bold text-lg">Human</th>
+                </tr>
+              </thead>
+              <tbody>
+                {tableData.map((row, index) => (
+                  <motion.tr
+                    key={index}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
+                    className="border-t border-border hover:bg-primary/5 transition-colors"
+                  >
+                    <td className="p-4 font-semibold text-foreground border-r border-border">
+                      {row.metric}
+                    </td>
+                    <td className="p-4 text-foreground border-r border-border">
+                      {row.robot}
+                    </td>
+                    <td className="p-4 text-foreground">
+                      {row.human}
+                    </td>
+                  </motion.tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </motion.div>
 
-            <div className="space-y-6">
-              <div className="bg-card/30 backdrop-blur-sm border border-cyan-400/30 rounded-xl p-6">
-                <Grid3x3 className="w-8 h-8 text-cyan-400 mb-3" />
-                <div className="text-foreground">
-                  <p className="text-xl font-semibold mb-2">Area covered = 61.0 m²</p>
-                  <p className="text-xl font-semibold">Area % of floor = 72%</p>
+        {/* KPI Cards */}
+        <div className="grid md:grid-cols-3 gap-6">
+          {kpis.map((kpi, index) => {
+            const Icon = kpi.icon;
+            return (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.5 + index * 0.1 }}
+                className="relative overflow-hidden rounded-xl shadow-lg border-2 p-6"
+                style={{ 
+                  backgroundColor: kpi.color,
+                  borderColor: kpi.color
+                }}
+                whileHover={{ scale: 1.05, y: -5 }}
+              >
+                <div className="flex flex-col items-center text-center gap-4">
+                  <motion.div
+                    animate={{ rotate: [0, 5, -5, 0] }}
+                    transition={{ duration: 2, repeat: Infinity, delay: index * 0.2 }}
+                  >
+                    <Icon 
+                      className="w-12 h-12" 
+                      style={{ color: kpi.color === '#f5f2b8' ? '#122023' : '#fff' }}
+                    />
+                  </motion.div>
+                  <h3 
+                    className="text-lg font-bold"
+                    style={{ color: kpi.color === '#f5f2b8' ? '#122023' : '#fff' }}
+                  >
+                    {kpi.title}
+                  </h3>
+                  <p 
+                    className="text-3xl font-bold"
+                    style={{ color: kpi.color === '#f5f2b8' ? '#122023' : '#fff' }}
+                  >
+                    {kpi.value}
+                  </p>
                 </div>
-              </div>
-
-              <div className="bg-card/30 backdrop-blur-sm border border-cyan-400/30 rounded-xl p-6">
-                <Clock className="w-8 h-8 text-cyan-400 mb-3" />
-                <div className="text-foreground">
-                  <p className="text-xl font-semibold mb-2">Productivity = 12 m²/hr</p>
-                  <p className="text-xl font-semibold">= 96 m²/day</p>
-                </div>
-              </div>
-
-              <div className="bg-card/30 backdrop-blur-sm border border-cyan-400/30 rounded-xl p-6">
-                <Users className="w-8 h-8 text-cyan-400 mb-3" />
-                <div className="flex items-center gap-4">
-                  <Clock className="w-12 h-12 text-cyan-400" />
-                  <div className="text-foreground">
-                    <p className="text-xl font-semibold">4.5 hours</p>
-                  </div>
-                  <Users className="w-12 h-12 text-cyan-400" />
-                  <div className="text-foreground">
-                    <p className="text-lg">1 operator +</p>
-                    <p className="text-lg">1 Masons</p>
-                    <p className="text-lg">+ 1 helper</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Human Column */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="space-y-8"
-          >
-            <div className="flex items-center gap-4 mb-8">
-              <User className="w-16 h-16 text-foreground" />
-              <h3 className="text-3xl font-bold text-foreground">Human</h3>
-            </div>
-
-            <div className="space-y-6">
-              <div className="bg-card/30 backdrop-blur-sm border border-muted/30 rounded-xl p-6">
-                <Grid3x3 className="w-8 h-8 text-muted-foreground mb-3" />
-                <div className="text-foreground">
-                  <p className="text-xl font-semibold mb-2">Area covered = 84.5 m²</p>
-                  <p className="text-xl font-semibold">Area % of floor = 100%</p>
-                </div>
-              </div>
-
-              <div className="bg-card/30 backdrop-blur-sm border border-muted/30 rounded-xl p-6">
-                <Clock className="w-8 h-8 text-muted-foreground mb-3" />
-                <div className="text-foreground">
-                  <p className="text-xl font-semibold mb-2">Productivity = 2.5 m²/hr</p>
-                  <p className="text-xl font-semibold">= 20 m²/day</p>
-                </div>
-              </div>
-
-              <div className="bg-card/30 backdrop-blur-sm border border-muted/30 rounded-xl p-6">
-                <Users className="w-8 h-8 text-muted-foreground mb-3" />
-                <div className="flex items-center gap-4">
-                  <Clock className="w-12 h-12 text-muted-foreground" />
-                  <div className="text-foreground">
-                    <p className="text-xl font-semibold">24 hours</p>
-                  </div>
-                  <Users className="w-12 h-12 text-muted-foreground" />
-                  <div className="text-foreground">
-                    <p className="text-lg">3 Masons</p>
-                    <p className="text-lg">+ 3</p>
-                    <p className="text-lg">helpers</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </SlideLayout>

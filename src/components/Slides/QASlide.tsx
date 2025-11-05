@@ -51,7 +51,8 @@ export const QASlide = () => {
               link.click();
               document.body.removeChild(link);
             }}
-            className="group relative overflow-hidden bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg rounded-xl shadow-lg hover:shadow-xl transition-all"
+            style={{ backgroundColor: '#f5f2b8', color: '#122023' }}
+            className="group relative overflow-hidden hover:opacity-90 border-2 px-8 py-6 text-lg rounded-xl shadow-lg hover:shadow-xl transition-all"
           >
             <FileText className="w-6 h-6 mr-3" />
             Download Full Presentation

@@ -39,9 +39,9 @@ export const InnovoIISlide = () => {
           transition={{ duration: 0.6, delay: 0.4 }}
           className="w-full aspect-video rounded-lg overflow-hidden shadow-2xl"
         >
-          <video
-            ref={videoRef}
-            src="https://res.cloudinary.com/debbvreyw/video/upload/v1761822676/Innovo_II_banb13.mp4"
+              <video
+                ref={videoRef}
+                src="https://res.cloudinary.com/debbvreyw/video/upload/v1762322672/innovo_robot_V2_n8plpi.mp4"
             controls
             loop
             playsInline
