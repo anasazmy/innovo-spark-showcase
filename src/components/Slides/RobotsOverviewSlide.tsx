@@ -1,5 +1,6 @@
 import { SlideLayout } from "../Slider/SlideLayout";
 import { motion } from "framer-motion";
+import robotsBg from "@/assets/robots-overview-bg.jpg";
 import floorTiling from "@/assets/robots/floor-tiling.jpg";
 import internalPaint from "@/assets/robots/internal-paint.jpg";
 import wallPlaster from "@/assets/robots/wall-plaster.jpg";
@@ -23,8 +24,19 @@ export const RobotsOverviewSlide = () => {
   ];
 
   return (
-    <SlideLayout background="white">
-      <div className="max-w-7xl">
+    <div className="relative w-full h-full overflow-hidden">
+      {/* Background Image with Blur */}
+      <div className="absolute inset-0">
+        <img
+          src={robotsBg}
+          alt="Robots Overview Background"
+          className="w-full h-full object-cover blur-[2px]"
+        />
+        <div className="absolute inset-0 bg-white/60" />
+      </div>
+
+      <SlideLayout background="white" showCircles={false}>
+        <div className="max-w-7xl">
         <motion.h1
           className="text-4xl font-bold text-foreground text-center mb-6"
           initial={{ opacity: 0, y: -50 }}
@@ -73,5 +85,6 @@ export const RobotsOverviewSlide = () => {
         </motion.div>
       </div>
     </SlideLayout>
+    </div>
   );
 };
