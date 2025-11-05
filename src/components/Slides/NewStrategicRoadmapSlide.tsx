@@ -57,7 +57,7 @@ export const NewStrategicRoadmapSlide = () => {
           transition={{ duration: 0.6 }}
           className="text-3xl md:text-4xl font-bold text-center mb-8 bg-gradient-to-r from-primary via-cyan-400 to-primary bg-clip-text text-transparent"
         >
-          Strategic Roadmap for Robotics Adoption
+          Adoption Plan
         </motion.h2>
 
         <div className="relative">
