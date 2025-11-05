@@ -51,7 +51,7 @@ export const RobotsOverviewSlide = () => {
         <div className="absolute inset-0 bg-white/60" />
       </div>
 
-      <SlideLayout background="white" showCircles={false}>
+      <SlideLayout background="white" showCircles={true}>
         <div className="max-w-7xl">
         <motion.h1 className="text-4xl font-bold text-foreground text-center mb-6" initial={{
           opacity: 0,
