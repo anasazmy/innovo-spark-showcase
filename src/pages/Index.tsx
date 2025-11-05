@@ -8,6 +8,7 @@ import { StrategySlide } from "@/components/Slides/StrategySlide";
 import { SWOTSlide } from "@/components/Slides/SWOTSlide";
 import { ImplementationRoadmapSlide } from "@/components/Slides/ImplementationRoadmapSlide";
 import { InitiationPilotingSlide } from "@/components/Slides/InitiationPilotingSlide";
+import { PilotProjectsSlide } from "@/components/Slides/PilotProjectsSlide";
 import { RobotsOverviewSlide } from "@/components/Slides/RobotsOverviewSlide";
 
 import { KPISlide } from "@/components/Slides/KPISlide";
@@ -51,7 +52,9 @@ const Index = () => {
       {/* Slide 9: Initiation, Piloting & Implementation */}
       <InitiationPilotingSlide />
       
-      
+      {/* Slide 10: Pilot Projects */}
+      <PilotProjectsSlide />
+
       {/* Slide 11: KPI (no see details button, 3 metrics) */}
       <KPISlide />
       
