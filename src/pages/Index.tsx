@@ -10,7 +10,7 @@ import { ImplementationRoadmapSlide } from "@/components/Slides/ImplementationRo
 import { InitiationPilotingSlide } from "@/components/Slides/InitiationPilotingSlide";
 import { RobotsOverviewSlide } from "@/components/Slides/RobotsOverviewSlide";
 import { GuangzhouSlide } from "@/components/Slides/GuangzhouSlide";
-import { KPISlide } from "@/components/Slides/KPISlide";
+
 import { InnovoIISlide } from "@/components/Slides/InnovoIISlide";
 import { ProjectProgressSlide } from "@/components/Slides/ProjectProgressSlide";
 import { AreaCoveredSlide } from "@/components/Slides/AreaCoveredSlide";
@@ -54,10 +54,7 @@ const Index = () => {
       {/* Slide 10: Guangzhou Airport */}
       <GuangzhouSlide />
       
-      {/* Slide 11: KPI (no see details button, 3 metrics) */}
-      <KPISlide />
-      
-      {/* Slide 12: Tile Paving Robot Case Study */}
+      {/* Slide 11: Tile Paving Robot Case Study */}
       <InnovoIISlide />
       
       {/* Slides 13-16: Project Progress & Area Covered */}
