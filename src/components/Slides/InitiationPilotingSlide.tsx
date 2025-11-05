@@ -120,6 +120,7 @@ export const InitiationPilotingSlide = () => {
                 ref={videoRef}
                 src="https://res.cloudinary.com/debbvreyw/video/upload/v1762071112/1-Slide-Guangzhou_Airport_Terminal_3_Expansion_-_Site_Visit_7_aepvgi.mp4"
                 loop
+                muted
                 playsInline
                 controls
                 className="w-full aspect-video object-cover"
