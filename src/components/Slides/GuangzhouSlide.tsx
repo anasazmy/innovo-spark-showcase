@@ -31,7 +31,7 @@ export const GuangzhouSlide = () => {
         <div className="absolute inset-0 bg-black/40" />
       </div>
 
-      <SlideLayout background="white" showCircles={false}>
+      <SlideLayout background="aqua" showCircles={false} className="!bg-transparent">
         <div className="max-w-7xl w-full relative z-10">
           <motion.h2
             initial={{ opacity: 0, y: -20 }}
