@@ -42,7 +42,7 @@ export const GoalsAndChallengesSlide = () => {
   ];
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-[#1a2d30]">
+    <div className="relative w-full h-full overflow-hidden bg-white">
       {/* Logo */}
       <div className="absolute top-4 left-4 md:top-6 md:left-6 z-10">
         <img
@@ -59,7 +59,7 @@ export const GoalsAndChallengesSlide = () => {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-4xl md:text-5xl font-bold text-[#9EF3EE] text-left mb-12"
+            className="text-4xl md:text-5xl font-bold text-foreground text-left mb-12"
           >
             2.1 Strategic Goals & Key Challenges
           </motion.h2>
@@ -71,7 +71,7 @@ export const GoalsAndChallengesSlide = () => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <h3 className="text-3xl font-bold text-[#9EF3EE] mb-8">Goals</h3>
+              <h3 className="text-3xl font-bold text-primary mb-8">Goals</h3>
               <div className="space-y-6">
                 {goals.map((goal, index) => {
                   const Icon = goal.icon;
@@ -84,9 +84,9 @@ export const GoalsAndChallengesSlide = () => {
                       className="flex items-center gap-4"
                     >
                       <div className="flex-shrink-0">
-                        <Icon className="w-8 h-8 text-white" />
+                        <Icon className="w-8 h-8 text-primary" />
                       </div>
-                      <p className="text-white text-lg">{goal.title}</p>
+                      <p className="text-foreground text-lg">{goal.title}</p>
                     </motion.div>
                   );
                 })}
@@ -99,7 +99,7 @@ export const GoalsAndChallengesSlide = () => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <h3 className="text-3xl font-bold text-[#9EF3EE] mb-8">Challenges</h3>
+              <h3 className="text-3xl font-bold text-primary mb-8">Challenges</h3>
               <div className="space-y-6">
                 {challenges.map((challenge, index) => {
                   const Icon = challenge.icon;
@@ -112,9 +112,9 @@ export const GoalsAndChallengesSlide = () => {
                       className="flex items-center gap-4"
                     >
                       <div className="flex-shrink-0">
-                        <Icon className="w-8 h-8 text-white" />
+                        <Icon className="w-8 h-8 text-primary" />
                       </div>
-                      <p className="text-white text-lg">{challenge.title}</p>
+                      <p className="text-foreground text-lg">{challenge.title}</p>
                     </motion.div>
                   );
                 })}
