@@ -1,6 +1,8 @@
 import { SlideLayout } from "../Slider/SlideLayout";
 import { motion } from "framer-motion";
 import { Users, TrendingUp, Award, AlertTriangle, DollarSign, ThumbsDown } from "lucide-react";
+import innovoBrandLogo from "@/assets/innovo-brand-logo.png";
+import slateCircles from "@/assets/circles-slate.png";
 
 export const GoalsAndChallengesSlide = () => {
   const goals = [
@@ -43,10 +45,19 @@ export const GoalsAndChallengesSlide = () => {
 
   return (
     <div className="relative w-full h-full overflow-hidden bg-white">
+      {/* Brand Circles Background */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <img
+          src={slateCircles}
+          alt=""
+          className="absolute right-0 top-1/2 -translate-y-1/2 w-[35%] h-auto opacity-[0.15]"
+        />
+      </div>
+
       {/* Logo */}
       <div className="absolute top-4 left-4 md:top-6 md:left-6 z-10">
         <img
-          src="/src/assets/innovo-brand-logo.png"
+          src={innovoBrandLogo}
           alt="Innovo"
           className="h-10 md:h-14 w-auto"
         />
