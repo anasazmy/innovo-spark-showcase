@@ -7,9 +7,9 @@ export const ImplementationRoadmapSlide = () => {
     { number: "01", title: "Project Initiation", status: "completed", color: "#157a6e" },
     { number: "02", title: "Technology Assessment", status: "completed", color: "#157a6e" },
     { number: "03", title: "Pilot Implementation", status: "current", color: "#208aae" },
-    { number: "04", title: "Infrastructure Preparation", status: "pending", color: "#f5f2b8" },
+    { number: "04", title: "Monitoring & Optimization", status: "pending", color: "#f5f2b8" },
     { number: "05", title: "Phased Rollout", status: "pending", color: "#f5f2b8" },
-    { number: "06", title: "Monitoring & Optimization", status: "pending", color: "#f5f2b8" }
+    { number: "06", title: "Infrastructure Preparation", status: "pending", color: "#f5f2b8" }
   ];
 
   return (
