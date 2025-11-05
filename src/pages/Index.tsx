@@ -7,6 +7,7 @@ import { GoalsAndChallengesSlide } from "@/components/Slides/GoalsAndChallengesS
 import { StrategySlide } from "@/components/Slides/StrategySlide";
 import { SWOTSlide } from "@/components/Slides/SWOTSlide";
 import { ImplementationRoadmapSlide } from "@/components/Slides/ImplementationRoadmapSlide";
+import { InitiationPilotingSlide } from "@/components/Slides/InitiationPilotingSlide";
 import { RobotsOverviewSlide } from "@/components/Slides/RobotsOverviewSlide";
 import { GuangzhouSlide } from "@/components/Slides/GuangzhouSlide";
 import { KPISlide } from "@/components/Slides/KPISlide";
@@ -47,7 +48,10 @@ const Index = () => {
       {/* Slide 8: Implementation Roadmap */}
       <ImplementationRoadmapSlide />
       
-      {/* Slide 9: Robots Overview (8 cards, no drone) */}
+      {/* Slide 9: Initiation, Piloting & Implementation */}
+      <InitiationPilotingSlide />
+      
+      {/* Slide 10: Robots Overview (8 cards, no drone) */}
       <RobotsOverviewSlide />
       
       {/* Slide 10: Guangzhou Airport */}
