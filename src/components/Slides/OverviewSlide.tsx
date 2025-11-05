@@ -4,10 +4,9 @@ import { Layers, Target, BarChart3, Cpu } from "lucide-react";
 
 export const OverviewSlide = () => {
   const sections = [
-    { icon: Target, title: "Industry Context & Why Robots?", number: 1 },
+    { icon: Target, title: "Strategic Goals & Key Challenges", number: 1 },
     { icon: Layers, title: "Our Strategy", number: 2 },
-    { icon: BarChart3, title: "SWOT Analysis & Process Roadmap", number: 3 },
-    { icon: Cpu, title: "Available Technology & Innovo's Priorities", number: 4 },
+    { icon: BarChart3, title: "SWOT Analysis & Implementation Process Roadmap", number: 3 },
   ];
 
   return (
@@ -19,11 +18,11 @@ export const OverviewSlide = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          Overview
+          2. Strategic Framework for Robotics Adoption
         </motion.h1>
 
         <motion.div 
-          className="grid grid-cols-2 gap-12"
+          className="grid grid-cols-1 gap-12 max-w-4xl mx-auto"
           initial="hidden"
           animate="visible"
           variants={{
