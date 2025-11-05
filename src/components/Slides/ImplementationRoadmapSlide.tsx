@@ -4,24 +4,26 @@ import { CheckCircle2, Circle } from "lucide-react";
 
 export const ImplementationRoadmapSlide = () => {
   const phases = [
-    { number: "→", title: "Project Initiation", status: "completed", color: "bg-[#157a6e]" },
-    { number: "→", title: "Technology Assessment", status: "completed", color: "bg-[#157a6e]" },
-    { number: "→", title: "Pilot Implementation", status: "current", color: "bg-[#208aae]" },
-    { number: "→", title: "Infrastructure Preparation", status: "pending", color: "bg-[#f5f2b8]" },
-    { number: "→", title: "Phased Rollout", status: "pending", color: "bg-[#f5f2b8]" },
-    { number: "→", title: "Monitoring & Optimization", status: "pending", color: "bg-[#f5f2b8]" }
+    { number: "01", title: "Project Initiation", status: "completed" },
+    { number: "02", title: "Technology Assessment", status: "completed" },
+    { number: "03", title: "Pilot Implementation", status: "current" },
+    { number: "04", title: "Infrastructure Preparation", status: "pending" },
+    { number: "05", title: "Phased Rollout", status: "pending" },
+    { number: "06", title: "Monitoring & Optimization", status: "pending" }
   ];
 
   return (
     <SlideLayout background="white">
       <div className="max-w-7xl w-full">
         <motion.h1
-          className="text-4xl md:text-5xl lg:text-6xl font-bold text-center mb-12 text-[#122023]"
+          className="text-5xl md:text-6xl font-bold text-center mb-16"
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          Technology Implementation Roadmap
+          <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-cyan-400 bg-clip-text text-transparent">
+            Implementation Roadmap
+          </span>
         </motion.h1>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -47,13 +49,17 @@ export const ImplementationRoadmapSlide = () => {
                 {/* Arrow Badge */}
                 <motion.div 
                   className={`absolute -top-4 -right-4 w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg shadow-lg ${
-                    phase.color
-                  } ${phase.color === 'bg-[#f5f2b8]' ? 'text-[#122023]' : 'text-white'}`}
+                    isCurrent 
+                      ? 'bg-gradient-to-br from-cyan-400 to-blue-500 text-white' 
+                      : isCompleted
+                      ? 'bg-gradient-to-br from-emerald-400 to-green-500 text-white'
+                      : 'bg-gradient-to-br from-slate-600 to-slate-700 text-slate-300'
+                  }`}
                   initial={{ rotate: -180, scale: 0 }}
                   animate={{ rotate: 0, scale: 1 }}
                   transition={{ delay: index * 0.15 + 0.3, duration: 0.5 }}
                 >
-                  {phase.number}
+                  →
                 </motion.div>
 
                 {/* Status Icon */}

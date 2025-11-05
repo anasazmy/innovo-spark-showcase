@@ -41,7 +41,7 @@ export const InnovoIISlide = () => {
         >
           <video
             ref={videoRef}
-            src="https://res.cloudinary.com/debbvreyw/video/upload/v1762322672/innovo_robot_V2_n8plpi.mp4"
+            src="https://res.cloudinary.com/debbvreyw/video/upload/v1761822676/Innovo_II_banb13.mp4"
             controls
             loop
             playsInline
