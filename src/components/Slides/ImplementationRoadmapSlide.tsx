@@ -46,9 +46,9 @@ export const ImplementationRoadmapSlide = () => {
                 transition={{ delay: index * 0.15, duration: 0.6, type: "spring" }}
               >
                 {/* Arrow Badge - pointing direction based on position */}
-                {index < phases.length - 1 && (
+                {index !== 3 && index < phases.length - 1 && (
                   <motion.div 
-                    className={`absolute ${index >= 3 ? '-left-4' : '-right-4'} top-1/2 -translate-y-1/2 w-12 h-12 rounded-full flex items-center justify-center font-bold text-2xl shadow-lg`}
+                    className={`absolute ${index >= 4 ? '-left-4' : '-right-4'} top-1/2 -translate-y-1/2 w-12 h-12 rounded-full flex items-center justify-center font-bold text-2xl shadow-lg`}
                     style={{ 
                       backgroundColor: phase.color,
                       color: phase.color === '#f5f2b8' ? '#122023' : '#fff'
@@ -57,7 +57,21 @@ export const ImplementationRoadmapSlide = () => {
                     animate={{ rotate: 0, scale: 1 }}
                     transition={{ delay: index * 0.15 + 0.3, duration: 0.5 }}
                   >
-                    {index === 2 ? '↓' : index >= 3 ? '←' : '→'}
+                    {index === 2 ? '↓' : index >= 4 ? '←' : '→'}
+                  </motion.div>
+                )}
+                {index === 5 && (
+                  <motion.div 
+                    className="absolute -left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full flex items-center justify-center font-bold text-2xl shadow-lg"
+                    style={{ 
+                      backgroundColor: phase.color,
+                      color: phase.color === '#f5f2b8' ? '#122023' : '#fff'
+                    }}
+                    initial={{ rotate: -180, scale: 0 }}
+                    animate={{ rotate: 0, scale: 1 }}
+                    transition={{ delay: index * 0.15 + 0.3, duration: 0.5 }}
+                  >
+                    ←
                   </motion.div>
                 )}
 
