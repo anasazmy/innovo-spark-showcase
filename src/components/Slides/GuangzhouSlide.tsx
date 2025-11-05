@@ -3,10 +3,9 @@ import { SlideLayout } from "../Slider/SlideLayout";
 import guangzhouBg from "@/assets/guangzhou-bg.jpg";
 import guangzhou2 from "@/assets/guangzhou-2.jpg";
 import guangzhou3 from "@/assets/guangzhou-3.jpg";
-import guangzhou4 from "@/assets/guangzhou-4.jpg";
 import { useState, useEffect, useRef } from "react";
 
-const images = [guangzhou2, guangzhou3, guangzhou4];
+const images = [guangzhou2, guangzhou3];
 
 export const GuangzhouSlide = () => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
@@ -27,9 +26,9 @@ export const GuangzhouSlide = () => {
         <img
           src={guangzhouBg}
           alt="Guangzhou Airport Background"
-          className="w-full h-full object-cover blur-sm"
+          className="w-full h-full object-cover blur-[2px]"
         />
-        <div className="absolute inset-0 bg-black/50" />
+        <div className="absolute inset-0 bg-black/40" />
       </div>
 
       <SlideLayout background="white" showCircles={false}>

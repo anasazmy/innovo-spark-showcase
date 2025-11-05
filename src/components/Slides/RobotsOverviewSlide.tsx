@@ -1,13 +1,13 @@
 import { SlideLayout } from "../Slider/SlideLayout";
 import { motion } from "framer-motion";
-import floorTiling from "@/assets/robots/floor-tiling.png";
-import internalPaint from "@/assets/robots/internal-paint.png";
-import wallPlaster from "@/assets/robots/wall-plaster.png";
-import concreteLevelling from "@/assets/robots/concrete-levelling.png";
-import concreteTrowelling from "@/assets/robots/concrete-trowelling.png";
-import wallsGrinding from "@/assets/robots/concrete-walls-grinding.png";
-import rebarTying from "@/assets/robots/rebar-tying.png";
-import intelligentMarking from "@/assets/robots/intelligent-marking.png";
+import floorTiling from "@/assets/robots/floor-tiling.jpg";
+import internalPaint from "@/assets/robots/internal-paint.jpg";
+import wallPlaster from "@/assets/robots/wall-plaster.jpg";
+import concreteLevelling from "@/assets/robots/concrete-levelling.jpg";
+import concreteTrowelling from "@/assets/robots/concrete-trowelling.jpg";
+import wallsGrinding from "@/assets/robots/concrete-walls-grinding.jpg";
+import rebarTying from "@/assets/robots/rebar-tying.jpg";
+import intelligentMarking from "@/assets/robots/intelligent-marking.jpg";
 import inspectionDrone from "@/assets/robots/inspection-drone.png";
 
 export const RobotsOverviewSlide = () => {

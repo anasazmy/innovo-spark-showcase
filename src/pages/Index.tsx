@@ -18,6 +18,7 @@ import { NewStrategicRoadmapSlide } from "@/components/Slides/NewStrategicRoadma
 import { NewConclusionSlide } from "@/components/Slides/NewConclusionSlide";
 import { QASlide } from "@/components/Slides/QASlide";
 import { RobotMetricsSlide } from "@/components/Slides/RobotMetricsSlide";
+import { VideoBackgroundSlide } from "@/components/Slides/VideoBackgroundSlide";
 
 const Index = () => {
   return (
@@ -61,8 +62,8 @@ const Index = () => {
       {/* Slides 13-16: Project Progress & Area Covered */}
       <ProjectProgressSlide />
       <AreaCoveredSlide />
+      <VideoBackgroundSlide />
       <TechDeploymentSlide />
-      <AreaCoveredSlide />
       
       {/* Slides 17-23: Individual Robot Metrics */}
       <RobotMetricsSlide 
