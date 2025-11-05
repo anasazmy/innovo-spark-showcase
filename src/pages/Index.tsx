@@ -51,9 +51,6 @@ const Index = () => {
       {/* Slide 9: Initiation, Piloting & Implementation */}
       <InitiationPilotingSlide />
       
-      {/* Slide 10: Robots Overview (8 cards, no drone) */}
-      <RobotsOverviewSlide />
-      
       {/* Slide 10: Guangzhou Airport */}
       <GuangzhouSlide />
       
@@ -69,8 +66,11 @@ const Index = () => {
       <VideoBackgroundSlide />
       <TechDeploymentSlide />
       
+      {/* Available Technology & Business Impact */}
+      <RobotsOverviewSlide />
+      
       {/* Slides 17-23: Individual Robot Metrics */}
-      <RobotMetricsSlide 
+      <RobotMetricsSlide
         title="Internal Paint Robot"
         videoUrl="https://res.cloudinary.com/debbvreyw/video/upload/v1762315452/Final_2-Indoor_Putty_Sanding_Paint_Robot_mvzwb8.mp4"
         productivityIncrease="3 Times"
