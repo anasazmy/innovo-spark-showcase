@@ -94,22 +94,40 @@ export const RobotMetricsSlide = ({
               return (
                 <motion.div
                   key={metric.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.6 + index * 0.2 }}
-                  className={`${metric.bgColor} rounded-xl p-6 border-2 border-${metric.color.replace('text-', '')}/20`}
+                  initial={{ opacity: 0, y: 20, scale: 0.9 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ 
+                    duration: 0.6, 
+                    delay: 0.6 + index * 0.2,
+                    ease: [0.43, 0.13, 0.23, 0.96]
+                  }}
+                  whileHover={{ 
+                    scale: 1.05, 
+                    y: -5,
+                    transition: { duration: 0.2 }
+                  }}
+                  className={`${metric.bgColor} rounded-xl p-6 border-2 border-${metric.color.replace('text-', '')}/20 cursor-pointer`}
                 >
                   <div className="flex items-center gap-4">
-                    <div className={`${metric.bgColor} p-3 rounded-full`}>
+                    <motion.div 
+                      className={`${metric.bgColor} p-3 rounded-full`}
+                      whileHover={{ rotate: 360 }}
+                      transition={{ duration: 0.5 }}
+                    >
                       <Icon className={`w-8 h-8 ${metric.color}`} />
-                    </div>
+                    </motion.div>
                     <div>
                       <p className="text-muted-foreground text-sm mb-1">
                         {metric.label}
                       </p>
-                      <p className={`text-3xl font-bold ${metric.color}`}>
+                      <motion.p 
+                        className={`text-3xl font-bold ${metric.color}`}
+                        initial={{ scale: 0 }}
+                        animate={{ scale: 1 }}
+                        transition={{ delay: 0.8 + index * 0.2, type: "spring", stiffness: 200 }}
+                      >
                         {metric.value}
-                      </p>
+                      </motion.p>
                     </div>
                   </div>
                 </motion.div>

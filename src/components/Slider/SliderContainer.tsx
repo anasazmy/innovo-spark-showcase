@@ -82,10 +82,28 @@ export const SliderContainer = ({ children }: SliderContainerProps) => {
         <motion.div
           key={currentSlide}
           custom={direction}
-          initial={{ opacity: 0, x: direction > 0 ? 50 : -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: direction > 0 ? -50 : 50 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
+          initial={{ 
+            opacity: 0, 
+            x: direction > 0 ? 100 : -100,
+            scale: 0.95,
+            rotateY: direction > 0 ? 5 : -5
+          }}
+          animate={{ 
+            opacity: 1, 
+            x: 0,
+            scale: 1,
+            rotateY: 0
+          }}
+          exit={{ 
+            opacity: 0, 
+            x: direction > 0 ? -100 : 100,
+            scale: 0.95,
+            rotateY: direction > 0 ? -5 : 5
+          }}
+          transition={{ 
+            duration: 0.6, 
+            ease: [0.43, 0.13, 0.23, 0.96]
+          }}
           className="absolute inset-0 overflow-hidden"
           style={{ willChange: "transform, opacity" }}
         >

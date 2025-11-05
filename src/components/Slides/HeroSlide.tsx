@@ -86,7 +86,12 @@ export const HeroSlide = () => {
             transition={{ duration: 0.6, delay: 0.8 }}
             className="text-muted-foreground text-lg md:text-xl flex items-center gap-2 justify-center lg:justify-start"
           >
-            <ChevronDown className="h-5 w-5 animate-bounce" />
+            <motion.div
+              animate={{ y: [0, 10, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <ChevronDown className="h-5 w-5" />
+            </motion.div>
             Use arrow keys or swipe to navigate
           </motion.p>
         </motion.div>
