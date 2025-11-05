@@ -61,9 +61,7 @@ export const RobotsOverviewSlide = () => {
           y: 0
         }} transition={{
           duration: 0.8
-        }}>
-          Available Technology & Business Impact
-        </motion.h1>
+        }}>4. Available Technology &amp; Business Impact</motion.h1>
 
         <motion.div className="grid grid-cols-4 gap-6 justify-items-center" initial="hidden" whileInView="visible" viewport={{
           once: true,
