@@ -29,11 +29,14 @@ export const ImplementationRoadmapSlide = () => {
             const isCompleted = phase.status === "completed";
             const isCurrent = phase.status === "current";
             const isPending = phase.status === "pending";
+            
+            // Reverse the order for second row (items 3, 4, 5)
+            const orderClass = index >= 3 ? `order-${8 - index}` : '';
 
             return (
               <motion.div
                 key={index}
-                className="relative p-6 rounded-2xl backdrop-blur-sm transition-all hover:scale-105 border-2"
+                className={`relative p-6 rounded-2xl backdrop-blur-sm transition-all hover:scale-105 border-2 ${orderClass}`}
                 style={{ 
                   backgroundColor: phase.color,
                   borderColor: phase.color 
@@ -45,7 +48,7 @@ export const ImplementationRoadmapSlide = () => {
                 {/* Arrow Badge - pointing direction based on position */}
                 {index < phases.length - 1 && (
                   <motion.div 
-                    className="absolute -right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full flex items-center justify-center font-bold text-2xl shadow-lg"
+                    className={`absolute ${index >= 3 ? '-left-4' : '-right-4'} top-1/2 -translate-y-1/2 w-12 h-12 rounded-full flex items-center justify-center font-bold text-2xl shadow-lg`}
                     style={{ 
                       backgroundColor: phase.color,
                       color: phase.color === '#f5f2b8' ? '#122023' : '#fff'
@@ -54,8 +57,7 @@ export const ImplementationRoadmapSlide = () => {
                     animate={{ rotate: 0, scale: 1 }}
                     transition={{ delay: index * 0.15 + 0.3, duration: 0.5 }}
                   >
-                    {/* Arrow points right for items 0,1,3,4 and down for items 2 */}
-                    {index === 2 ? '↓' : '→'}
+                    {index === 2 ? '↓' : index >= 3 ? '←' : '→'}
                   </motion.div>
                 )}
 
