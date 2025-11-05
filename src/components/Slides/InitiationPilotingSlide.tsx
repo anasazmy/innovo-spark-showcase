@@ -37,7 +37,7 @@ export const InitiationPilotingSlide = () => {
       </div>
 
       {/* Content */}
-      <div className="w-full h-full flex flex-col px-8 md:px-12 lg:px-16 py-12 md:py-16 relative z-10 overflow-auto">
+      <div className="w-full h-full flex flex-col items-center justify-center px-8 md:px-12 lg:px-16 py-20 md:py-24 relative z-10 overflow-auto">
         <motion.h1
           className="text-3xl md:text-4xl lg:text-5xl font-bold text-primary mb-8"
           initial={{ opacity: 0, y: -30 }}
@@ -118,10 +118,10 @@ export const InitiationPilotingSlide = () => {
             >
               <video
                 ref={videoRef}
-                src="https://res.cloudinary.com/debbvreyw/video/upload/v1762322672/innovo_robot_V2_n8plpi.mp4"
+                src="https://res.cloudinary.com/debbvreyw/video/upload/v1762071112/1-Slide-Guangzhou_Airport_Terminal_3_Expansion_-_Site_Visit_7_aepvgi.mp4"
                 loop
-                muted
                 playsInline
+                controls
                 className="w-full aspect-video object-cover"
               />
             </motion.div>
