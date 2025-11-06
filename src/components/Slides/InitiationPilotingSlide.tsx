@@ -1,20 +1,11 @@
 import { motion } from "framer-motion";
-import { useEffect, useRef } from "react";
 import innovoBrandLogo from "@/assets/innovo-brand-logo.png";
 import slateCircles from "@/assets/circles-slate.png";
 import guangzhou1 from "@/assets/guangzhou-1.jpg";
 import guangzhou2 from "@/assets/guangzhou-2.jpg";
+import robotLayingTiles from "@/assets/robot-laying-tiles.jpg";
 
 export const InitiationPilotingSlide = () => {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.play().catch(() => {
-        // Autoplay prevented
-      });
-    }
-  }, []);
 
   return (
     <div className="relative w-full h-full bg-white">
@@ -109,20 +100,16 @@ export const InitiationPilotingSlide = () => {
 
           {/* Right Column - Media Content */}
           <div className="space-y-4">
-            {/* Video */}
+            {/* Image */}
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.7, duration: 0.6 }}
               className="rounded-xl overflow-hidden shadow-lg border border-border"
             >
-              <video
-                ref={videoRef}
-                src="https://res.cloudinary.com/debbvreyw/video/upload/v1762071112/1-Slide-Guangzhou_Airport_Terminal_3_Expansion_-_Site_Visit_7_aepvgi.mp4"
-                loop
-                muted
-                playsInline
-                controls
+              <img
+                src={robotLayingTiles}
+                alt="Robot for Laying Tiles"
                 className="w-full aspect-video object-cover"
               />
             </motion.div>
