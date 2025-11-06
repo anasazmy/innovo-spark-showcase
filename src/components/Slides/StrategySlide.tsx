@@ -59,7 +59,8 @@ export const StrategySlide = () => {
           duration: 0.6,
           delay: 0.2
         }}>
-            <h2 className="text-2xl md:text-3xl font-bold text-primary mb-6">Short-Term</h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-primary mb-2">Short-Term</h2>
+            <p className="text-sm text-muted-foreground mb-6">(Nov 2025 till Dec 2026)</p>
             <div className="space-y-5">
               {shortTermItems.map((item, index) => <motion.div key={index} initial={{
               opacity: 0,
