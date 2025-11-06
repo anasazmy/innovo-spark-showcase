@@ -5,13 +5,13 @@ export const NewStrategicRoadmapSlide = () => {
   const phases = [{
     status: "Done",
     title: "Exploring Available Technology",
-    date: "Done",
+    date: "",
     icon: CheckCircle2,
     color: "#157a6e"
   }, {
     status: "Done",
     title: "Pilot Projects for tile paving robot",
-    date: "Done",
+    date: "",
     icon: CheckCircle2,
     color: "#157a6e"
   }, {
