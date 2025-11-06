@@ -81,8 +81,9 @@ export const GoalsAndChallengesSlide = () => {
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
+              className="bg-gradient-to-br from-[#157a6e]/10 to-[#9EF3EE]/20 p-8 rounded-2xl shadow-lg border-2 border-[#157a6e]/30"
             >
-              <h3 className="text-3xl font-bold text-primary mb-8">Goals</h3>
+              <h3 className="text-3xl font-bold text-[#157a6e] mb-8">Goals</h3>
               <div className="space-y-6">
                 {goals.map((goal, index) => {
                   const Icon = goal.icon;
@@ -95,7 +96,7 @@ export const GoalsAndChallengesSlide = () => {
                       className="flex items-center gap-4"
                     >
                       <div className="flex-shrink-0">
-                        <Icon className="w-8 h-8 text-primary" />
+                        <Icon className="w-8 h-8 text-[#157a6e]" />
                       </div>
                       <p className="text-foreground text-lg">{goal.title}</p>
                     </motion.div>
@@ -109,8 +110,9 @@ export const GoalsAndChallengesSlide = () => {
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
+              className="bg-gradient-to-br from-[#122023]/10 to-slate-200/30 p-8 rounded-2xl shadow-lg border-2 border-[#122023]/30"
             >
-              <h3 className="text-3xl font-bold text-primary mb-8">Challenges</h3>
+              <h3 className="text-3xl font-bold text-[#122023] mb-8">Challenges</h3>
               <div className="space-y-6">
                 {challenges.map((challenge, index) => {
                   const Icon = challenge.icon;
@@ -123,7 +125,7 @@ export const GoalsAndChallengesSlide = () => {
                       className="flex items-center gap-4"
                     >
                       <div className="flex-shrink-0">
-                        <Icon className="w-8 h-8 text-primary" />
+                        <Icon className="w-8 h-8 text-[#122023]" />
                       </div>
                       <p className="text-foreground text-lg">{challenge.title}</p>
                     </motion.div>
