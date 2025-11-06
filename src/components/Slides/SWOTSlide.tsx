@@ -12,7 +12,7 @@ export const SWOTSlide = () => {
         y: 0
       }} transition={{
         duration: 0.8
-      }}>2.3 SWOT Analysis</motion.h1>
+      }}>SWOT Analysis</motion.h1>
 
         <motion.div className="grid grid-cols-2 gap-8" initial="hidden" whileInView="visible" viewport={{
         once: true,
