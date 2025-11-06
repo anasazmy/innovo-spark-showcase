@@ -106,22 +106,22 @@ export const RobotMetricsSlide = ({
                     y: -5,
                     transition: { duration: 0.2 }
                   }}
-                  className={`${metric.bgColor} rounded-xl p-6 border-2 border-${metric.color.replace('text-', '')}/20 cursor-pointer`}
+                  className="bg-white/20 backdrop-blur-xl rounded-xl p-8 border-2 border-white/30 cursor-pointer shadow-xl"
                 >
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-6">
                     <motion.div 
-                      className={`${metric.bgColor} p-3 rounded-full`}
+                      className="bg-white/30 backdrop-blur-sm p-4 rounded-full"
                       whileHover={{ rotate: 360 }}
                       transition={{ duration: 0.5 }}
                     >
-                      <Icon className={`w-8 h-8 ${metric.color}`} />
+                      <Icon className={`w-10 h-10 ${metric.color}`} />
                     </motion.div>
-                    <div>
-                      <p className="text-muted-foreground text-sm mb-1">
+                    <div className="flex-1">
+                      <p className="text-foreground/80 text-lg mb-2 font-medium">
                         {metric.label}
                       </p>
                       <motion.p 
-                        className={`text-3xl font-bold ${metric.color}`}
+                        className={`text-4xl font-bold ${metric.color}`}
                         initial={{ scale: 0 }}
                         animate={{ scale: 1 }}
                         transition={{ delay: 0.8 + index * 0.2, type: "spring", stiffness: 200 }}

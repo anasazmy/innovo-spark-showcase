@@ -1,15 +1,14 @@
 import { SlideLayout } from "../Slider/SlideLayout";
 import { motion } from "framer-motion";
 import robotsBg from "@/assets/robots-overview-bg.jpg";
-import floorTiling from "@/assets/robots/floor-tiling.jpg";
-import internalPaint from "@/assets/robots/internal-paint.jpg";
-import wallPlaster from "@/assets/robots/wall-plaster.jpg";
-import concreteLevelling from "@/assets/robots/concrete-levelling.jpg";
-import concreteTrowelling from "@/assets/robots/concrete-trowelling.jpg";
-import wallsGrinding from "@/assets/robots/concrete-walls-grinding.jpg";
-import rebarTying from "@/assets/robots/rebar-tying.jpg";
-import intelligentMarking from "@/assets/robots/intelligent-marking.jpg";
-import inspectionDrone from "@/assets/robots/inspection-drone.png";
+import floorTiling from "@/assets/robots/floor-tiling-new.jpg";
+import internalPaint from "@/assets/robots/internal-paint-new.jpg";
+import wallPlaster from "@/assets/robots/wall-plaster-new.jpg";
+import concreteLevelling from "@/assets/robots/concrete-levelling-new.jpg";
+import concreteTrowelling from "@/assets/robots/concrete-trowelling-new.jpg";
+import wallsGrinding from "@/assets/robots/walls-grinding-new.jpg";
+import rebarTying from "@/assets/robots/rebar-tying-new.jpg";
+import intelligentMarking from "@/assets/robots/intelligent-marking-new.jpg";
 export const RobotsOverviewSlide = () => {
   const robots = [{
     name: "Floor Tilling",
@@ -73,7 +72,7 @@ export const RobotsOverviewSlide = () => {
             }
           }
         }}>
-          {robots.map((robot, index) => <motion.div key={index} className="bg-card rounded-xl shadow-lg overflow-hidden border border-border hover:shadow-2xl transition-all duration-300 w-full max-w-[200px]" variants={{
+          {robots.map((robot, index) => <motion.div key={index} className="bg-card rounded-xl shadow-lg overflow-hidden border border-border hover:shadow-2xl transition-all duration-300 w-full max-w-[280px]" variants={{
             hidden: {
               opacity: 0,
               y: 30
@@ -95,11 +94,11 @@ export const RobotsOverviewSlide = () => {
           }} style={{
             willChange: "transform, opacity"
           }}>
-              <div className="aspect-square bg-gradient-to-br from-muted to-background p-3 flex items-center justify-center">
-                <img src={robot.image} alt={robot.name} className="w-full h-full object-contain max-h-[140px]" />
+              <div className="aspect-square bg-gradient-to-br from-muted to-background p-4 flex items-center justify-center">
+                <img src={robot.image} alt={robot.name} className="w-[80%] h-[80%] object-contain" />
               </div>
-              <div className="p-3 text-center bg-primary/5">
-                <h3 className="font-semibold text-foreground text-base">{robot.name}</h3>
+              <div className="p-4 text-center bg-primary/5">
+                <h3 className="font-semibold text-foreground text-lg">{robot.name}</h3>
               </div>
             </motion.div>)}
         </motion.div>
