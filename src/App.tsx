@@ -12,6 +12,7 @@ import Assets from "./pages/admin/Assets";
 import RobotMetrics from "./pages/admin/RobotMetrics";
 import Slides from "./pages/admin/Slides";
 
+// Admin routes configured
 const queryClient = new QueryClient();
 
 const App = () => (
