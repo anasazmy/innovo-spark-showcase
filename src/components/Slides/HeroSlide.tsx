@@ -89,14 +89,14 @@ export const HeroSlide = () => {
           className="flex-1 flex items-center justify-center"
           style={{ willChange: "transform, opacity" }}
         >
-          <div className="w-full max-w-3xl h-auto drop-shadow-2xl" style={{ minHeight: '650px' }}>
+          <div className="w-full max-w-4xl h-auto drop-shadow-2xl" style={{ minHeight: '750px' }}>
             <model-viewer
               id="robotMV-hero"
               src="https://res.cloudinary.com/debbvreyw/raw/upload/v1762122627/industrial-robot-arm-3d-model-v1_ieczbw.glb"
               poster={floorRobot}
               disable-zoom="true"
               shadow-intensity="1"
-              style={{ width: '100%', height: '650px', background: 'transparent' }}
+              style={{ width: '100%', height: '750px', background: 'transparent' }}
             />
           </div>
         </motion.div>
