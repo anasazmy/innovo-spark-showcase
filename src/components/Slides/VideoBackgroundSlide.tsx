@@ -36,17 +36,6 @@ export const VideoBackgroundSlide = () => {
         >
           St. Regis Residences Case Study
         </motion.h2>
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-xl md:text-2xl text-white text-center"
-          style={{
-            textShadow: "0 2px 10px rgba(0,0,0,0.7)",
-          }}
-        >
-          Major Project Progress
-        </motion.p>
       </div>
     </div>
   );

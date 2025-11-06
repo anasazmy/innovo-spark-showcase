@@ -20,19 +20,9 @@ export const InnovoIISlide = () => {
         y: 0
       }} transition={{
         duration: 0.6
-      }} className="text-4xl md:text-5xl font-bold text-foreground text-center mb-4 lg:text-5xl">
+      }} className="text-4xl md:text-5xl font-bold text-foreground text-center mb-12 lg:text-5xl">
           Tile Paving Robot – Case Study Video
         </motion.h2>
-        <motion.p initial={{
-        opacity: 0
-      }} animate={{
-        opacity: 1
-      }} transition={{
-        duration: 0.6,
-        delay: 0.2
-      }} className="text-xl md:text-2xl text-primary text-center mb-12">
-          Next-Generation Construction Excellence
-        </motion.p>
 
         <motion.div initial={{
         opacity: 0,

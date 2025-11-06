@@ -6,7 +6,7 @@ export const PilotProjectsSlide = () => {
     title: "Saadiyat Lagoons (Abu Dhabi) – Case Study"
   }, {
     number: "2",
-    title: "St Regis Residences (Dubai) – Case Study"
+    title: "St. Regis Residences (Dubai) – Case Study"
   }];
   return <SlideLayout background="white">
       <div className="w-full max-w-5xl mx-auto">
@@ -39,7 +39,7 @@ export const PilotProjectsSlide = () => {
             duration: 0.2
           }
         }} className="flex items-center gap-6 group cursor-pointer">
-              <motion.span className="text-6xl md:text-7xl font-bold text-primary/30 group-hover:text-primary transition-colors duration-300" whileHover={{
+              <motion.span className="text-6xl md:text-7xl font-bold text-[#9EF3EE] group-hover:text-[#157a6e] transition-colors duration-300" whileHover={{
             scale: 1.1
           }} transition={{
             duration: 0.2

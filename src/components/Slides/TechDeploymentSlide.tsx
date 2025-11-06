@@ -8,8 +8,8 @@ export const TechDeploymentSlide = () => {
     human: "1 Masons + 1 helper"
   }, {
     metric: "Productivity",
-    robot: "12 m²/hr = 96 m²/day",
-    human: "2.5 m²/hr = 20 m²/day"
+    robot: "12 m²/hr → 96 m²/day",
+    human: "2.5 m²/hr → 20 m²/day"
   }, {
     metric: "Cost",
     robot: "11 AED/m²",
@@ -41,7 +41,7 @@ export const TechDeploymentSlide = () => {
         y: 0
       }} transition={{
         duration: 0.6
-      }} className="text-4xl md:text-5xl font-bold text-center mb-12 bg-gradient-to-r from-primary via-cyan-400 to-primary bg-clip-text text-transparent">St. Regis Residences Robot Performance</motion.h2>
+      }} className="text-4xl md:text-5xl font-bold text-center mb-8 bg-gradient-to-r from-primary via-cyan-400 to-primary bg-clip-text text-transparent">St. Regis Residences Robot Performance</motion.h2>
 
         {/* Comparison Table */}
         <motion.div initial={{
@@ -58,9 +58,9 @@ export const TechDeploymentSlide = () => {
             <table className="w-full">
               <thead>
                 <tr className="bg-primary/10">
-                  <th className="p-4 text-left text-foreground font-bold text-lg border-r border-border">#</th>
-                  <th className="p-4 text-left text-foreground font-bold text-lg border-r border-border">Robot</th>
-                  <th className="p-4 text-left text-foreground font-bold text-lg">Human</th>
+                  <th className="p-4 text-center text-foreground font-bold text-lg border-r border-border">Criteria</th>
+                  <th className="p-4 text-center text-foreground font-bold text-lg border-r border-border">Robot</th>
+                  <th className="p-4 text-center text-foreground font-bold text-lg">Human</th>
                 </tr>
               </thead>
               <tbody>
@@ -74,13 +74,13 @@ export const TechDeploymentSlide = () => {
                 duration: 0.5,
                 delay: 0.3 + index * 0.1
               }} className="border-t border-border hover:bg-primary/5 transition-colors">
-                    <td className="p-4 font-semibold text-foreground border-r border-border">
+                    <td className="p-4 font-semibold text-foreground border-r border-border text-center">
                       {row.metric}
                     </td>
-                    <td className="p-4 text-foreground border-r border-border">
+                    <td className="p-4 text-foreground border-r border-border text-center">
                       {row.robot}
                     </td>
-                    <td className="p-4 text-foreground">
+                    <td className="p-4 text-foreground text-center">
                       {row.human}
                     </td>
                   </motion.tr>)}
