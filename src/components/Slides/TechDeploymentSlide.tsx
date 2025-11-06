@@ -1,6 +1,6 @@
 import { SlideLayout } from "../Slider/SlideLayout";
 import { motion } from "framer-motion";
-import { TrendingUp, Clock, DollarSign, Users } from "lucide-react";
+import { TrendingUp, Clock, PoundSterling, Users } from "lucide-react";
 export const TechDeploymentSlide = () => {
   const tableData = [{
     metric: "Headcount",
@@ -26,7 +26,7 @@ export const TechDeploymentSlide = () => {
     value: "79%",
     color: "#208aae"
   }, {
-    icon: DollarSign,
+    icon: PoundSterling,
     title: "Cost Saving",
     value: "63%",
     color: "#f5f2b8"
