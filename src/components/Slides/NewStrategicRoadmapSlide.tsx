@@ -84,7 +84,7 @@ export const NewStrategicRoadmapSlide = () => {
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.6, delay: index * 0.15 }}
-                  className={`flex flex-col items-center text-center w-[160px] ${isTop ? 'mb-28' : 'mt-28'}`}
+                  className={`flex flex-col items-center text-center w-[160px] ${isTop ? 'mb-16' : 'mt-16'}`}
                 >
                   {/* Icon Circle */}
                   <div 
@@ -105,12 +105,6 @@ export const NewStrategicRoadmapSlide = () => {
 
                   {/* Title and Year */}
                   <div className="space-y-1">
-                    <h3 
-                      className="text-base font-bold uppercase"
-                      style={{ color: phase.color === '#f5f2b8' ? '#122023' : phase.color }}
-                    >
-                      {phase.status}
-                    </h3>
                     <p 
                       className="text-xs font-semibold leading-tight"
                       style={{ color: phase.color === '#f5f2b8' ? '#122023' : phase.color }}
