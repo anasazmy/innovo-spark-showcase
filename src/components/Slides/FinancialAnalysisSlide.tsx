@@ -1,6 +1,6 @@
 import { SlideLayout } from "../Slider/SlideLayout";
 import { motion } from "framer-motion";
-import { DollarSign, TrendingUp, Clock } from "lucide-react";
+import { PoundSterling, TrendingUp, Clock } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -53,7 +53,7 @@ export const FinancialAnalysisSlide = () => {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2, duration: 0.6 }}
           >
-            <DollarSign className="w-8 h-8 mb-2 mx-auto" />
+            <PoundSterling className="w-8 h-8 mb-2 mx-auto" />
             <h3 className="text-2xl font-bold text-center mb-1">
               <AnimatedNumber target={1038045} prefix="AED " />
             </h3>

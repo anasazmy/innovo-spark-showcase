@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { SlideLayout } from "../Slider/SlideLayout";
 import { useEffect, useRef } from "react";
-import { TrendingUp, Clock, DollarSign } from "lucide-react";
+import { TrendingUp, Clock, PoundSterling } from "lucide-react";
 
 interface RobotMetricsSlideProps {
   title: string;
@@ -44,7 +44,7 @@ export const RobotMetricsSlide = ({
       bgColor: "bg-blue-500/10",
     },
     {
-      icon: DollarSign,
+      icon: PoundSterling,
       label: "Cost Saving",
       value: costSaving,
       color: "text-amber-500",
