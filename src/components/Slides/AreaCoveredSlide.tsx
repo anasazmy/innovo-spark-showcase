@@ -35,13 +35,13 @@ export const AreaCoveredSlide = () => {
       <div className="max-w-6xl w-full pt-8">
         <motion.h2 initial={{
         opacity: 0,
-        y: -20
+        y: 0
       }} animate={{
         opacity: 1,
         y: 0
       }} transition={{
         duration: 0.6
-      }} className="text-4xl md:text-5xl font-bold text-center mb-12 bg-gradient-to-r from-primary via-cyan-400 to-primary bg-clip-text text-transparent">Saadiyat Lagoons Robot Performance</motion.h2>
+      }} className="mt-6 md:mt-8 text-4xl md:text-5xl font-bold text-center mb-12 bg-gradient-to-r from-primary via-cyan-400 to-primary bg-clip-text text-transparent">Saadiyat Lagoons Robot Performance</motion.h2>
 
         {/* Comparison Table */}
         <motion.div initial={{
