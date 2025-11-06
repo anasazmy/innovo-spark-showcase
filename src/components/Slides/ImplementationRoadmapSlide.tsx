@@ -48,7 +48,7 @@ export const ImplementationRoadmapSlide = () => {
                 {/* Arrow Badge - positioned at bottom edge partially outside */}
                 {index !== 3 && index < phases.length - 1 && (
                   <motion.div 
-                    className={`absolute ${index >= 4 ? '-left-4' : '-right-4'} bottom-8 w-12 h-12 rounded-full flex items-center justify-center font-bold text-2xl shadow-lg bg-white`}
+                    className={`absolute ${index >= 4 ? '-left-4' : '-right-4'} -bottom-6 w-12 h-12 rounded-full flex items-center justify-center font-bold text-2xl shadow-lg bg-white`}
                     initial={{ rotate: -180, scale: 0 }}
                     animate={{ rotate: 0, scale: 1 }}
                     transition={{ delay: index * 0.15 + 0.3, duration: 0.5 }}
@@ -58,7 +58,7 @@ export const ImplementationRoadmapSlide = () => {
                 )}
                 {index === 5 && (
                   <motion.div 
-                    className="absolute -left-4 bottom-8 w-12 h-12 rounded-full flex items-center justify-center font-bold text-2xl shadow-lg bg-white"
+                    className="absolute -left-4 -bottom-6 w-12 h-12 rounded-full flex items-center justify-center font-bold text-2xl shadow-lg bg-white"
                     initial={{ rotate: -180, scale: 0 }}
                     animate={{ rotate: 0, scale: 1 }}
                     transition={{ delay: index * 0.15 + 0.3, duration: 0.5 }}
