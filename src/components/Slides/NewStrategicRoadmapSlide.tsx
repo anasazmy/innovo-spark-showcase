@@ -84,7 +84,7 @@ export const NewStrategicRoadmapSlide = () => {
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.6, delay: index * 0.15 }}
-                  className={`flex flex-col items-center text-center w-[160px] ${isTop ? 'mb-28' : 'mt-28'}`}
+                  className={`flex flex-col items-center text-center w-[160px] ${isTop ? 'mb-44' : 'mt-28'}`}
                 >
                   {/* Icon Circle */}
                   <div 
