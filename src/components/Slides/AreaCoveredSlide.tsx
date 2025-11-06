@@ -41,7 +41,7 @@ export const AreaCoveredSlide = () => {
         y: 0
       }} transition={{
         duration: 0.6
-      }} className="text-4xl md:text-5xl font-bold text-center mb-8 bg-gradient-to-r from-primary via-cyan-400 to-primary bg-clip-text text-transparent">Saadiyat Lagoons Robot Performance</motion.h2>
+      }} className="text-4xl md:text-5xl font-bold text-center mb-4 bg-gradient-to-r from-primary via-cyan-400 to-primary bg-clip-text text-transparent">Saadiyat Lagoons Robot Performance</motion.h2>
 
         {/* Comparison Table */}
         <motion.div initial={{
