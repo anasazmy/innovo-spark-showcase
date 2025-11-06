@@ -74,50 +74,50 @@ const Index = () => {
         title="Indoor Putty, Sanding & Paint Robot"
         videoUrl="https://res.cloudinary.com/debbvreyw/video/upload/v1762315452/Final_2-Indoor_Putty_Sanding_Paint_Robot_mvzwb8.mp4"
         productivityIncrease="3 Times"
-        timeSaving="60%"
-        costSaving="53%"
+        timeSaving="67%"
+        costSaving="71%"
       />
       <RobotMetricsSlide 
         title="Wall Cement Plaster Robot"
         videoUrl="https://res.cloudinary.com/debbvreyw/video/upload/v1762315488/Final_3-Wall_Cement_Plaster_Robot_xlli80.mp4"
-        productivityIncrease="21 Times"
-        timeSaving="95%"
-        costSaving="75%"
+        productivityIncrease="10 Times"
+        timeSaving="90%"
+        costSaving="72%"
       />
       <RobotMetricsSlide 
         title="Concrete Levelling Robot"
         videoUrl="https://res.cloudinary.com/debbvreyw/video/upload/v1762317204/Final_4-Concrete_Levelling_Robot_n84kpk.mp4"
-        productivityIncrease="9.6 Times"
-        timeSaving="89%"
-        costSaving="50%"
+        productivityIncrease="3 Times"
+        timeSaving="90%"
+        costSaving="61%"
       />
       <RobotMetricsSlide 
         title="Concrete Trowelling Robot"
         videoUrl="https://res.cloudinary.com/debbvreyw/video/upload/v1762317212/Final_5-Concrete_Trowelling_Robot_ftkyhr.mp4"
-        productivityIncrease="16 Times"
-        timeSaving="92%"
-        costSaving="60%"
+        productivityIncrease="4 Times"
+        timeSaving="75%"
+        costSaving="70%"
       />
       <RobotMetricsSlide 
         title="Concrete Walls Grinding Robot"
         videoUrl="https://res.cloudinary.com/debbvreyw/video/upload/v1762317197/Final_6-Concrete_Walls_Grinding_Robot_o0bdl9.mp4"
         productivityIncrease="2 Times"
-        timeSaving="50%"
-        costSaving="20%"
+        timeSaving="55%"
+        costSaving="45%"
       />
       <RobotMetricsSlide 
         title="Rebar Tying Robot"
         videoUrl="https://res.cloudinary.com/debbvreyw/video/upload/v1762317200/Final_7-Rebar_Tying_Robot_y2cr9z.mp4"
         productivityIncrease="1.25 Times"
         timeSaving="20%"
-        costSaving="10%"
+        costSaving="0%"
       />
       <RobotMetricsSlide 
         title="Intelligent Marking Robot"
         videoUrl="https://res.cloudinary.com/debbvreyw/video/upload/v1762317204/final_8-Intelligent_Marking_Robot_lumkfp.mp4"
         productivityIncrease="3.5 Times"
-        timeSaving="50%"
-        costSaving="20%"
+        timeSaving="71%"
+        costSaving="72%"
       />
       
       {/* Slide 24: Adoption Plan & Conclusion */}
