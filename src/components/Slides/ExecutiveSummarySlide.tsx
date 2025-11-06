@@ -1,5 +1,6 @@
 import { SlideLayout } from "../Slider/SlideLayout";
 import { motion } from "framer-motion";
+import { PoundSterling } from "lucide-react";
 export const ExecutiveSummarySlide = () => {
   return <SlideLayout background="aqua">
       <div className="max-w-6xl space-y-12">
@@ -225,9 +226,7 @@ export const ExecutiveSummarySlide = () => {
             delay: 0.7
           }} className="flex justify-center mb-4">
               <div className="p-4 rounded-full bg-[#122023]/10">
-                <svg className="w-8 h-8 text-[#122023]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
+                <PoundSterling className="w-8 h-8 text-[#122023]" />
               </div>
             </motion.div>
             <h3 className="text-xl font-semibold text-[#122023] mb-4 text-center">Business Case</h3>
