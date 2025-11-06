@@ -57,7 +57,7 @@ export const StrategySlide = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          2.2 Our Strategy
+          Our Strategy
         </motion.h1>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

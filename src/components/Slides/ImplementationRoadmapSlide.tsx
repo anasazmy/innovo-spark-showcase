@@ -21,7 +21,7 @@ export const ImplementationRoadmapSlide = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          3. Implementation Process Roadmap
+          Implementation Process Roadmap
         </motion.h1>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">

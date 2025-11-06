@@ -1,6 +1,6 @@
 import { SlideLayout } from "../Slider/SlideLayout";
 import { motion } from "framer-motion";
-import { Users, TrendingUp, Award, AlertTriangle, DollarSign, ThumbsDown } from "lucide-react";
+import { Users, TrendingUp, Award, AlertTriangle, PoundSterling, ThumbsDown } from "lucide-react";
 import innovoBrandLogo from "@/assets/innovo-brand-logo.png";
 import slateCircles from "@/assets/circles-slate.png";
 
@@ -19,7 +19,7 @@ export const GoalsAndChallengesSlide = () => {
       title: "High Quality Of Work",
     },
     {
-      icon: DollarSign,
+      icon: PoundSterling,
       title: "Generate Profit",
     },
     {
@@ -72,7 +72,7 @@ export const GoalsAndChallengesSlide = () => {
             transition={{ duration: 0.6 }}
             className="text-4xl md:text-5xl font-bold text-foreground text-left mb-12"
           >
-            2.1 Strategic Goals & Key Challenges
+            Strategic Goals & Key Challenges
           </motion.h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">

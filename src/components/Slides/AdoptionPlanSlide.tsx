@@ -12,7 +12,7 @@ export const AdoptionPlanSlide = () => {
           className="text-5xl md:text-7xl font-bold text-center"
           style={{ color: '#9EF3EE' }}
         >
-          5. Adoption Plan & Conclusion
+          Adoption Plan & Conclusion
         </motion.h2>
       </div>
     </SlideLayout>

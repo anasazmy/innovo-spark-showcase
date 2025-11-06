@@ -65,7 +65,7 @@ export const FinancialChartSlide = () => {
                   border: '1px solid rgba(0,240,255,0.3)',
                   borderRadius: '8px'
                 }}
-                formatter={(value: number) => `AED ${value.toLocaleString()}`}
+                formatter={(value: number) => `£${value.toLocaleString()}`}
               />
               <Legend />
               <ReferenceLine 

@@ -18,7 +18,7 @@ export const OverviewSlide = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          2. Strategic Framework for Robotics Adoption
+          Strategic Framework for Robotics Adoption
         </motion.h1>
 
         <motion.div 

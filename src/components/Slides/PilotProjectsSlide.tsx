@@ -19,7 +19,7 @@ export const PilotProjectsSlide = () => {
       }} transition={{
         duration: 0.6
       }} className="text-5xl font-bold mb-16 text-primary md:text-5xl">
-          3.3 Pilot Projects (Floor Paving Robot)
+          Pilot Projects (Floor Paving Robot)
         </motion.h1>
 
         <div className="space-y-8">

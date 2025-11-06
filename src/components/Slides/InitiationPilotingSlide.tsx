@@ -44,7 +44,7 @@ export const InitiationPilotingSlide = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          3. Initiation, Piloting & Implementation
+          Initiation, Piloting & Implementation
         </motion.h1>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl">
@@ -58,7 +58,7 @@ export const InitiationPilotingSlide = () => {
               className="space-y-3"
             >
               <h2 className="text-xl md:text-2xl font-bold text-primary">
-                3.1 Project Initiation
+                Project Initiation
               </h2>
               <ul className="space-y-2 text-foreground text-sm md:text-base ml-4">
                 <li className="flex items-start gap-2">
@@ -80,7 +80,7 @@ export const InitiationPilotingSlide = () => {
               className="space-y-3"
             >
               <h2 className="text-xl md:text-2xl font-bold text-primary">
-                3.2 Technology Assessment
+                Technology Assessment
               </h2>
               <ul className="space-y-2 text-foreground text-sm md:text-base ml-4">
                 <li className="flex items-start gap-2">
