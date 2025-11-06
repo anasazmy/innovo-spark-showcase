@@ -49,7 +49,7 @@ export const SlideLayout = ({
       </div>
 
       {/* Content - No scrolling, fit to viewport */}
-      <div className="w-full h-full flex flex-col items-center justify-center px-4 py-16 md:px-8 md:py-20 lg:px-12 overflow-hidden relative z-10">
+      <div className="w-full h-full flex flex-col items-center justify-center px-4 py-16 md:px-8 md:py-20 lg:px-12 overflow-visible relative z-10">
         {children}
       </div>
     </div>

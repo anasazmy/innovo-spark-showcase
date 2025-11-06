@@ -35,13 +35,13 @@ export const TechDeploymentSlide = () => {
       <div className="max-w-6xl w-full">
         <motion.h2 initial={{
         opacity: 0,
-        y: -20
+        y: 0
       }} animate={{
         opacity: 1,
         y: 0
       }} transition={{
         duration: 0.6
-      }} className="text-4xl md:text-5xl font-bold text-center mb-8 bg-gradient-to-r from-primary via-cyan-400 to-primary bg-clip-text text-transparent">St. Regis Residences Robot Performance</motion.h2>
+      }} className="text-4xl md:text-5xl font-bold text-center mb-8 leading-[1.15] md:leading-[1.2] pb-1 bg-gradient-to-r from-primary via-cyan-400 to-primary bg-clip-text text-transparent">St. Regis Residences Robot Performance</motion.h2>
 
         {/* Comparison Table */}
         <motion.div initial={{
