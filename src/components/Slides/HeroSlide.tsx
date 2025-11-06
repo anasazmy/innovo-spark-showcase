@@ -52,7 +52,7 @@ export const HeroSlide = () => {
     }
   }, []);
   return (
-    <SlideLayout background="aqua">
+    <SlideLayout background="aqua" isHeroSlide={true}>
       <div className="max-w-7xl w-full mx-auto flex flex-col lg:flex-row items-center justify-between gap-12">
         {/* Text Content */}
         <motion.div
@@ -65,7 +65,7 @@ export const HeroSlide = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground mb-6 leading-tight"
+            className="text-6xl md:text-7xl lg:text-8xl font-bold text-foreground mb-6 leading-tight"
           >
             Robotics in{" "}
             <span className="text-[#122023]">Construction</span>
@@ -75,24 +75,9 @@ export const HeroSlide = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.6 }}
-            className="text-2xl md:text-3xl lg:text-4xl font-semibold mb-8"
+            className="text-3xl md:text-4xl lg:text-5xl font-semibold mb-8"
           >
             <span className="neon-text">Performance, precision, and profitability.</span>
-          </motion.p>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-            className="text-muted-foreground text-lg md:text-xl flex items-center gap-2 justify-center lg:justify-start"
-          >
-            <motion.div
-              animate={{ y: [0, 10, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <ChevronDown className="h-5 w-5" />
-            </motion.div>
-            Use arrow keys or swipe to navigate
           </motion.p>
         </motion.div>
 
@@ -104,14 +89,14 @@ export const HeroSlide = () => {
           className="flex-1 flex items-center justify-center"
           style={{ willChange: "transform, opacity" }}
         >
-          <div className="w-full max-w-2xl h-auto drop-shadow-2xl" style={{ minHeight: '500px' }}>
+          <div className="w-full max-w-3xl h-auto drop-shadow-2xl" style={{ minHeight: '650px' }}>
             <model-viewer
               id="robotMV-hero"
               src="https://res.cloudinary.com/debbvreyw/raw/upload/v1762122627/industrial-robot-arm-3d-model-v1_ieczbw.glb"
               poster={floorRobot}
               disable-zoom="true"
               shadow-intensity="1"
-              style={{ width: '100%', height: '500px', background: 'transparent' }}
+              style={{ width: '100%', height: '650px', background: 'transparent' }}
             />
           </div>
         </motion.div>

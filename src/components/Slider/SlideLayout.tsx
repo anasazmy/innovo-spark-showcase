@@ -9,6 +9,7 @@ interface SlideLayoutProps {
   className?: string;
   background?: "white" | "aqua";
   showCircles?: boolean;
+  isHeroSlide?: boolean;
 }
 
 export const SlideLayout = ({
@@ -16,6 +17,7 @@ export const SlideLayout = ({
   className = "",
   background = "white",
   showCircles = true,
+  isHeroSlide = false,
 }: SlideLayoutProps) => {
   const bgClass = {
     white: "bg-white",
@@ -42,7 +44,7 @@ export const SlideLayout = ({
         <img
           src={innovoBrandLogo}
           alt="Innovo"
-          className="h-10 md:h-14 w-auto"
+          className={isHeroSlide ? "h-20 md:h-32 w-auto" : "h-10 md:h-14 w-auto"}
         />
       </div>
 
