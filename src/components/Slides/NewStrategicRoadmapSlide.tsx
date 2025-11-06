@@ -53,13 +53,12 @@ export const NewStrategicRoadmapSlide = () => {
 
         <div className="relative w-full flex-1 flex items-center">
           {/* Wavy Timeline Path */}
-          <svg className="absolute inset-0 w-full h-full" preserveAspectRatio="none" style={{ zIndex: 0 }}>
+          <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid meet" style={{ zIndex: 0 }}>
             <path
-              d="M 50 250 Q 200 150, 300 250 Q 400 350, 500 250 Q 600 150, 700 250 Q 800 350, 900 250 Q 1000 150, 1100 250"
+              d="M 100 250 Q 200 150, 300 250 T 500 250 T 700 250 T 900 250 T 1100 250"
               stroke="url(#gradient)"
               strokeWidth="6"
               fill="none"
-              vectorEffect="non-scaling-stroke"
             />
             <defs>
               <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -74,7 +73,7 @@ export const NewStrategicRoadmapSlide = () => {
           </svg>
 
           {/* Timeline Items */}
-          <div className="relative w-full flex justify-between items-center px-8" style={{ zIndex: 1 }}>
+          <div className="relative w-full flex justify-between items-center px-12" style={{ zIndex: 1 }}>
             {phases.map((phase, index) => {
               const Icon = phase.icon;
               const isTop = index % 2 === 0;
@@ -85,7 +84,7 @@ export const NewStrategicRoadmapSlide = () => {
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.6, delay: index * 0.15 }}
-                  className={`flex flex-col items-center text-center w-[160px] ${isTop ? 'mb-32' : 'mt-32'}`}
+                  className={`flex flex-col items-center text-center w-[160px] ${isTop ? 'mb-28' : 'mt-28'}`}
                 >
                   {/* Icon Circle */}
                   <div 

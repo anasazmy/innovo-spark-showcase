@@ -41,7 +41,8 @@ export const NewConclusionSlide = () => {
           initial={{ opacity: 0, y: -20 }} 
           animate={{ opacity: 1, y: 0 }} 
           transition={{ duration: 0.6 }} 
-          className="text-3xl md:text-4xl font-bold text-center mb-6 text-primary"
+          className="text-3xl md:text-4xl font-bold text-center mb-6"
+          style={{ color: '#00CED1' }}
         >
           Conclusion
         </motion.h2>
