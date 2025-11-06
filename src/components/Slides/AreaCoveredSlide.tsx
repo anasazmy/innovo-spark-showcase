@@ -32,7 +32,7 @@ export const AreaCoveredSlide = () => {
     color: "#f5f2b8"
   }];
   return <SlideLayout background="white">
-      <div className="max-w-6xl w-full">
+      <div className="max-w-6xl w-full pt-8">
         <motion.h2 initial={{
         opacity: 0,
         y: -20
