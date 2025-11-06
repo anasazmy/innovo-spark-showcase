@@ -68,7 +68,7 @@ export const StrategySlide = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <h2 className="text-2xl md:text-3xl font-bold text-primary mb-6">
-              Short-Term (Now- Until December 2026)
+              Short Term
             </h2>
             <div className="space-y-5">
               {shortTermItems.map((item, index) => (
