@@ -11,7 +11,7 @@ export const ExecutiveSummarySlide = () => {
         y: 0
       }} transition={{
         duration: 0.8
-      }}>1. Executive Summary</motion.h1>
+      }}>Executive Summary</motion.h1>
 
         <motion.div className="grid grid-cols-3 gap-8" initial="hidden" whileInView="visible" viewport={{
         once: true,
