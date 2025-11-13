@@ -1,142 +1,50 @@
-import { useEffect, useRef, useState } from "react";
-import { Canvas as FabricCanvas, IText, Rect, Circle, FabricImage } from "fabric";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Type, Square, Circle as CircleIcon, Image, Trash2, Save } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea";
+import { Save, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 
 interface SlideEditorProps {
   slideId: string;
+  slideKey: string;
+  slideTitle: string;
   initialContent: any;
   onSave: (content: any) => Promise<void>;
 }
 
-export const SlideEditor = ({ slideId, initialContent, onSave }: SlideEditorProps) => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [fabricCanvas, setFabricCanvas] = useState<FabricCanvas | null>(null);
-  const [activeColor, setActiveColor] = useState("#000000");
+export const SlideEditor = ({ slideId, slideKey, slideTitle, initialContent, onSave }: SlideEditorProps) => {
   const [isSaving, setIsSaving] = useState(false);
-
-  useEffect(() => {
-    if (!canvasRef.current) return;
-
-    const canvas = new FabricCanvas(canvasRef.current, {
-      width: 1200,
-      height: 675,
-      backgroundColor: "#ffffff",
-    });
-
-    // Load initial content if exists
-    if (initialContent && initialContent.canvasState) {
-      canvas.loadFromJSON(initialContent.canvasState, () => {
-        canvas.renderAll();
-      });
-    }
-
-    setFabricCanvas(canvas);
-
-    return () => {
-      canvas.dispose();
-    };
-  }, [slideId]);
-
-  const addText = () => {
-    if (!fabricCanvas) return;
-    
-    const text = new IText("Double click to edit", {
-      left: 100,
-      top: 100,
-      fill: activeColor,
-      fontSize: 24,
-      fontFamily: "Arial",
-    });
-    
-    fabricCanvas.add(text);
-    fabricCanvas.setActiveObject(text);
-    fabricCanvas.renderAll();
-  };
-
-  const addRectangle = () => {
-    if (!fabricCanvas) return;
-    
-    const rect = new Rect({
-      left: 100,
-      top: 100,
-      fill: activeColor,
-      width: 200,
-      height: 100,
-    });
-    
-    fabricCanvas.add(rect);
-    fabricCanvas.setActiveObject(rect);
-    fabricCanvas.renderAll();
-  };
-
-  const addCircle = () => {
-    if (!fabricCanvas) return;
-    
-    const circle = new Circle({
-      left: 100,
-      top: 100,
-      fill: activeColor,
-      radius: 50,
-    });
-    
-    fabricCanvas.add(circle);
-    fabricCanvas.setActiveObject(circle);
-    fabricCanvas.renderAll();
-  };
-
-  const addImage = async () => {
-    if (!fabricCanvas) return;
-    
-    const imageUrl = prompt("Enter image URL:");
-    if (!imageUrl) return;
-
-    try {
-      FabricImage.fromURL(imageUrl, {
-        crossOrigin: "anonymous"
-      }).then((img) => {
-        img.scale(0.5);
-        img.set({ left: 100, top: 100 });
-        fabricCanvas.add(img);
-        fabricCanvas.setActiveObject(img);
-        fabricCanvas.renderAll();
-      });
-    } catch (error) {
-      toast.error("Failed to load image");
-    }
-  };
-
-  const deleteSelected = () => {
-    if (!fabricCanvas) return;
-    
-    const activeObject = fabricCanvas.getActiveObject();
-    if (activeObject) {
-      fabricCanvas.remove(activeObject);
-      fabricCanvas.renderAll();
-    }
-  };
+  const [title, setTitle] = useState(initialContent?.title || slideTitle || "");
+  const [subtitle, setSubtitle] = useState(initialContent?.subtitle || "");
+  const [description, setDescription] = useState(initialContent?.description || "");
+  const [customData, setCustomData] = useState(
+    JSON.stringify(initialContent?.customData || {}, null, 2)
+  );
 
   const handleSave = async () => {
-    if (!fabricCanvas) return;
-    
     setIsSaving(true);
     try {
-      const canvasState = fabricCanvas.toJSON();
-      const thumbnail = fabricCanvas.toDataURL({
-        format: 'png',
-        quality: 0.8,
-        multiplier: 0.2
-      });
+      let parsedCustomData = {};
+      try {
+        parsedCustomData = JSON.parse(customData);
+      } catch (e) {
+        toast.error("Invalid JSON in custom data field");
+        setIsSaving(false);
+        return;
+      }
 
       await onSave({
-        canvasState,
-        thumbnail
+        title,
+        subtitle,
+        description,
+        customData: parsedCustomData,
+        lastEdited: new Date().toISOString()
       });
       
-      toast.success("Slide saved successfully");
+      toast.success("Slide metadata saved successfully");
     } catch (error) {
       toast.error("Failed to save slide");
     } finally {
@@ -145,47 +53,105 @@ export const SlideEditor = ({ slideId, initialContent, onSave }: SlideEditorProp
   };
 
   return (
-    <div className="space-y-4">
-      <div className="flex gap-2 items-center flex-wrap p-4 bg-card border border-border rounded-lg">
-        <Button onClick={addText} size="sm" variant="outline">
-          <Type className="mr-2 h-4 w-4" />
-          Add Text
-        </Button>
-        <Button onClick={addRectangle} size="sm" variant="outline">
-          <Square className="mr-2 h-4 w-4" />
-          Rectangle
-        </Button>
-        <Button onClick={addCircle} size="sm" variant="outline">
-          <CircleIcon className="mr-2 h-4 w-4" />
-          Circle
-        </Button>
-        <Button onClick={addImage} size="sm" variant="outline">
-          <Image className="mr-2 h-4 w-4" />
-          Add Image
-        </Button>
-        <Button onClick={deleteSelected} size="sm" variant="outline">
-          <Trash2 className="mr-2 h-4 w-4" />
-          Delete
-        </Button>
-        
-        <div className="flex items-center gap-2 ml-auto">
-          <Label htmlFor="color" className="text-sm">Color:</Label>
+    <div className="space-y-6">
+      <Alert>
+        <AlertCircle className="h-4 w-4" />
+        <AlertDescription>
+          This editor allows you to modify slide metadata. The actual slide is a React component 
+          defined in the codebase. To fully integrate CMS editing, the slide components need to 
+          be refactored to read content from the database.
+        </AlertDescription>
+      </Alert>
+
+      <div className="space-y-4">
+        <div>
+          <Label htmlFor="slide-key" className="text-sm font-medium">
+            Slide Key (Read-only)
+          </Label>
           <Input
-            id="color"
-            type="color"
-            value={activeColor}
-            onChange={(e) => setActiveColor(e.target.value)}
-            className="w-20 h-10"
+            id="slide-key"
+            value={slideKey}
+            disabled
+            className="mt-1"
           />
-          <Button onClick={handleSave} disabled={isSaving}>
-            <Save className="mr-2 h-4 w-4" />
-            {isSaving ? "Saving..." : "Save Slide"}
-          </Button>
         </div>
+
+        <div>
+          <Label htmlFor="title" className="text-sm font-medium">
+            Title
+          </Label>
+          <Input
+            id="title"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="Enter slide title"
+            className="mt-1"
+          />
+        </div>
+
+        <div>
+          <Label htmlFor="subtitle" className="text-sm font-medium">
+            Subtitle
+          </Label>
+          <Input
+            id="subtitle"
+            value={subtitle}
+            onChange={(e) => setSubtitle(e.target.value)}
+            placeholder="Enter slide subtitle (optional)"
+            className="mt-1"
+          />
+        </div>
+
+        <div>
+          <Label htmlFor="description" className="text-sm font-medium">
+            Description
+          </Label>
+          <Textarea
+            id="description"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            placeholder="Enter slide description"
+            rows={3}
+            className="mt-1"
+          />
+        </div>
+
+        <div>
+          <Label htmlFor="custom-data" className="text-sm font-medium">
+            Custom Data (JSON)
+          </Label>
+          <Textarea
+            id="custom-data"
+            value={customData}
+            onChange={(e) => setCustomData(e.target.value)}
+            placeholder='{"key": "value"}'
+            rows={6}
+            className="mt-1 font-mono text-sm"
+          />
+          <p className="text-xs text-muted-foreground mt-1">
+            Add any custom data in JSON format for the slide component to use
+          </p>
+        </div>
+
+        <Button onClick={handleSave} disabled={isSaving} size="lg" className="w-full">
+          <Save className="mr-2 h-4 w-4" />
+          {isSaving ? "Saving..." : "Save Slide Metadata"}
+        </Button>
       </div>
 
-      <div className="border border-border rounded-lg overflow-hidden bg-white shadow-lg">
-        <canvas ref={canvasRef} />
+      <div className="border border-border rounded-lg p-4 bg-muted/30">
+        <h3 className="font-semibold mb-2">Slide Component Preview</h3>
+        <p className="text-sm text-muted-foreground mb-4">
+          The actual slide is rendered by the <code className="bg-background px-1 py-0.5 rounded">
+            {slideKey}
+          </code> component. View the live presentation to see the current slide appearance.
+        </p>
+        <div className="bg-background rounded-lg aspect-video flex items-center justify-center text-muted-foreground">
+          <div className="text-center">
+            <p className="text-lg font-medium">{title || "Untitled Slide"}</p>
+            {subtitle && <p className="text-sm mt-1">{subtitle}</p>}
+          </div>
+        </div>
       </div>
     </div>
   );

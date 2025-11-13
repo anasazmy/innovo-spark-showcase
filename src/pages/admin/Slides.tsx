@@ -50,12 +50,18 @@ export default function Slides() {
     }
   };
 
-  const handleSaveSlide = async (slideId: string, content: any) => {
+  const handleSaveSlide = async (content: any) => {
+    if (!editingSlide) return;
+    
     try {
       const { error } = await supabase
         .from("slides_content")
-        .update({ content })
-        .eq("id", slideId);
+        .update({ 
+          content,
+          title: content.title || editingSlide.title,
+          updated_at: new Date().toISOString()
+        })
+        .eq("id", editingSlide.id);
 
       if (error) throw error;
       
@@ -135,8 +141,10 @@ export default function Slides() {
             {editingSlide && (
               <SlideEditor
                 slideId={editingSlide.id}
+                slideKey={editingSlide.slide_key}
+                slideTitle={editingSlide.title || editingSlide.slide_key}
                 initialContent={editingSlide.content}
-                onSave={(content) => handleSaveSlide(editingSlide.id, content)}
+                onSave={handleSaveSlide}
               />
             )}
           </DialogContent>
