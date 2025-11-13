@@ -75,8 +75,10 @@ export const RobotMetricsSlide = ({
             <video
               ref={videoRef}
               src={videoUrl}
+              autoPlay
               controls
               loop
+              muted={false}
               playsInline
               className="w-full h-full object-cover"
             />

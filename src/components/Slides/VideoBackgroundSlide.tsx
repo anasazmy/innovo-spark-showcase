@@ -16,10 +16,10 @@ export const VideoBackgroundSlide = () => {
     <div className="relative w-full h-full overflow-hidden">
       <video
         ref={videoRef}
-        src="https://res.cloudinary.com/debbvreyw/video/upload/v1762080806/da106483-9f5b-4f82-8ac9-499808343d26_rablcg.mp4"
+        src="https://cdn.iomovo.io/4rE3jDb-x9LV-HK0iDMwCL4b-rBeIBrpAGYh0qjy9J8/St%20Regis%20Video.mp4"
         autoPlay
         loop
-        muted
+        muted={false}
         playsInline
         className="absolute inset-0 w-full h-full object-cover"
       />
