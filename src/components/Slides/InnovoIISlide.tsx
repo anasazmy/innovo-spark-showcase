@@ -25,13 +25,12 @@ export const InnovoIISlide = () => {
       }} transition={{
         duration: 0.6,
         delay: 0.4
-      }} className="w-full aspect-video rounded-lg overflow-hidden shadow-2xl">
+      }} className="w-full rounded-lg overflow-hidden shadow-2xl" style={{ position: 'relative', aspectRatio: '16/9' }}>
               <iframe 
                 loading="lazy" 
                 title="Gumlet video player"
-                src="https://play.gumlet.io/embed/6915b04179556512263de29b"
-                className="w-full h-full"
-                style={{ border: 'none' }}
+                src="https://play.gumlet.io/embed/6915b04179556512263de29b?background=false&autoplay=true&loop=true&disableControls=false"
+                style={{ border: 'none', position: 'absolute', top: 0, left: 0, height: '100%', width: '100%' }}
                 allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen;"
               />
         </motion.div>
