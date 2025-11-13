@@ -26,12 +26,14 @@ export const InnovoIISlide = () => {
         duration: 0.6,
         delay: 0.4
       }} className="w-full rounded-lg overflow-hidden shadow-2xl" style={{ position: 'relative', aspectRatio: '16/9' }}>
-              <iframe 
-                loading="lazy" 
-                title="Gumlet video player"
-                src="https://play.gumlet.io/embed/6915b04179556512263de29b?background=false&autoplay=true&loop=true&disableControls=false&muted=false"
-                style={{ border: 'none', position: 'absolute', top: 0, left: 0, height: '100%', width: '100%' }}
-                allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen;"
+              <video 
+                autoPlay
+                loop
+                muted={false}
+                playsInline
+                controls
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                src="https://cdn.iomovo.io/qmaa52ohhZIq7ZZcw67ckczB2EwXberFJgWb8tDuYKo/Innovo%20Robot%20Final.mp4"
               />
         </motion.div>
       </div>
