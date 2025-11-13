@@ -13,6 +13,7 @@ export default function AdminAuth() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [isSignUp, setIsSignUp] = useState(false);
 
   useEffect(() => {
     checkUser();
@@ -34,36 +35,53 @@ export default function AdminAuth() {
     }
   };
 
-  const handleLogin = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
 
     try {
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-      });
+      if (isSignUp) {
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            emailRedirectTo: `${window.location.origin}/admin/dashboard`,
+          },
+        });
 
-      if (error) throw error;
+        if (error) throw error;
 
-      if (data.user) {
-        const { data: roles } = await supabase
-          .from("user_roles")
-          .select("role")
-          .eq("user_id", data.user.id)
-          .eq("role", "admin")
-          .single();
+        if (data.user) {
+          toast.success("Account created! Please add admin role in the backend to access the admin panel.");
+          toast.info("Your user ID: " + data.user.id);
+        }
+      } else {
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email,
+          password,
+        });
 
-        if (roles) {
-          toast.success("Welcome back!");
-          navigate("/admin/dashboard");
-        } else {
-          await supabase.auth.signOut();
-          toast.error("You don't have admin access");
+        if (error) throw error;
+
+        if (data.user) {
+          const { data: roles } = await supabase
+            .from("user_roles")
+            .select("role")
+            .eq("user_id", data.user.id)
+            .eq("role", "admin")
+            .single();
+
+          if (roles) {
+            toast.success("Welcome back!");
+            navigate("/admin/dashboard");
+          } else {
+            await supabase.auth.signOut();
+            toast.error("You don't have admin access. Add admin role in the backend.");
+          }
         }
       }
     } catch (error: any) {
-      toast.error(error.message || "Failed to login");
+      toast.error(error.message || (isSignUp ? "Failed to sign up" : "Failed to login"));
     } finally {
       setIsLoading(false);
     }
@@ -74,13 +92,17 @@ export default function AdminAuth() {
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-4 text-center">
           <img src={theCrewLogo} alt="The Crew" className="h-16 mx-auto" />
-          <CardTitle className="text-2xl">Admin Login</CardTitle>
+          <CardTitle className="text-2xl">
+            {isSignUp ? "Admin Sign Up" : "Admin Login"}
+          </CardTitle>
           <CardDescription>
-            Enter your credentials to access the admin panel
+            {isSignUp 
+              ? "Create an admin account. You'll need to add the admin role in the backend."
+              : "Enter your credentials to access the admin panel"}
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleLogin} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input
@@ -105,8 +127,22 @@ export default function AdminAuth() {
               />
             </div>
             <Button type="submit" className="w-full" disabled={isLoading}>
-              {isLoading ? "Logging in..." : "Login"}
+              {isLoading 
+                ? (isSignUp ? "Signing up..." : "Logging in...") 
+                : (isSignUp ? "Sign Up" : "Login")}
             </Button>
+            <div className="text-center text-sm">
+              <button
+                type="button"
+                onClick={() => setIsSignUp(!isSignUp)}
+                className="text-primary hover:underline"
+                disabled={isLoading}
+              >
+                {isSignUp 
+                  ? "Already have an account? Login" 
+                  : "Need an account? Sign up"}
+              </button>
+            </div>
           </form>
         </CardContent>
       </Card>
