@@ -20,6 +20,7 @@ export default function Assets() {
   const [assets, setAssets] = useState<Asset[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [showAdd, setShowAdd] = useState(false);
+  const [editingAsset, setEditingAsset] = useState<Asset | null>(null);
   const [newAsset, setNewAsset] = useState({
     name: "",
     type: "image",
@@ -32,12 +33,14 @@ export default function Assets() {
   }, []);
 
   const loadAssets = async () => {
+    setIsLoading(true);
     const { data, error } = await supabase
       .from("assets")
       .select("*")
       .order("created_at", { ascending: false });
 
     if (data) setAssets(data);
+    setIsLoading(false);
   };
 
   const handleAdd = async () => {
@@ -70,6 +73,49 @@ export default function Assets() {
     }
   };
 
+  const handleEdit = (asset: Asset) => {
+    setEditingAsset(asset);
+    setNewAsset({
+      name: asset.name,
+      type: asset.type,
+      url: asset.url,
+      thumbnail_url: asset.thumbnail_url || ""
+    });
+    setShowAdd(true);
+  };
+
+  const handleUpdate = async () => {
+    if (!editingAsset || !newAsset.name || !newAsset.url) {
+      toast.error("Please fill in all required fields");
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      const { error } = await supabase
+        .from("assets")
+        .update({
+          name: newAsset.name,
+          type: newAsset.type,
+          url: newAsset.url,
+          thumbnail_url: newAsset.thumbnail_url || null
+        })
+        .eq("id", editingAsset.id);
+
+      if (error) throw error;
+      
+      toast.success("Asset updated successfully");
+      setNewAsset({ name: "", type: "image", url: "", thumbnail_url: "" });
+      setShowAdd(false);
+      setEditingAsset(null);
+      loadAssets();
+    } catch (error: any) {
+      toast.error(error.message || "Failed to update asset");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const handleDelete = async (id: string) => {
     if (!confirm("Are you sure you want to delete this asset?")) return;
 
@@ -86,6 +132,12 @@ export default function Assets() {
     } catch (error: any) {
       toast.error(error.message || "Failed to delete asset");
     }
+  };
+
+  const handleCancel = () => {
+    setShowAdd(false);
+    setEditingAsset(null);
+    setNewAsset({ name: "", type: "image", url: "", thumbnail_url: "" });
   };
 
   return (
@@ -107,6 +159,12 @@ export default function Assets() {
         {showAdd && (
           <Card>
             <CardContent className="pt-6 space-y-4">
+              <h3 className="text-lg font-semibold">
+                {editingAsset ? "Edit Asset" : "Add New Asset"}
+              </h3>
+              <h3 className="text-lg font-semibold">
+                {editingAsset ? "Edit Asset" : "Add New Asset"}
+              </h3>
               <div className="space-y-2">
                 <Label htmlFor="name">Asset Name</Label>
                 <Input
@@ -151,10 +209,13 @@ export default function Assets() {
               </div>
 
               <div className="flex gap-2">
-                <Button onClick={handleAdd} disabled={isLoading}>
-                  {isLoading ? "Adding..." : "Add Asset"}
+                <Button 
+                  onClick={editingAsset ? handleUpdate : handleAdd} 
+                  disabled={isLoading}
+                >
+                  {isLoading ? "Saving..." : editingAsset ? "Update Asset" : "Add Asset"}
                 </Button>
-                <Button variant="outline" onClick={() => setShowAdd(false)}>
+                <Button onClick={handleCancel} variant="outline" disabled={isLoading}>
                   Cancel
                 </Button>
               </div>
@@ -162,43 +223,67 @@ export default function Assets() {
           </Card>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {assets.map((asset) => (
-            <Card key={asset.id}>
-              <CardContent className="pt-6">
-                <div className="space-y-4">
-                  {asset.type === "image" && (
-                    <img
-                      src={asset.thumbnail_url || asset.url}
-                      alt={asset.name}
-                      className="w-full h-40 object-cover rounded"
-                    />
-                  )}
-                  {asset.type === "video" && (
-                    <video
-                      src={asset.url}
-                      className="w-full h-40 object-cover rounded"
-                      controls
-                    />
-                  )}
-                  <div>
-                    <h3 className="font-semibold">{asset.name}</h3>
-                    <p className="text-sm text-muted-foreground">{asset.type}</p>
+        {isLoading ? (
+          <div className="flex items-center justify-center p-12">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+          </div>
+        ) : assets.length === 0 ? (
+          <Card>
+            <CardContent className="p-12 text-center">
+              <p className="text-muted-foreground">No assets found. Click "Add Asset" to upload your first asset.</p>
+            </CardContent>
+          </Card>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {assets.map((asset) => (
+              <Card key={asset.id}>
+                <CardContent className="p-4">
+                  <div className="aspect-video bg-muted rounded-lg mb-4 overflow-hidden">
+                    {asset.type === "image" ? (
+                      <img 
+                        src={asset.url} 
+                        alt={asset.name}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <video 
+                        src={asset.url} 
+                        className="w-full h-full object-cover"
+                        controls
+                      />
+                    )}
                   </div>
-                  <Button
-                    variant="destructive"
-                    size="sm"
-                    onClick={() => handleDelete(asset.id)}
-                    className="w-full"
-                  >
-                    <Trash2 className="mr-2 h-4 w-4" />
-                    Delete
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+                  <div className="space-y-2">
+                    <h3 className="font-semibold truncate" title={asset.name}>{asset.name}</h3>
+                    <p className="text-sm text-muted-foreground capitalize">{asset.type}</p>
+                    <p className="text-xs text-muted-foreground truncate" title={asset.url}>
+                      {asset.url}
+                    </p>
+                    <div className="flex gap-2">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => handleEdit(asset)}
+                        className="flex-1"
+                      >
+                        Edit
+                      </Button>
+                      <Button
+                        variant="destructive"
+                        size="sm"
+                        onClick={() => handleDelete(asset.id)}
+                        className="flex-1"
+                      >
+                        <Trash2 className="mr-2 h-4 w-4" />
+                        Delete
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
       </div>
     </AdminLayout>
   );
