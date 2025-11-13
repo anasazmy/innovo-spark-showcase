@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import AdminAuth from "./pages/AdminAuth";
 import AdminDashboard from "./pages/admin/Dashboard";
+import Users from "./pages/admin/Users";
 import ThemeSettings from "./pages/admin/ThemeSettings";
 import Assets from "./pages/admin/Assets";
 import RobotMetrics from "./pages/admin/RobotMetrics";
@@ -25,6 +26,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/admin/auth" element={<AdminAuth />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
+          <Route path="/admin/users" element={<Users />} />
           <Route path="/admin/theme" element={<ThemeSettings />} />
           <Route path="/admin/assets" element={<Assets />} />
           <Route path="/admin/robots" element={<RobotMetrics />} />

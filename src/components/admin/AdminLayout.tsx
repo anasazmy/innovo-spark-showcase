@@ -2,7 +2,7 @@ import { ReactNode, useEffect, useState } from "react";
 import { useNavigate, Link, useLocation } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { LogOut, Settings, Image, Activity, FileText } from "lucide-react";
+import { LogOut, Settings, Image, Activity, FileText, Users } from "lucide-react";
 import { toast } from "sonner";
 import theCrewLogo from "@/assets/the-crew-logo.png";
 
@@ -62,6 +62,7 @@ export const AdminLayout = ({ children }: AdminLayoutProps) => {
 
   const navItems = [
     { path: "/admin/dashboard", icon: Activity, label: "Dashboard" },
+    { path: "/admin/users", icon: Users, label: "Users" },
     { path: "/admin/theme", icon: Settings, label: "Theme" },
     { path: "/admin/assets", icon: Image, label: "Assets" },
     { path: "/admin/robots", icon: Activity, label: "Robots" },
