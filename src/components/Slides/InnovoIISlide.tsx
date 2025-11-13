@@ -29,7 +29,7 @@ export const InnovoIISlide = () => {
               <iframe 
                 loading="lazy" 
                 title="Gumlet video player"
-                src="https://play.gumlet.io/embed/6915b04179556512263de29b?background=false&autoplay=true&loop=true&disableControls=false"
+                src="https://play.gumlet.io/embed/6915b04179556512263de29b?background=false&autoplay=true&loop=true&disableControls=false&muted=false"
                 style={{ border: 'none', position: 'absolute', top: 0, left: 0, height: '100%', width: '100%' }}
                 allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen;"
               />
