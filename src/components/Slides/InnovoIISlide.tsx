@@ -1,15 +1,7 @@
 import { motion } from "framer-motion";
 import { SlideLayout } from "../Slider/SlideLayout";
-import { useEffect, useRef } from "react";
+
 export const InnovoIISlide = () => {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.play().catch(() => {
-        // Autoplay prevented
-      });
-    }
-  }, []);
   return <SlideLayout background="white">
       <div className="max-w-6xl w-full mt-12">
         <motion.h2 initial={{
@@ -34,7 +26,14 @@ export const InnovoIISlide = () => {
         duration: 0.6,
         delay: 0.4
       }} className="w-full aspect-video rounded-lg overflow-hidden shadow-2xl">
-              <video ref={videoRef} src="https://res.cloudinary.com/debbvreyw/video/upload/v1762417159/Innovo_Robot_Final_zqa0hd.mp4" controls loop playsInline className="w-full h-full object-cover" />
+              <iframe 
+                loading="lazy" 
+                title="Gumlet video player"
+                src="https://play.gumlet.io/embed/6915b04179556512263de29b"
+                className="w-full h-full"
+                style={{ border: 'none' }}
+                allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen;"
+              />
         </motion.div>
       </div>
     </SlideLayout>;
