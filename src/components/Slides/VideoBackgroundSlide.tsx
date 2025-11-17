@@ -16,7 +16,7 @@ export const VideoBackgroundSlide = () => {
     <div className="relative w-full h-full overflow-hidden">
       <video
         ref={videoRef}
-        src="https://cdn.iomovo.io/YUTOz9p3jehWp_x_wKYbj1JnbA8GkX7wgpDuMw15eY0/a2267357-dff9-416e-8edb-9bcaf6bbaa88undefined.mp4"
+        src="https://cdn.iomovo.io/4rE3jDb-x9LV-HK0iDMwCL4b-rBeIBrpAGYh0qjy9J8/St%20Regis%20Video.mp4"
         autoPlay
         loop
         muted
