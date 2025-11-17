@@ -58,9 +58,9 @@ export const TechDeploymentSlide = () => {
             <table className="w-full">
               <thead>
                 <tr className="bg-primary/40">
-                  <th className="p-12 text-center text-foreground font-bold text-lg border-r-2 border-border">Criteria</th>
-                  <th className="p-12 text-center text-foreground font-bold text-lg border-r-2 border-border">Robot</th>
-                  <th className="p-12 text-center text-foreground font-bold text-lg">Human</th>
+                  <th className="p-16 text-center text-foreground font-bold text-lg border-r-2 border-border">Criteria</th>
+                  <th className="p-16 text-center text-foreground font-bold text-lg border-r-2 border-border">Robot</th>
+                  <th className="p-16 text-center text-foreground font-bold text-lg">Human</th>
                 </tr>
               </thead>
               <tbody>
@@ -74,13 +74,13 @@ export const TechDeploymentSlide = () => {
                 duration: 0.5,
                 delay: 0.3 + index * 0.1
               }} className="border-t-2 border-border hover:bg-primary/5 transition-colors">
-                    <td className="p-12 font-semibold text-foreground border-r-2 border-border text-center">
+                    <td className="p-16 font-semibold text-foreground border-r-2 border-border text-center">
                       {row.metric}
                     </td>
-                    <td className="p-12 text-foreground border-r-2 border-border text-center">
+                    <td className="p-16 text-foreground border-r-2 border-border text-center">
                       {row.robot}
                     </td>
-                    <td className="p-12 text-foreground text-center">
+                    <td className="p-16 text-foreground text-center">
                       {row.human}
                     </td>
                   </motion.tr>)}
