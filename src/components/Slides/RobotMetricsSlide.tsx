@@ -9,6 +9,12 @@ interface RobotMetricsSlideProps {
   productivityIncrease: string;
   timeSaving: string;
   costSaving: string;
+  humanProductivity?: string;
+  robotProductivity?: string;
+  humanTimeRate?: string;
+  robotTimeRate?: string;
+  humanCostRate?: string;
+  robotCostRate?: string;
 }
 
 export const RobotMetricsSlide = ({
@@ -17,6 +23,12 @@ export const RobotMetricsSlide = ({
   productivityIncrease,
   timeSaving,
   costSaving,
+  humanProductivity,
+  robotProductivity,
+  humanTimeRate,
+  robotTimeRate,
+  humanCostRate,
+  robotCostRate,
 }: RobotMetricsSlideProps) => {
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -130,6 +142,25 @@ export const RobotMetricsSlide = ({
                       >
                         {metric.value}
                       </motion.p>
+                      {/* Additional comparison data */}
+                      {index === 0 && humanProductivity && robotProductivity && (
+                        <div className="mt-3 flex justify-between text-sm text-foreground/70">
+                          <span>Human: {humanProductivity}</span>
+                          <span>Robot: {robotProductivity}</span>
+                        </div>
+                      )}
+                      {index === 1 && humanTimeRate && robotTimeRate && (
+                        <div className="mt-3 flex justify-between text-sm text-foreground/70">
+                          <span>Human: {humanTimeRate}</span>
+                          <span>Robot: {robotTimeRate}</span>
+                        </div>
+                      )}
+                      {index === 2 && humanCostRate && robotCostRate && (
+                        <div className="mt-3 flex justify-between text-sm text-foreground/70">
+                          <span>Human: {humanCostRate}</span>
+                          <span>Robot: {robotCostRate}</span>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </motion.div>

@@ -76,6 +76,12 @@ const Index = () => {
         productivityIncrease="3 Times"
         timeSaving="67%"
         costSaving="71%"
+        humanProductivity="120 m2/Day"
+        robotProductivity="360 m2/Day"
+        humanTimeRate="15 m2/hr"
+        robotTimeRate="45 m2/hr"
+        humanCostRate="12 AED/m2"
+        robotCostRate="3.42 AED/m2"
       />
       <RobotMetricsSlide 
         title="Wall Cement Plaster Robot"
