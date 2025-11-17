@@ -29,7 +29,7 @@ export const InnovoIISlide = () => {
               <video 
                 autoPlay
                 loop
-                muted={false}
+                muted
                 playsInline
                 controls
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
