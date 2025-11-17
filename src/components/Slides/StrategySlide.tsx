@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 export const StrategySlide = () => {
   const shortTermItems = [{
     title: "Budget Allocation:",
-    description: "Invest AED £ 3M in robotics and technology during 2026."
+    description: "Invest £ 3M in robotics and technology during 2026."
   }, {
     title: "Initial Deployment:",
     description: "Introduce one robot of each type for key activities."
