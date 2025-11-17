@@ -3,13 +3,13 @@ import { motion } from "framer-motion";
 export const StrategySlide = () => {
   const shortTermItems = [{
     title: "Budget Allocation:",
-    description: "Invest AED 15M in robotics and technology during 2026."
+    description: "Invest AED £ 3M in robotics and technology during 2026."
   }, {
     title: "Initial Deployment:",
     description: "Introduce one robot of each type for key activities."
   }, {
     title: "Full Rollout:",
-    description: "Complete deployment across all innovo projects by December 2026."
+    description: "Complete deployment across all Innovo projects by December 2026."
   }, {
     title: "Partnerships:",
     description: "Engage in collaborations with manufacturers to deliver tailored solutions."
@@ -19,13 +19,13 @@ export const StrategySlide = () => {
   }];
   const longTermItems = [{
     title: "Regional & Global Leadership:",
-    description: "Position innovo as a leader in robotics-driven construction."
+    description: "Position Innovo as a leader in robotics-driven construction."
   }, {
     title: "Efficiency & Profitability:",
     description: "Reduce subcontractor dependency, minimise manpower, and maximise cost savings."
   }, {
     title: "Competitive Advantage:",
-    description: "Enhance innovo's tender competitiveness through reduced costs and improved productivity."
+    description: "Enhance Innovo's tender competitiveness through reduced costs and improved productivity."
   }, {
     title: "Technology Integration:",
     description: "Combine robotics with digital platforms (BIM, AI) for advanced automation."
