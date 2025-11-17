@@ -33,7 +33,7 @@ export const InnovoIISlide = () => {
                 playsInline
                 controls
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                src="https://cdn.iomovo.io/qmaa52ohhZIq7ZZcw67ckczB2EwXberFJgWb8tDuYKo/Innovo%20Robot%20Final.mp4"
+                src="https://cdn.iomovo.io/YUTOz9p3jehWp_x_wKYbj1JnbA8GkX7wgpDuMw15eY0/a2267357-dff9-416e-8edb-9bcaf6bbaa88undefined.mp4"
               />
         </motion.div>
       </div>
