@@ -146,30 +146,30 @@ export const RobotMetricsSlide = ({
                       {index === 0 && humanProductivity && robotProductivity && (
                         <div className="mt-3 flex justify-between text-sm text-foreground/70">
                           <span className="flex items-center gap-2">
-                            <User className="w-7 h-7 text-cyan-500" /> Human: {humanProductivity}
+                            <User className="w-9 h-9 text-cyan-500" /> Human: {humanProductivity}
                           </span>
                           <span className="flex items-center gap-2">
-                            <Bot className="w-7 h-7 text-cyan-500" /> Robot: {robotProductivity}
+                            <Bot className="w-9 h-9 text-cyan-500" /> Robot: {robotProductivity}
                           </span>
                         </div>
                       )}
                       {index === 1 && humanTimeRate && robotTimeRate && (
                         <div className="mt-3 flex justify-between text-sm text-foreground/70">
                           <span className="flex items-center gap-2">
-                            <User className="w-7 h-7 text-cyan-500" /> Human: {humanTimeRate}
+                            <User className="w-9 h-9 text-cyan-500" /> Human: {humanTimeRate}
                           </span>
                           <span className="flex items-center gap-2">
-                            <Bot className="w-7 h-7 text-cyan-500" /> Robot: {robotTimeRate}
+                            <Bot className="w-9 h-9 text-cyan-500" /> Robot: {robotTimeRate}
                           </span>
                         </div>
                       )}
                       {index === 2 && humanCostRate && robotCostRate && (
                         <div className="mt-3 flex justify-between text-sm text-foreground/70">
                           <span className="flex items-center gap-2">
-                            <User className="w-7 h-7 text-cyan-500" /> Human: {humanCostRate}
+                            <User className="w-9 h-9 text-cyan-500" /> Human: {humanCostRate}
                           </span>
                           <span className="flex items-center gap-2">
-                            <Bot className="w-7 h-7 text-cyan-500" /> Robot: {robotCostRate}
+                            <Bot className="w-9 h-9 text-cyan-500" /> Robot: {robotCostRate}
                           </span>
                         </div>
                       )}
