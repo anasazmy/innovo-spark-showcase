@@ -58,7 +58,7 @@ export const SWOTSlide = () => {
               <h3 className="text-2xl font-bold text-emerald-700 dark:text-emerald-400">Strengths</h3>
             </div>
             <ul className="space-y-2 text-sm text-foreground">
-              <li>• innovo vision for technology-driven built environment</li>
+              <li>• Innovo vision for technology-driven built environment</li>
               <li>• Strong financial stability</li>
               <li>• Quality commitment</li>
               <li>• Robust project backlog and pipeline</li>

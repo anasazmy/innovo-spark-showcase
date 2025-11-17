@@ -60,7 +60,7 @@ export const ExecutiveSummarySlide = () => {
             </motion.div>
             <h3 className="text-xl font-semibold text-[#122023] mb-4 text-center">Vision</h3>
             <p className="text-muted-foreground leading-relaxed text-sm">
-              Transform innovo Group's construction operations through strategic adoption of robotics,
+              Transform Innovo Group's construction operations through strategic adoption of robotics,
               positioning the company as an industry leader in innovation and efficiency.
             </p>
           </motion.div>
@@ -273,7 +273,7 @@ export const ExecutiveSummarySlide = () => {
             </motion.div>
             <h3 className="text-xl font-semibold text-[#122023] mb-4 text-center">Call to Action</h3>
             <p className="text-muted-foreground leading-relaxed text-sm">
-              Board endorsement is sought to invest in scaling robotics adoption, ensuring innovo's continued leadership and competitiveness.
+              Board endorsement is sought to invest in scaling robotics adoption, ensuring Innovo's continued leadership and competitiveness.
             </p>
           </motion.div>
         </motion.div>

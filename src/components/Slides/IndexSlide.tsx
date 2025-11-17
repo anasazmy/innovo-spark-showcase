@@ -37,16 +37,16 @@ export const IndexSlide = () => {
                 x: 10,
                 transition: { duration: 0.2 }
               }}
-              className="flex items-center gap-6 group cursor-pointer"
+              className="flex items-start gap-6 group cursor-pointer"
             >
               <motion.span 
-                className="text-6xl md:text-7xl font-bold text-[#9EF3EE] group-hover:text-[#157a6e] transition-colors duration-300"
+                className="text-6xl md:text-7xl font-bold text-[#9EF3EE] group-hover:text-[#157a6e] transition-colors duration-300 w-20 flex-shrink-0"
                 whileHover={{ scale: 1.1 }}
                 transition={{ duration: 0.2 }}
               >
                 {section.number}
               </motion.span>
-              <span className="text-2xl md:text-3xl font-medium text-foreground group-hover:text-primary transition-colors duration-300">
+              <span className="text-2xl md:text-3xl font-medium text-foreground group-hover:text-primary transition-colors duration-300 flex-1">
                 {section.title}
               </span>
             </motion.div>
