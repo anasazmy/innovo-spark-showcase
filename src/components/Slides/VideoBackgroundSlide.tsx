@@ -19,7 +19,7 @@ export const VideoBackgroundSlide = () => {
         src="https://cdn.iomovo.io/4rE3jDb-x9LV-HK0iDMwCL4b-rBeIBrpAGYh0qjy9J8/St%20Regis%20Video.mp4"
         autoPlay
         loop
-        muted={false}
+        muted
         playsInline
         className="absolute inset-0 w-full h-full object-cover"
       />
