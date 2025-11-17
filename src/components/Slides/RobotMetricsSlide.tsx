@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { SlideLayout } from "../Slider/SlideLayout";
 import { useEffect, useRef } from "react";
-import { TrendingUp, Clock, PoundSterling } from "lucide-react";
+import { TrendingUp, Clock, PoundSterling, User, Bot } from "lucide-react";
 
 interface RobotMetricsSlideProps {
   title: string;
@@ -145,20 +145,32 @@ export const RobotMetricsSlide = ({
                       {/* Additional comparison data */}
                       {index === 0 && humanProductivity && robotProductivity && (
                         <div className="mt-3 flex justify-between text-sm text-foreground/70">
-                          <span>Human: {humanProductivity}</span>
-                          <span>Robot: {robotProductivity}</span>
+                          <span className="flex items-center gap-1">
+                            <User className="w-3 h-3" /> Human: {humanProductivity}
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <Bot className="w-3 h-3" /> Robot: {robotProductivity}
+                          </span>
                         </div>
                       )}
                       {index === 1 && humanTimeRate && robotTimeRate && (
                         <div className="mt-3 flex justify-between text-sm text-foreground/70">
-                          <span>Human: {humanTimeRate}</span>
-                          <span>Robot: {robotTimeRate}</span>
+                          <span className="flex items-center gap-1">
+                            <User className="w-3 h-3" /> Human: {humanTimeRate}
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <Bot className="w-3 h-3" /> Robot: {robotTimeRate}
+                          </span>
                         </div>
                       )}
                       {index === 2 && humanCostRate && robotCostRate && (
                         <div className="mt-3 flex justify-between text-sm text-foreground/70">
-                          <span>Human: {humanCostRate}</span>
-                          <span>Robot: {robotCostRate}</span>
+                          <span className="flex items-center gap-1">
+                            <User className="w-3 h-3" /> Human: {humanCostRate}
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <Bot className="w-3 h-3" /> Robot: {robotCostRate}
+                          </span>
                         </div>
                       )}
                     </div>
