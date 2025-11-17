@@ -145,31 +145,31 @@ export const RobotMetricsSlide = ({
                       {/* Additional comparison data */}
                       {index === 0 && humanProductivity && robotProductivity && (
                         <div className="mt-3 flex justify-between text-sm text-foreground/70">
-                          <span className="flex items-center gap-1">
-                            <User className="w-3 h-3" /> Human: {humanProductivity}
+                          <span className="flex items-center gap-1.5">
+                            <User className="w-5 h-5 text-cyan-500" /> Human: {humanProductivity}
                           </span>
-                          <span className="flex items-center gap-1">
-                            <Bot className="w-3 h-3" /> Robot: {robotProductivity}
+                          <span className="flex items-center gap-1.5">
+                            <Bot className="w-5 h-5 text-cyan-500" /> Robot: {robotProductivity}
                           </span>
                         </div>
                       )}
                       {index === 1 && humanTimeRate && robotTimeRate && (
                         <div className="mt-3 flex justify-between text-sm text-foreground/70">
-                          <span className="flex items-center gap-1">
-                            <User className="w-3 h-3" /> Human: {humanTimeRate}
+                          <span className="flex items-center gap-1.5">
+                            <User className="w-5 h-5 text-cyan-500" /> Human: {humanTimeRate}
                           </span>
-                          <span className="flex items-center gap-1">
-                            <Bot className="w-3 h-3" /> Robot: {robotTimeRate}
+                          <span className="flex items-center gap-1.5">
+                            <Bot className="w-5 h-5 text-cyan-500" /> Robot: {robotTimeRate}
                           </span>
                         </div>
                       )}
                       {index === 2 && humanCostRate && robotCostRate && (
                         <div className="mt-3 flex justify-between text-sm text-foreground/70">
-                          <span className="flex items-center gap-1">
-                            <User className="w-3 h-3" /> Human: {humanCostRate}
+                          <span className="flex items-center gap-1.5">
+                            <User className="w-5 h-5 text-cyan-500" /> Human: {humanCostRate}
                           </span>
-                          <span className="flex items-center gap-1">
-                            <Bot className="w-3 h-3" /> Robot: {robotCostRate}
+                          <span className="flex items-center gap-1.5">
+                            <Bot className="w-5 h-5 text-cyan-500" /> Robot: {robotCostRate}
                           </span>
                         </div>
                       )}
