@@ -57,10 +57,10 @@ export const TechDeploymentSlide = () => {
           <div className="bg-white rounded-xl shadow-lg border border-border overflow-hidden">
             <table className="w-full">
               <thead>
-                <tr className="bg-primary/10">
-                  <th className="p-4 text-center text-foreground font-bold text-lg border-r border-border">Criteria</th>
-                  <th className="p-4 text-center text-foreground font-bold text-lg border-r border-border">Robot</th>
-                  <th className="p-4 text-center text-foreground font-bold text-lg">Human</th>
+                <tr className="bg-primary/40">
+                  <th className="p-6 text-center text-foreground font-bold text-lg border-r-2 border-border">Criteria</th>
+                  <th className="p-6 text-center text-foreground font-bold text-lg border-r-2 border-border">Robot</th>
+                  <th className="p-6 text-center text-foreground font-bold text-lg">Human</th>
                 </tr>
               </thead>
               <tbody>
@@ -73,14 +73,14 @@ export const TechDeploymentSlide = () => {
               }} transition={{
                 duration: 0.5,
                 delay: 0.3 + index * 0.1
-              }} className="border-t border-border hover:bg-primary/5 transition-colors">
-                    <td className="p-4 font-semibold text-foreground border-r border-border text-center">
+              }} className="border-t-2 border-border hover:bg-primary/5 transition-colors">
+                    <td className="p-6 font-semibold text-foreground border-r-2 border-border text-center">
                       {row.metric}
                     </td>
-                    <td className="p-4 text-foreground border-r border-border text-center">
+                    <td className="p-6 text-foreground border-r-2 border-border text-center">
                       {row.robot}
                     </td>
-                    <td className="p-4 text-foreground text-center">
+                    <td className="p-6 text-foreground text-center">
                       {row.human}
                     </td>
                   </motion.tr>)}
