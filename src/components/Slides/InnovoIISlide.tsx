@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export const InnovoIISlide = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoError, setVideoError] = useState<string | null>(null);
 
   useEffect(() => {
     if (videoRef.current) {
@@ -21,6 +22,14 @@ export const InnovoIISlide = () => {
         loop
         muted
         playsInline
+        preload="auto"
+        onLoadedData={() => {
+          try { videoRef.current?.play(); } catch {}
+        }}
+        onError={(e) => {
+          console.error('Slide 12 video failed to load', e);
+          setVideoError('Video failed to load');
+        }}
         className="absolute inset-0 w-full h-full object-cover"
       />
       
@@ -36,6 +45,9 @@ export const InnovoIISlide = () => {
         >
           Tile Paving Robot – Case Study Video
         </motion.h2>
+        {videoError && (
+          <p className="text-white/80 text-center text-lg">We couldn’t load the video.</p>
+        )}
       </div>
     </div>
   );
