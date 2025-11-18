@@ -89,13 +89,25 @@ const Index = () => {
         productivityIncrease="10 Times"
         timeSaving="90%"
         costSaving="72%"
+        humanProductivity="25 m2/Day"
+        robotProductivity="240 m2/Day"
+        humanTimeRate="3.125 m2/hr"
+        robotTimeRate="30 m2/hr"
+        humanCostRate="20 AED/m2"
+        robotCostRate="5.7 AED/m2"
       />
       <RobotMetricsSlide 
         title="Concrete Levelling Robot"
         videoUrl="https://cdn.iomovo.io/5aqqKBCuwgbFeRQR8adh628zW2XtD5edW3rvNjFSrSo/Final%204-Concrete%20Levelling%20Robot.mp4"
         productivityIncrease="3 Times"
-        timeSaving="90%"
+        timeSaving="70%"
         costSaving="61%"
+        humanProductivity="150 m2/Day"
+        robotProductivity="500 m2/Day"
+        humanTimeRate="18.75 m2/hr"
+        robotTimeRate="62.5 m2/hr"
+        humanCostRate="3 AED/m2"
+        robotCostRate="1.18 AED/m2"
       />
       <RobotMetricsSlide 
         title="Concrete Trowelling Robot"
@@ -103,6 +115,12 @@ const Index = () => {
         productivityIncrease="4 Times"
         timeSaving="75%"
         costSaving="70%"
+        humanProductivity="250 m2/Day"
+        robotProductivity="1000 m2/Day"
+        humanTimeRate="31.25 m2/hr"
+        robotTimeRate="125 m2/hr"
+        humanCostRate="2 AED/m2"
+        robotCostRate="0.6 AED/m2"
       />
       <RobotMetricsSlide 
         title="Concrete Walls Grinding Robot"
@@ -110,6 +128,12 @@ const Index = () => {
         productivityIncrease="2 Times"
         timeSaving="55%"
         costSaving="45%"
+        humanProductivity="45 m2/Day"
+        robotProductivity="100 m2/Day"
+        humanTimeRate="5.6 m2/hr"
+        robotTimeRate="12.5 m2/hr"
+        humanCostRate="8 AED/m2"
+        robotCostRate="4.4 AED/m2"
       />
       <RobotMetricsSlide 
         title="Rebar Tying Robot"
@@ -117,6 +141,12 @@ const Index = () => {
         productivityIncrease="1.25 Times"
         timeSaving="20%"
         costSaving="0%"
+        humanProductivity="72 m2/Day"
+        robotProductivity="90 m2/Day"
+        humanTimeRate="9 m2/hr"
+        robotTimeRate="11.25 m2/hr"
+        humanCostRate="1.23 AED/m2"
+        robotCostRate="4.39 AED/m2"
       />
       <RobotMetricsSlide 
         title="Intelligent Marking Robot"
@@ -124,6 +154,12 @@ const Index = () => {
         productivityIncrease="3.5 Times"
         timeSaving="71%"
         costSaving="72%"
+        humanProductivity="200 m2/Day"
+        robotProductivity="700 m2/Day"
+        humanTimeRate="25 m2/hr"
+        robotTimeRate="87.5 m2/hr"
+        humanCostRate="2.12 AED/m2"
+        robotCostRate="0.6 AED/m2"
       />
       
       {/* Slide 24: Adoption Plan & Conclusion */}
