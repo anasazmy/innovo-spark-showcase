@@ -10,7 +10,7 @@ export const QASlide = () => {
   const [showMediaGallery, setShowMediaGallery] = useState(false);
 
   const mediaAssets = [
-    { name: "Tile Robot Financials", url: "/data/Tile_Robot_Financials.xlsx", type: "excel" },
+    { name: "Construction Robotics ROI", url: "/data/Construction_Robotics_ROI.xlsx", type: "excel" },
     { name: "Innovo Robot SWOT Analysis", url: "/data/Innovo_Robot_SWOT.xlsx", type: "excel" },
     { name: "Floor Tiling Robot Video", url: "https://res.cloudinary.com/debbvreyw/video/upload/v1762071655/1-Tile_Paving_Robot_g8hhxl.mp4", type: "video" },
     { name: "Indoor Painting Video", url: "https://res.cloudinary.com/debbvreyw/video/upload/v1762072252/2-Indoor_Painting_Spraying_Wall_Celling_m2fprr.mp4", type: "video" },

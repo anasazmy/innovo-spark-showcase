@@ -10,7 +10,7 @@ export const FinancialOutlookSlide = () => {
   useEffect(() => {
     (async () => {
       try {
-        const rows = await fetchSheetAsJson("/data/Tile_Robot_Financials.xlsx");
+        const rows = await fetchSheetAsJson("/data/Construction_Robotics_ROI.xlsx");
         const s = extractNumericSeries(rows);
         const values = s[0]?.values ?? [];
         const clipped = values.slice(0, 12); // limit for readability
