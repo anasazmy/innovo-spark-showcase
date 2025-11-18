@@ -125,26 +125,26 @@ export const RobotMetricsSlide = ({
                   }}
                   className="bg-white/20 backdrop-blur-xl rounded-xl p-4 border-2 border-white/30 cursor-pointer shadow-xl"
                 >
-                  {/* Title with icon on left */}
-                  <div className="flex items-center justify-start gap-2 mb-3">
+                  {/* Centered Title with icon */}
+                  <div className="flex items-center justify-center gap-3 mb-4">
                     <motion.div 
-                      className="bg-white/30 backdrop-blur-sm p-2 rounded-full"
+                      className="bg-white/30 backdrop-blur-sm p-3 rounded-full"
                       whileHover={{ rotate: 360 }}
                       transition={{ duration: 0.5 }}
                     >
-                      <Icon className={`w-5 h-5 ${metric.color}`} />
+                      <Icon className="w-8 h-8 text-black" />
                     </motion.div>
-                    <p className="text-foreground/80 text-lg font-bold whitespace-nowrap">
+                    <p className="text-black text-2xl font-bold whitespace-nowrap">
                       {metric.label}
                     </p>
                   </div>
                   
                   {/* Bottom row: Arrow + Value on left, Human/Robot comparison on right */}
-                  <div className="flex items-end justify-between gap-4">
+                  <div className="flex items-center justify-between gap-4">
                     {/* Left: Arrow and value */}
                     <div className="flex items-center gap-2">
                       <motion.span 
-                        className={`text-2xl font-bold ${metric.color}`}
+                        className="text-4xl font-bold text-black"
                         initial={{ scale: 0 }}
                         animate={{ scale: 1 }}
                         transition={{ delay: 0.8 + index * 0.2, type: "spring", stiffness: 200 }}
@@ -152,7 +152,7 @@ export const RobotMetricsSlide = ({
                         {metric.arrow}
                       </motion.span>
                       <motion.p 
-                        className={`text-2xl font-bold ${metric.color}`}
+                        className="text-4xl font-bold text-black"
                         initial={{ scale: 0 }}
                         animate={{ scale: 1 }}
                         transition={{ delay: 0.8 + index * 0.2, type: "spring", stiffness: 200 }}
@@ -163,38 +163,38 @@ export const RobotMetricsSlide = ({
 
                     {/* Right: Human and Robot comparison */}
                     {index === 0 && humanProductivity && robotProductivity && (
-                      <div className="flex items-end gap-6">
+                      <div className="flex items-center gap-6">
                         <div className="flex flex-col items-center gap-1">
-                          <User className="w-8 h-8 text-cyan-500" />
-                          <span className="text-xs text-foreground/70 font-medium">{humanProductivity}</span>
+                          <User className="w-10 h-10 text-cyan-500" />
+                          <span className="text-base text-foreground/70 font-medium">{humanProductivity}</span>
                         </div>
                         <div className="flex flex-col items-center gap-1">
-                          <Bot className="w-8 h-8 text-cyan-500" />
-                          <span className="text-xs text-foreground/70 font-medium">{robotProductivity}</span>
+                          <Bot className="w-10 h-10 text-cyan-500" />
+                          <span className="text-base text-foreground/70 font-medium">{robotProductivity}</span>
                         </div>
                       </div>
                     )}
                     {index === 1 && humanTimeRate && robotTimeRate && (
-                      <div className="flex items-end gap-6">
+                      <div className="flex items-center gap-6">
                         <div className="flex flex-col items-center gap-1">
-                          <User className="w-8 h-8 text-cyan-500" />
-                          <span className="text-xs text-foreground/70 font-medium">{humanTimeRate}</span>
+                          <User className="w-10 h-10 text-cyan-500" />
+                          <span className="text-base text-foreground/70 font-medium">{humanTimeRate}</span>
                         </div>
                         <div className="flex flex-col items-center gap-1">
-                          <Bot className="w-8 h-8 text-cyan-500" />
-                          <span className="text-xs text-foreground/70 font-medium">{robotTimeRate}</span>
+                          <Bot className="w-10 h-10 text-cyan-500" />
+                          <span className="text-base text-foreground/70 font-medium">{robotTimeRate}</span>
                         </div>
                       </div>
                     )}
                     {index === 2 && humanCostRate && robotCostRate && (
-                      <div className="flex items-end gap-6">
+                      <div className="flex items-center gap-6">
                         <div className="flex flex-col items-center gap-1">
-                          <User className="w-8 h-8 text-cyan-500" />
-                          <span className="text-xs text-foreground/70 font-medium">{humanCostRate}</span>
+                          <User className="w-10 h-10 text-cyan-500" />
+                          <span className="text-base text-foreground/70 font-medium">{humanCostRate}</span>
                         </div>
                         <div className="flex flex-col items-center gap-1">
-                          <Bot className="w-8 h-8 text-cyan-500" />
-                          <span className="text-xs text-foreground/70 font-medium">{robotCostRate}</span>
+                          <Bot className="w-10 h-10 text-cyan-500" />
+                          <span className="text-base text-foreground/70 font-medium">{robotCostRate}</span>
                         </div>
                       </div>
                     )}
