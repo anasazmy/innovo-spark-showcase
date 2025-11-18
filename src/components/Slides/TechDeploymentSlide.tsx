@@ -54,12 +54,12 @@ export const TechDeploymentSlide = () => {
         duration: 0.6,
         delay: 0.2
       }} className="mb-12">
-          <div className="bg-white rounded-xl shadow-lg border border-border overflow-hidden">
+          <div className="bg-[#00CED1] rounded-xl shadow-lg border-2 border-white overflow-hidden">
             <table className="w-full">
               <thead>
-                <tr className="bg-primary/40">
-                  <th className="p-6 text-center text-foreground font-bold text-lg border-r-4 border-border">Criteria</th>
-                  <th className="p-6 text-center text-foreground font-bold text-lg border-r-4 border-border">Robot</th>
+                <tr style={{ backgroundColor: '#f5f2b8' }}>
+                  <th className="p-6 text-center text-foreground font-bold text-lg border-r-2 border-white">Criteria</th>
+                  <th className="p-6 text-center text-foreground font-bold text-lg border-r-2 border-white">Robot</th>
                   <th className="p-6 text-center text-foreground font-bold text-lg">Human</th>
                 </tr>
               </thead>
@@ -73,11 +73,11 @@ export const TechDeploymentSlide = () => {
               }} transition={{
                 duration: 0.5,
                 delay: 0.3 + index * 0.1
-              }} className="border-t-4 border-border hover:bg-primary/5 transition-colors">
-                    <td className="p-6 font-semibold text-foreground border-r-4 border-border text-center">
+              }} className="border-t-2 border-white hover:bg-[#00CED1]/80 transition-colors">
+                    <td className="p-6 font-semibold text-foreground border-r-2 border-white text-center">
                       {row.metric}
                     </td>
-                    <td className="p-6 text-foreground border-r-4 border-border text-center">
+                    <td className="p-6 text-foreground border-r-2 border-white text-center">
                       {row.robot}
                     </td>
                     <td className="p-6 text-foreground text-center">

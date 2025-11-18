@@ -43,22 +43,25 @@ export const RobotMetricsSlide = ({
   const metrics = [
     {
       icon: TrendingUp,
-      label: "Productivity Increased",
+      label: "Productivity",
       value: productivityIncrease,
+      arrow: "↑",
       color: "text-emerald-500",
       bgColor: "bg-emerald-500/10",
     },
     {
       icon: Clock,
-      label: "Time Saving",
+      label: "Time",
       value: timeSaving,
+      arrow: "↓",
       color: "text-blue-500",
       bgColor: "bg-blue-500/10",
     },
     {
       icon: PoundSterling,
-      label: "Cost Saving",
+      label: "Cost",
       value: costSaving,
+      arrow: "↓",
       color: "text-amber-500",
       bgColor: "bg-amber-500/10",
     },
@@ -120,15 +123,10 @@ export const RobotMetricsSlide = ({
                     y: -5,
                     transition: { duration: 0.2 }
                   }}
-                  className="bg-white/20 backdrop-blur-xl rounded-xl p-4 border-2 border-white/30 cursor-pointer shadow-xl flex flex-col items-center"
+                  className="bg-white/20 backdrop-blur-xl rounded-xl p-4 border-2 border-white/30 cursor-pointer shadow-xl"
                 >
-                  {/* Title */}
-                  <p className="text-foreground/80 text-lg font-bold text-center mb-3 whitespace-nowrap">
-                    {metric.label}
-                  </p>
-                  
-                  {/* Centered percentage with icon */}
-                  <div className="flex items-center justify-center gap-2 mb-4 mr-3">
+                  {/* Title with icon on left */}
+                  <div className="flex items-center justify-start gap-2 mb-3">
                     <motion.div 
                       className="bg-white/30 backdrop-blur-sm p-2 rounded-full"
                       whileHover={{ rotate: 360 }}
@@ -136,53 +134,71 @@ export const RobotMetricsSlide = ({
                     >
                       <Icon className={`w-5 h-5 ${metric.color}`} />
                     </motion.div>
-                    <motion.p 
-                      className={`text-2xl font-bold ${metric.color}`}
-                      initial={{ scale: 0 }}
-                      animate={{ scale: 1 }}
-                      transition={{ delay: 0.8 + index * 0.2, type: "spring", stiffness: 200 }}
-                    >
-                      {metric.value}
-                    </motion.p>
+                    <p className="text-foreground/80 text-lg font-bold whitespace-nowrap">
+                      {metric.label}
+                    </p>
                   </div>
+                  
+                  {/* Bottom row: Arrow + Value on left, Human/Robot comparison on right */}
+                  <div className="flex items-end justify-between gap-4">
+                    {/* Left: Arrow and value */}
+                    <div className="flex items-center gap-2">
+                      <motion.span 
+                        className={`text-2xl font-bold ${metric.color}`}
+                        initial={{ scale: 0 }}
+                        animate={{ scale: 1 }}
+                        transition={{ delay: 0.8 + index * 0.2, type: "spring", stiffness: 200 }}
+                      >
+                        {metric.arrow}
+                      </motion.span>
+                      <motion.p 
+                        className={`text-2xl font-bold ${metric.color}`}
+                        initial={{ scale: 0 }}
+                        animate={{ scale: 1 }}
+                        transition={{ delay: 0.8 + index * 0.2, type: "spring", stiffness: 200 }}
+                      >
+                        {metric.value.replace("Times", "X")}
+                      </motion.p>
+                    </div>
 
-                  {/* Human and Robot comparison icons with data */}
-                  {index === 0 && humanProductivity && robotProductivity && (
-                    <div className="flex justify-center items-end gap-6">
-                      <div className="flex flex-col items-center gap-1">
-                        <User className="w-8 h-8 text-cyan-500" />
-                        <span className="text-xs text-foreground/70 font-medium">{humanProductivity}</span>
+                    {/* Right: Human and Robot comparison */}
+                    {index === 0 && humanProductivity && robotProductivity && (
+                      <div className="flex items-end gap-6">
+                        <div className="flex flex-col items-center gap-1">
+                          <User className="w-8 h-8 text-cyan-500" />
+                          <span className="text-xs text-foreground/70 font-medium">{humanProductivity}</span>
+                        </div>
+                        <div className="flex flex-col items-center gap-1">
+                          <Bot className="w-8 h-8 text-cyan-500" />
+                          <span className="text-xs text-foreground/70 font-medium">{robotProductivity}</span>
+                        </div>
                       </div>
-                      <div className="flex flex-col items-center gap-1">
-                        <Bot className="w-8 h-8 text-cyan-500" />
-                        <span className="text-xs text-foreground/70 font-medium">{robotProductivity}</span>
+                    )}
+                    {index === 1 && humanTimeRate && robotTimeRate && (
+                      <div className="flex items-end gap-6">
+                        <div className="flex flex-col items-center gap-1">
+                          <User className="w-8 h-8 text-cyan-500" />
+                          <span className="text-xs text-foreground/70 font-medium">{humanTimeRate}</span>
+                        </div>
+                        <div className="flex flex-col items-center gap-1">
+                          <Bot className="w-8 h-8 text-cyan-500" />
+                          <span className="text-xs text-foreground/70 font-medium">{robotTimeRate}</span>
+                        </div>
                       </div>
-                    </div>
-                  )}
-                  {index === 1 && humanTimeRate && robotTimeRate && (
-                    <div className="flex justify-center items-end gap-6">
-                      <div className="flex flex-col items-center gap-1">
-                        <User className="w-8 h-8 text-cyan-500" />
-                        <span className="text-xs text-foreground/70 font-medium">{humanTimeRate}</span>
+                    )}
+                    {index === 2 && humanCostRate && robotCostRate && (
+                      <div className="flex items-end gap-6">
+                        <div className="flex flex-col items-center gap-1">
+                          <User className="w-8 h-8 text-cyan-500" />
+                          <span className="text-xs text-foreground/70 font-medium">{humanCostRate}</span>
+                        </div>
+                        <div className="flex flex-col items-center gap-1">
+                          <Bot className="w-8 h-8 text-cyan-500" />
+                          <span className="text-xs text-foreground/70 font-medium">{robotCostRate}</span>
+                        </div>
                       </div>
-                      <div className="flex flex-col items-center gap-1">
-                        <Bot className="w-8 h-8 text-cyan-500" />
-                        <span className="text-xs text-foreground/70 font-medium">{robotTimeRate}</span>
-                      </div>
-                    </div>
-                  )}
-                  {index === 2 && humanCostRate && robotCostRate && (
-                    <div className="flex justify-center items-end gap-6">
-                      <div className="flex flex-col items-center gap-1">
-                        <User className="w-8 h-8 text-cyan-500" />
-                        <span className="text-xs text-foreground/70 font-medium">{humanCostRate}</span>
-                      </div>
-                      <div className="flex flex-col items-center gap-1">
-                        <Bot className="w-8 h-8 text-cyan-500" />
-                        <span className="text-xs text-foreground/70 font-medium">{robotCostRate}</span>
-                      </div>
-                    </div>
-                  )}
+                    )}
+                  </div>
                 </motion.div>
               );
             })}
