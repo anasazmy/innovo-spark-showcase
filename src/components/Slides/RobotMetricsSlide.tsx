@@ -132,9 +132,9 @@ export const RobotMetricsSlide = ({
                       whileHover={{ rotate: 360 }}
                       transition={{ duration: 0.5 }}
                     >
-                      <Icon className="w-8 h-8 text-black" />
+                      <Icon className="w-6 h-6 text-black" />
                     </motion.div>
-                    <p className="text-black text-2xl font-bold whitespace-nowrap">
+                    <p className="text-black text-xl font-bold whitespace-nowrap">
                       {metric.label}
                     </p>
                   </div>
@@ -142,9 +142,9 @@ export const RobotMetricsSlide = ({
                   {/* Bottom row: Arrow + Value on left, Human/Robot comparison on right */}
                   <div className="flex items-center justify-between gap-4">
                     {/* Left: Arrow and value */}
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 mr-3">
                       <motion.span 
-                        className="text-4xl font-bold text-black"
+                        className="text-3xl font-bold text-black"
                         initial={{ scale: 0 }}
                         animate={{ scale: 1 }}
                         transition={{ delay: 0.8 + index * 0.2, type: "spring", stiffness: 200 }}
@@ -152,7 +152,7 @@ export const RobotMetricsSlide = ({
                         {metric.arrow}
                       </motion.span>
                       <motion.p 
-                        className="text-4xl font-bold text-black"
+                        className="text-3xl font-bold text-black"
                         initial={{ scale: 0 }}
                         animate={{ scale: 1 }}
                         transition={{ delay: 0.8 + index * 0.2, type: "spring", stiffness: 200 }}
