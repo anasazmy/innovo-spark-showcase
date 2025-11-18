@@ -10,7 +10,7 @@ export const ProjectProgressSlide = () => {
     }
   }, []);
   return <div className="relative w-full h-full overflow-hidden">
-      <video ref={videoRef} src="https://cdn.iomovo.io/M6IQHwkNvYxfUhYTXVSS8HnB6AVWsgy5tpKYsFzo2HU/Saadiyat%20Lagoons%20Video.mp4" autoPlay loop muted={false} playsInline className="absolute inset-0 w-full h-full object-cover scale-110 -translate-y-8" />
+      <video ref={videoRef} src="https://cdn.iomovo.io/4rE3jDb-x9LV-HK0iDMwCL4b-rBeIBrpAGYh0qjy9J8/St%20Regis%20Video.mp4" autoPlay loop muted={false} playsInline className="absolute inset-0 w-full h-full object-cover scale-110 -translate-y-8" />
       
       <div className="relative z-10 w-full h-full flex flex-col items-center justify-center px-8">
         <motion.h2 initial={{
