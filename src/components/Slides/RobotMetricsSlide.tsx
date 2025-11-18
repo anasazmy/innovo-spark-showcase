@@ -132,9 +132,9 @@ export const RobotMetricsSlide = ({
                       whileHover={{ rotate: 360 }}
                       transition={{ duration: 0.5 }}
                     >
-                      <Icon className="w-6 h-6 text-black" />
+                      <Icon className={`w-6 h-6 ${metric.color}`} />
                     </motion.div>
-                    <p className="text-black text-xl font-bold whitespace-nowrap">
+                    <p className={`${metric.color} text-xl font-bold whitespace-nowrap`}>
                       {metric.label}
                     </p>
                   </div>
