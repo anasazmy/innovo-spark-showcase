@@ -120,7 +120,7 @@ export const RobotMetricsSlide = ({
                     y: -5,
                     transition: { duration: 0.2 }
                   }}
-                  className="bg-white/20 backdrop-blur-xl rounded-xl p-4 border-2 border-white/30 cursor-pointer shadow-xl"
+                  className="bg-white/20 backdrop-blur-xl rounded-xl p-4 border-2 border-white/30 cursor-pointer shadow-xl flex flex-col items-center"
                 >
                   {/* Title */}
                   <p className="text-foreground/80 text-lg font-bold text-center mb-3 whitespace-nowrap">
