@@ -28,7 +28,6 @@ export const InnovoIISlide = () => {
       }} className="w-full rounded-lg overflow-hidden shadow-2xl" style={{ position: 'relative', aspectRatio: '16/9' }}>
               <video 
                 autoPlay
-                loop
                 muted={false}
                 playsInline
                 controls

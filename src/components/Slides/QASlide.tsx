@@ -11,11 +11,14 @@ export const QASlide = () => {
 
   const mediaAssets = [
     { name: "Construction Robotics ROI", url: "/data/Construction_Robotics_ROI.xlsx", type: "excel" },
-    { name: "Innovo Robot SWOT Analysis", url: "/data/Innovo_Robot_SWOT.xlsx", type: "excel" },
-    { name: "Floor Tiling Robot Video", url: "https://res.cloudinary.com/debbvreyw/video/upload/v1762071655/1-Tile_Paving_Robot_g8hhxl.mp4", type: "video" },
-    { name: "Indoor Painting Video", url: "https://res.cloudinary.com/debbvreyw/video/upload/v1762072252/2-Indoor_Painting_Spraying_Wall_Celling_m2fprr.mp4", type: "video" },
-    { name: "Rebar Tying Video", url: "https://res.cloudinary.com/debbvreyw/video/upload/v1762072385/3-Rebar_Tying_Robot_vdkjwd.mp4", type: "video" },
-    { name: "Intelligent Marking Video", url: "https://res.cloudinary.com/debbvreyw/video/upload/v1762073566/4-Intelligent_Marking_Robot_qsqy6j.mp4", type: "video" }
+    { name: "Tile Paving Robot", url: "https://cdn.iomovo.io/qmaa52ohhZIq7ZZcw67ckczB2EwXberFJgWb8tDuYKo/Innovo%20Robot%20Final.mp4", type: "video" },
+    { name: "Indoor Putty, Sanding & Paint Robot", url: "https://cdn.iomovo.io/7WXoV4Z8hZ7QsNaPDic7GWDURylJUMwL_F5p0KRDP5U/Final%202-Indoor%20Putty%2C%20Sanding%20%26%20Paint%20Robot.mp4", type: "video" },
+    { name: "Wall Cement Plaster Robot", url: "https://cdn.iomovo.io/P_1vd2r_JnHRzdA0Vmon3QiILA87Bw5oOGGMBAO6rbU/Final%203-Wall%20Cement%20Plaster%20Robot.mp4", type: "video" },
+    { name: "Concrete Levelling Robot", url: "https://cdn.iomovo.io/5aqqKBCuwgbFeRQR8adh628zW2XtD5edW3rvNjFSrSo/Final%204-Concrete%20Levelling%20Robot.mp4", type: "video" },
+    { name: "Concrete Trowelling Robot", url: "https://cdn.iomovo.io/02eOfAAADupKV4AY4NQeVmGNxuztSfM2L5QYT52mTkI/Final%205-Concrete%20Trowelling%20Robot.mp4", type: "video" },
+    { name: "Concrete Walls Grinding Robot", url: "https://cdn.iomovo.io/yHXNAtX4GsOhXeDoufYg5_I5S_OMTsmAVTsPxkQk1sM/Final%206-Concrete%20Walls%20Grinding%20Robot.mp4", type: "video" },
+    { name: "Rebar Tying Robot", url: "https://cdn.iomovo.io/2Qr7IDNQ7PX-5vsRBZ-0mzFvX5qmd95X05jidGhQ7Uo/Final%207-Rebar%20Tying%20Robot.mp4", type: "video" },
+    { name: "Intelligent Marking Robot", url: "https://cdn.iomovo.io/7y8vTHVZp9k5pIpgBgnoga9SGRFuUbMe-jHhoRALbaY/final%208-Intelligent%20Marking%20Robot.mp4", type: "video" }
   ];
 
   return (
@@ -90,29 +93,34 @@ export const QASlide = () => {
             </DialogHeader>
             <div className="grid sm:grid-cols-2 gap-4 mt-4">
               {mediaAssets.map((asset, index) => (
-                <motion.a
+                <motion.div
                   key={index}
-                  href={asset.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: index * 0.05 }}
-                  className="flex items-center gap-3 p-4 bg-card border border-border rounded-lg hover:border-primary hover:bg-card/80 transition-all group"
+                  className="p-4 bg-card border border-border rounded-lg hover:border-primary transition-all"
                 >
-                  {asset.type === "video" ? (
-                    <PlayCircle className="w-8 h-8 text-primary group-hover:scale-110 transition-transform" />
-                  ) : (
-                    <FileText className="w-8 h-8 text-primary group-hover:scale-110 transition-transform" />
-                  )}
-                  <div className="text-left flex-1">
-                    <p className="font-semibold text-foreground group-hover:text-primary transition-colors">
-                      {asset.name}
-                    </p>
-                    <p className="text-xs text-muted-foreground capitalize">{asset.type}</p>
+                  <div className="flex items-center gap-3 mb-2">
+                    {asset.type === "video" ? (
+                      <PlayCircle className="w-8 h-8 text-primary" />
+                    ) : (
+                      <FileText className="w-8 h-8 text-primary" />
+                    )}
+                    <div className="text-left flex-1">
+                      <p className="font-semibold text-foreground">
+                        {asset.name}
+                      </p>
+                    </div>
                   </div>
-                  <Download className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
-                </motion.a>
+                  <a
+                    href={asset.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-primary hover:underline break-all block"
+                  >
+                    {asset.url}
+                  </a>
+                </motion.div>
               ))}
             </div>
           </DialogContent>
