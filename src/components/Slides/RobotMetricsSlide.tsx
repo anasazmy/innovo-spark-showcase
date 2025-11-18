@@ -161,39 +161,39 @@ export const RobotMetricsSlide = ({
                       </motion.p>
                     </div>
 
-                    {/* Right: Human and Robot comparison - compact single line */}
+                    {/* Right: Human and Robot comparison - icons above text */}
                     {index === 0 && humanProductivity && robotProductivity && (
-                      <div className="flex items-center gap-3 shrink-0">
-                        <div className="flex items-center gap-1">
-                          <User className="w-7 h-7 text-cyan-500" />
+                      <div className="flex items-center gap-4 shrink-0">
+                        <div className="flex flex-col items-center gap-1">
+                          <User className="w-8 h-8 text-cyan-500" />
                           <span className="text-sm text-foreground/70 font-medium whitespace-nowrap">{humanProductivity}</span>
                         </div>
-                        <div className="flex items-center gap-1">
-                          <Bot className="w-7 h-7 text-cyan-500" />
+                        <div className="flex flex-col items-center gap-1">
+                          <Bot className="w-8 h-8 text-cyan-500" />
                           <span className="text-sm text-foreground/70 font-medium whitespace-nowrap">{robotProductivity}</span>
                         </div>
                       </div>
                     )}
                     {index === 1 && humanTimeRate && robotTimeRate && (
-                      <div className="flex items-center gap-3 shrink-0">
-                        <div className="flex items-center gap-1">
-                          <User className="w-7 h-7 text-cyan-500" />
+                      <div className="flex items-center gap-4 shrink-0">
+                        <div className="flex flex-col items-center gap-1">
+                          <User className="w-8 h-8 text-cyan-500" />
                           <span className="text-sm text-foreground/70 font-medium whitespace-nowrap">{humanTimeRate}</span>
                         </div>
-                        <div className="flex items-center gap-1">
-                          <Bot className="w-7 h-7 text-cyan-500" />
+                        <div className="flex flex-col items-center gap-1">
+                          <Bot className="w-8 h-8 text-cyan-500" />
                           <span className="text-sm text-foreground/70 font-medium whitespace-nowrap">{robotTimeRate}</span>
                         </div>
                       </div>
                     )}
                     {index === 2 && humanCostRate && robotCostRate && (
-                      <div className="flex items-center gap-3 shrink-0">
-                        <div className="flex items-center gap-1">
-                          <User className="w-7 h-7 text-cyan-500" />
+                      <div className="flex items-center gap-4 shrink-0">
+                        <div className="flex flex-col items-center gap-1">
+                          <User className="w-8 h-8 text-cyan-500" />
                           <span className="text-sm text-foreground/70 font-medium whitespace-nowrap">{humanCostRate}</span>
                         </div>
-                        <div className="flex items-center gap-1">
-                          <Bot className="w-7 h-7 text-cyan-500" />
+                        <div className="flex flex-col items-center gap-1">
+                          <Bot className="w-8 h-8 text-cyan-500" />
                           <span className="text-sm text-foreground/70 font-medium whitespace-nowrap">{robotCostRate}</span>
                         </div>
                       </div>
