@@ -128,7 +128,7 @@ export const RobotMetricsSlide = ({
                   </p>
                   
                   {/* Centered percentage with icon */}
-                  <div className="flex items-center justify-center gap-2 mb-4">
+                  <div className="flex items-center justify-center gap-2 mb-4 mr-3">
                     <motion.div 
                       className="bg-white/30 backdrop-blur-sm p-2 rounded-full"
                       whileHover={{ rotate: 360 }}
