@@ -10,7 +10,7 @@ export const DataOverviewSlide = () => {
   useEffect(() => {
     (async () => {
       try {
-        const rows = await fetchSheetAsJson("/data/Tile_Robot_Financials.xlsx");
+        const rows = await fetchSheetAsJson("/data/Construction_Robotics_ROI.xlsx");
         const series = extractNumericSeries(rows);
         if (series.length >= 2) {
           // Use first two numeric columns and average to form a simple benchmark
