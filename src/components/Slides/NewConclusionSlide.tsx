@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import ghafWoodsImage from "@/assets/ghaf-woods-lacina-eoi.jpg";
 import dubaiPoliceImage from "@/assets/dubai-police-academy.png";
 import hamdanHospitalImage from "@/assets/hamdan-cancer-hospital.jpg";
-import { TrendingUp, DollarSign, Award, Lightbulb } from "lucide-react";
+import { TrendingUp, PoundSterling, Award, Lightbulb } from "lucide-react";
 
 export const NewConclusionSlide = () => {
 
@@ -19,7 +19,7 @@ export const NewConclusionSlide = () => {
       description: "Robotics significantly improve operational speed, consistency, and overall project efficiency, leading to faster completion times and optimized resource use."
     },
     {
-      icon: DollarSign,
+      icon: PoundSterling,
       title: "Cost Savings and Strong ROI",
       description: "Reduced labor dependency and lower installation costs result in high returns on investment and sustained positive cash flow."
     },
