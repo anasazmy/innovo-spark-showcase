@@ -100,26 +100,23 @@ export const QASlide = () => {
                   transition={{ duration: 0.3, delay: index * 0.05 }}
                   className="p-4 bg-card border border-border rounded-lg hover:border-primary transition-all"
                 >
-                  <div className="flex items-center gap-3 mb-2">
+                  <div className="flex items-center gap-3">
                     {asset.type === "video" ? (
                       <PlayCircle className="w-8 h-8 text-primary" />
                     ) : (
                       <FileText className="w-8 h-8 text-primary" />
                     )}
                     <div className="text-left flex-1">
-                      <p className="font-semibold text-foreground">
+                      <a
+                        href={asset.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-black hover:underline"
+                      >
                         {asset.name}
-                      </p>
+                      </a>
                     </div>
                   </div>
-                  <a
-                    href={asset.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-primary hover:underline break-all block"
-                  >
-                    {asset.url}
-                  </a>
                 </motion.div>
               ))}
             </div>
