@@ -90,7 +90,7 @@ const Index = () => {
         timeSaving="90%"
         costSaving="72%"
         humanProductivity="25 m2/Day"
-        robotProductivity="240 m2/Day"
+        robotProductivity="250 m2/Day"
         humanTimeRate="3.125 m2/hr"
         robotTimeRate="30 m2/hr"
         humanCostRate="20 AED/m2"
