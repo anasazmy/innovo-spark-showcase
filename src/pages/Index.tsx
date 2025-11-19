@@ -154,12 +154,12 @@ const Index = () => {
         productivityIncrease="3.5 Times"
         timeSaving="71%"
         costSaving="72%"
-        humanProductivity="200 m2/Day"
-        robotProductivity="700 m2/Day"
-        humanTimeRate="25 m2/hr"
-        robotTimeRate="87.5 m2/hr"
-        humanCostRate="2.12 AED/m2"
-        robotCostRate="0.6 AED/m2"
+        humanProductivity="200 LM/Day"
+        robotProductivity="700 LM/Day"
+        humanTimeRate="25 LM/hr"
+        robotTimeRate="87.5 LM/hr"
+        humanCostRate="2.12 AED/LM"
+        robotCostRate="0.6 AED/LM"
       />
       
       {/* Slide 24: Adoption Plan & Conclusion */}
