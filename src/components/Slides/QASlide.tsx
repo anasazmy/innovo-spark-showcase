@@ -18,7 +18,7 @@ export const QASlide = () => {
     { name: "Concrete Trowelling Robot", url: "https://cdn.iomovo.io/02eOfAAADupKV4AY4NQeVmGNxuztSfM2L5QYT52mTkI/Final%205-Concrete%20Trowelling%20Robot.mp4", type: "video" },
     { name: "Concrete Walls Grinding Robot", url: "https://cdn.iomovo.io/yHXNAtX4GsOhXeDoufYg5_I5S_OMTsmAVTsPxkQk1sM/Final%206-Concrete%20Walls%20Grinding%20Robot.mp4", type: "video" },
     { name: "Rebar Tying Robot", url: "https://cdn.iomovo.io/2Qr7IDNQ7PX-5vsRBZ-0mzFvX5qmd95X05jidGhQ7Uo/Final%207-Rebar%20Tying%20Robot.mp4", type: "video" },
-    { name: "Intelligent Marking Robot", url: "https://cdn.iomovo.io/7y8vTHVZp9k5pIpgBgnoga9SGRFuUbMe-jHhoRALbaY/final%208-Intelligent%20Marking%20Robot.mp4", type: "video" }
+    { name: "Intelligent Scribing Robot", url: "https://cdn.iomovo.io/7y8vTHVZp9k5pIpgBgnoga9SGRFuUbMe-jHhoRALbaY/final%208-Intelligent%20Marking%20Robot.mp4", type: "video" }
   ];
 
   return (

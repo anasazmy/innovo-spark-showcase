@@ -149,7 +149,7 @@ const Index = () => {
         robotCostRate="4.39 AED/m2"
       />
       <RobotMetricsSlide 
-        title="Intelligent Marking Robot"
+        title="Intelligent Scribing Robot"
         videoUrl="https://cdn.iomovo.io/7y8vTHVZp9k5pIpgBgnoga9SGRFuUbMe-jHhoRALbaY/final%208-Intelligent%20Marking%20Robot.mp4"
         productivityIncrease="3.5 Times"
         timeSaving="71%"
