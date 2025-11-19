@@ -72,7 +72,7 @@ const Index = () => {
       {/* Slides 17-23: Individual Robot Metrics */}
       <RobotMetricsSlide
         title="Indoor Putty, Sanding & Paint Robot"
-        videoUrl="https://cdn.iomovo.io/7WXoV4Z8hZ7QsNaPDic7GWDURylJUMwL_F5p0KRDP5U/Final%202-Indoor%20Putty%2C%20Sanding%20%26%20Paint%20Robot.mp4"
+        videoUrl="https://cdn.iomovo.io/ft193zt7JT2J-kqoB3cViJQ4x6N8grJGqRUVU7E4mFg/Indoor%20Painting.mp4"
         productivityIncrease="3 Times"
         timeSaving="67%"
         costSaving="71%"
@@ -85,7 +85,7 @@ const Index = () => {
       />
       <RobotMetricsSlide 
         title="Wall Cement Plaster Robot"
-        videoUrl="https://cdn.iomovo.io/P_1vd2r_JnHRzdA0Vmon3QiILA87Bw5oOGGMBAO6rbU/Final%203-Wall%20Cement%20Plaster%20Robot.mp4"
+        videoUrl="https://cdn.iomovo.io/UZS8NidNTntf0RLiFI7MxYsyk16AO8_I2s4mFyfAnPI/Wall%20Cement.mp4"
         productivityIncrease="10 Times"
         timeSaving="90%"
         costSaving="72%"
@@ -137,7 +137,7 @@ const Index = () => {
       />
       <RobotMetricsSlide 
         title="Rebar Tying Robot"
-        videoUrl="https://cdn.iomovo.io/2Qr7IDNQ7PX-5vsRBZ-0mzFvX5qmd95X05jidGhQ7Uo/Final%207-Rebar%20Tying%20Robot.mp4"
+        videoUrl="https://cdn.iomovo.io/BXI3gNWOFjPug7wHdvZnuxRLDXl6UzvbYsGoirZaqmY/Rebar%20Tying%20Robot.mp4"
         productivityIncrease="1.25 Times"
         timeSaving="20%"
         costSaving="0%"
@@ -150,7 +150,7 @@ const Index = () => {
       />
       <RobotMetricsSlide 
         title="Intelligent Scribing Robot"
-        videoUrl="https://cdn.iomovo.io/7y8vTHVZp9k5pIpgBgnoga9SGRFuUbMe-jHhoRALbaY/final%208-Intelligent%20Marking%20Robot.mp4"
+        videoUrl="https://cdn.iomovo.io/SBJHfxzulXy06QyFfWmQ8otp9XaTfSo64tgt4APyeSc/Scribing%20Robot%20.mp4"
         productivityIncrease="3.5 Times"
         timeSaving="71%"
         costSaving="72%"
