@@ -80,7 +80,7 @@ export const QASlide = () => {
           transition={{ duration: 0.6, delay: 0.6 }}
           className="mt-16 text-foreground"
         >
-          <div className="flex justify-center gap-16">
+          <div className="flex justify-center gap-32">
             <div className="text-center">
               <p className="text-xl font-bold mb-1">Ehab Ramzy</p>
               <p className="text-lg text-muted-foreground">Quality Director</p>
