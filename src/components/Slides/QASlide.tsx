@@ -78,11 +78,18 @@ export const QASlide = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.6 }}
-          className="mt-16 text-muted-foreground"
+          className="mt-16 text-foreground"
         >
-          <p className="text-lg">
-            For further inquiries, please contact our team
-          </p>
+          <div className="flex justify-center gap-16">
+            <div className="text-center">
+              <p className="text-xl font-bold mb-1">Ehab Ramzy</p>
+              <p className="text-lg text-muted-foreground">Quality Director</p>
+            </div>
+            <div className="text-center">
+              <p className="text-xl font-bold mb-1">Gamal Maghraby</p>
+              <p className="text-lg text-muted-foreground">Quality Manager</p>
+            </div>
+          </div>
         </motion.div>
 
         {/* Media Gallery Dialog */}
