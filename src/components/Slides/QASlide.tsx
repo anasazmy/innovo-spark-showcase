@@ -48,8 +48,8 @@ export const QASlide = () => {
             size="lg"
             onClick={() => {
               const link = document.createElement('a');
-              link.href = '/Innovo_Robot_Presentation.pdf';
-              link.download = 'Innovo_Robot_Presentation.pdf';
+              link.href = '/Innovo_Robotics_Strategy.pdf';
+              link.download = 'Innovo_Robotics_Strategy.pdf';
               document.body.appendChild(link);
               link.click();
               document.body.removeChild(link);
