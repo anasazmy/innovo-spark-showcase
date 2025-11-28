@@ -84,11 +84,15 @@ export const NewStrategicRoadmapSlide = () => {
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.6, delay: index * 0.15 }}
-                  className={`flex flex-col items-center text-center w-[160px] ${isTop ? 'mb-64' : 'mt-28'}`}
+                  whileHover={{ y: -5, scale: 1.05 }}
+                  style={{ willChange: "transform, opacity" }}
+                  className={`flex flex-col items-center text-center w-[160px] ${isTop ? 'mb-64' : 'mt-28'} cursor-pointer`}
                 >
                   {/* Icon Circle */}
-                  <div 
+                  <motion.div 
                     className="relative w-16 h-16 rounded-full flex items-center justify-center shadow-xl mb-3"
+                    whileHover={{ scale: 1.1, rotate: [0, 5, -5, 0] }}
+                    transition={{ duration: 0.3 }}
                     style={{
                       backgroundColor: phase.color,
                       border: `3px solid ${phase.color}`,
@@ -101,7 +105,7 @@ export const NewStrategicRoadmapSlide = () => {
                         style={{ color: phase.color === '#f5f2b8' ? '#122023' : phase.color }} 
                       />
                     </div>
-                  </div>
+                  </motion.div>
 
                   {/* Title and Year */}
                   <div className="space-y-1">

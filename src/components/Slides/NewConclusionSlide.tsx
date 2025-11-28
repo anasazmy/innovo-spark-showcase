@@ -59,13 +59,19 @@ export const NewConclusionSlide = () => {
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="relative bg-white/80 backdrop-blur-sm border-2 border-gray-200 rounded-2xl shadow-lg overflow-hidden"
+                  whileHover={{ y: -5, scale: 1.02 }}
+                  style={{ willChange: "transform, opacity" }}
+                  className="relative bg-white/80 backdrop-blur-sm border-2 border-gray-200 rounded-2xl shadow-lg hover:shadow-2xl overflow-hidden transition-shadow duration-300"
                 >
                   {/* Title Section */}
                   <div className="flex items-center gap-3 p-4 bg-gray-50">
-                    <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center flex-shrink-0">
+                    <motion.div 
+                      className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center flex-shrink-0"
+                      whileHover={{ scale: [0.8, 1.05, 1], rotate: [0, 5, 0] }}
+                      transition={{ duration: 0.5 }}
+                    >
                       <Icon className="w-6 h-6 text-black" />
-                    </div>
+                    </motion.div>
                     <h3 className="text-base font-bold text-black">{benefit.title}</h3>
                   </div>
                   

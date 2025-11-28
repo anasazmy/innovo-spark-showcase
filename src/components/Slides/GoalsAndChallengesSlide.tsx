@@ -1,11 +1,15 @@
 import { SlideLayout } from "../Slider/SlideLayout";
 import { motion } from "framer-motion";
-import { Users, TrendingUp, Award, AlertTriangle, PoundSterling, ThumbsDown } from "lucide-react";
+import { Users, TrendingUp, Award, AlertTriangle, PoundSterling, ThumbsDown, Rocket } from "lucide-react";
 import innovoBrandLogo from "@/assets/innovo-brand-logo.png";
 import slateCircles from "@/assets/circles-slate.png";
 
 export const GoalsAndChallengesSlide = () => {
   const goals = [
+    {
+      icon: Rocket,
+      title: "Lead UAE construction innovation",
+    },
     {
       icon: Users,
       title: "Less Dependency on Subcontractors",
@@ -21,10 +25,6 @@ export const GoalsAndChallengesSlide = () => {
     {
       icon: PoundSterling,
       title: "Generate Profit",
-    },
-    {
-      icon: Users,
-      title: "Lead UAE construction innovation",
     }
   ];
 
@@ -81,7 +81,9 @@ export const GoalsAndChallengesSlide = () => {
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="bg-gradient-to-br from-[#157a6e]/10 to-[#9EF3EE]/20 p-8 rounded-2xl shadow-lg border-2 border-[#157a6e]/30"
+              whileHover={{ y: -5, scale: 1.02 }}
+              style={{ willChange: "transform, opacity" }}
+              className="bg-gradient-to-br from-[#157a6e]/10 to-[#9EF3EE]/20 p-8 rounded-2xl shadow-lg border-2 border-[#157a6e]/30 hover:shadow-2xl transition-shadow duration-300"
             >
               <h3 className="text-3xl font-bold text-[#157a6e] mb-8">Goals</h3>
               <div className="space-y-6">
@@ -110,7 +112,9 @@ export const GoalsAndChallengesSlide = () => {
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="bg-gradient-to-br from-[#122023]/10 to-slate-200/30 p-8 rounded-2xl shadow-lg border-2 border-[#122023]/30"
+              whileHover={{ y: -5, scale: 1.02 }}
+              style={{ willChange: "transform, opacity" }}
+              className="bg-gradient-to-br from-[#122023]/10 to-slate-200/30 p-8 rounded-2xl shadow-lg border-2 border-[#122023]/30 hover:shadow-2xl transition-shadow duration-300"
             >
               <h3 className="text-3xl font-bold text-[#122023] mb-8">Challenges</h3>
               <div className="space-y-6">
