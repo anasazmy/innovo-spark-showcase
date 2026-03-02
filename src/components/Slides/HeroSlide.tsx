@@ -9,7 +9,6 @@ declare global {
   namespace JSX {
     interface IntrinsicElements {
       'model-viewer': any;
-      'spline-viewer': any;
     }
   }
 }
@@ -90,14 +89,7 @@ export const HeroSlide = () => {
           className="flex-1 flex items-center justify-center"
           style={{ willChange: "transform, opacity" }}
         >
-          <div className="relative w-full max-w-4xl h-auto drop-shadow-2xl" style={{ minHeight: '750px' }}>
-            {/* Spline 3D Particles - interactive, follows mouse */}
-            <div className="absolute -top-32 -left-[20%] w-[140%] h-[500px] z-10">
-              <spline-viewer
-                url="https://prod.spline.design/rJLI4dQimN04hcJB/scene.splinecode"
-                style={{ width: '100%', height: '100%', background: 'transparent' }}
-              />
-            </div>
+          <div className="w-full max-w-4xl h-auto drop-shadow-2xl" style={{ minHeight: '750px' }}>
             <model-viewer
               id="robotMV-hero"
               src="https://res.cloudinary.com/debbvreyw/raw/upload/v1762122627/industrial-robot-arm-3d-model-v1_ieczbw.glb"
