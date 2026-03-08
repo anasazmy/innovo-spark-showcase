@@ -18,6 +18,15 @@ export default {
         poppins: ['Poppins', 'sans-serif'],
       },
       colors: {
+        // Innovo brand design system
+        innovo: {
+          slate: '#122023',
+          white: '#ffffff',
+          aqua: '#9ef3ee',
+          grey: '#a2acab',
+          'blue-grey': '#6f8695',
+          'steel-blue': '#8ba8c8',
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
